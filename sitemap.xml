@@ -254,6 +254,30 @@
     </video:video>
   </url>
   <url>
+    <loc>https://www.hsinchan.com/video-Hf0P6wqY9HE.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/Hf0P6wqY9HE/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>裝了 OPC UA 仍沒效益：先替每個感測點找到決策者</video:title>
+      <video:description>你的設備全都支援 OPC UA，但工廠可能一點都沒有變聰明。
+
+兩台機器都講 OPC UA，一台把設定值叫 Setpoint、另一台叫 SP，單位一個攝氏一個華氏——協定通了，意思沒通。更常見的是，幾千個感測點整包上拋，卻沒有人依據它做過決定。這一集我們用第一性原理，拆解 OPC UA 與工業感測器之間的依賴關係：感測器沒有標準協定，資料困在機台裡；有協定卻沒有量對位置的感測器，只是用國際標準格式傳送雜訊。
+
+你會帶走一個能直接拿到現場用的提問句：「這個點量到之後，誰會因此做出不一樣的動作？要在幾秒內知道？」再搭配馬斯克五步演算法：先質疑、再刪除，才簡化與加快，自動化放最後。
+
+這些觀察來自欣晨工業三十年精密製造與溫度量測的實作視角：資料可不可信，從感測器裝在哪裡就決定了。
+
+你的工廠裡，哪一筆數據每天都在傳，卻從來沒人看？歡迎留言分享。</video:description>
+      <video:player_loc>https://www.youtube.com/embed/Hf0P6wqY9HE</video:player_loc>
+      <video:duration>813</video:duration>
+      <video:publication_date>2026-12-02T10:30:00+08:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:uploader info="https://www.youtube.com/channel/UC4AcgKzO2uL9CyxEfzv3hMQ">欣晨工業有限公司</video:uploader>
+    </video:video>
+  </url>
+  <url>
     <loc>https://www.hsinchan.com/video-kLHpNIu_sis.html</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
