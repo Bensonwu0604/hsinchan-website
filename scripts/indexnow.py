@@ -39,7 +39,8 @@ def file_to_url(name):
     prefix = parts[-2] + "/" if len(parts) >= 2 and parts[-2] in ("en", "ja") else ""
     name = parts[-1]
     if name == "index.html":
-        return BASE + prefix
+        # 外文首頁的標準網址是 /en、/ja（vercel.json 設 trailingSlash: false）
+        return BASE + prefix.rstrip("/")
     if name.endswith(".html"):
         return BASE + prefix + name
     if name in ("sitemap.xml", "feed.xml", "llms.txt", "llms-full.txt", "robots.txt"):

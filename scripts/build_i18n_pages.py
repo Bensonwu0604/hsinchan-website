@@ -157,7 +157,8 @@ class Rewriter(HTMLParser):
 def page_url(lang, page):
     if lang == "zh":
         return BASE if page == "index.html" else BASE + page
-    return f"{BASE}{lang}/" if page == "index.html" else f"{BASE}{lang}/{page}"
+    # vercel.json 設 trailingSlash: false，/en/ 會被 308 轉到 /en，標準網址用不帶斜線的
+    return f"{BASE}{lang}" if page == "index.html" else f"{BASE}{lang}/{page}"
 
 
 def hreflang_block(page, indent="  "):
@@ -170,13 +171,17 @@ HREFLANG_RE = re.compile(r'(?:[ \t]*<link rel="alternate" hreflang="[^"]+" href=
 
 
 def localize_link(value, lang):
-    """子目錄裡的相對連結：翻譯過的頁面留在同語言，其他資源與頁面指回根目錄"""
+    """外文頁的相對連結一律改成絕對路徑
+
+    翻譯過的頁面指向同語言版本，其他資源與頁面指回根目錄。不能保留相對路徑：
+    首頁的網址是 /en（不帶斜線），相對連結會解析到根目錄的中文頁。
+    """
     v = value.strip()
     if not v or re.match(r"^([a-z][a-z0-9+.-]*:|/|#)", v, re.I):
         return value
-    name = re.split(r"[?#]", v, maxsplit=1)[0]
+    name, rest = re.match(r"([^?#]*)(.*)", v).groups()
     if name in PAGES:
-        return value
+        return (f"/{lang}" if name == "index.html" else f"/{lang}/{name}") + rest
     return "/" + v
 
 
