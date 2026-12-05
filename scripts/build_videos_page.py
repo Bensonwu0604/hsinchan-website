@@ -53,7 +53,7 @@ CHECK_SVG = ('<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" '
              'aria-hidden="true"><path d="m4 10.5 4 4 8-9"/></svg>')
 
 FONT_CSS = ("https://fonts.googleapis.com/css2?family=Barlow+Condensed:"
-            "wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700&display=swap")
+            "wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@400;700&display=swap")
 # 字型 CSS 以 media="print" 非阻塞載入，main.js 載入後切回 all（CSP 不允許行內 onload）
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
          '  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
