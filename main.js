@@ -230,7 +230,9 @@ const counter = (() => {
   function animate(el, target, suffix, duration) {
     const start = performance.now();
     const run = now => {
-      const p = Math.min((now - start) / duration, 1);
+      // rAF 的時間戳是這一格的起點，可能早於 start；不夾住的話 p 會是負的，
+      // easeOutExpo 把負值放大成 -8634401141264645000 這種數字
+      const p = Math.max(0, Math.min((now - start) / duration, 1));
       el.textContent = Math.round(ease(p) * target) + suffix;
       if (p < 1) requestAnimationFrame(run);
       else {
@@ -521,16 +523,22 @@ document.addEventListener('DOMContentLoaded', () => {
   i18n.init();
   nav.init();
   scrollReveal.init();
-  counter.init();
-  heroCanvas.init();
-  productTilt.init();
-  smoothScroll.init();
-  statReveal.init();
-  scrollProgress.init();
-  cursorGlow.init();
-  updateYear();
-  contentApi.init();
-  contactForm.init();
+
+  // 其餘模組等瀏覽器畫出第一格之後再啟動。heroCanvas 等模組一開始就讀元素尺寸，
+  // 會強迫瀏覽器在第一次繪製前把整頁排版完（首頁實測約 0.23 秒、手機約 1 秒），
+  // 首屏因此晚出現。requestAnimationFrame 後再排一個 task，才確定是在繪製之後。
+  requestAnimationFrame(() => setTimeout(() => {
+    counter.init();
+    heroCanvas.init();
+    productTilt.init();
+    smoothScroll.init();
+    statReveal.init();
+    scrollProgress.init();
+    cursorGlow.init();
+    updateYear();
+    contentApi.init();
+    contactForm.init();
+  }, 0));
 });
 
 /* ═══════════════════════════════════════════════════════════════════════════
