@@ -373,7 +373,8 @@ def build_episode(db, ep, header, footer, prev_ep, next_ep):
     nav_html = (f'\n        <nav class="ep-nav" aria-label="集數導覽">\n          '
                 + "\n          ".join(nav) + "\n        </nav>") if nav else ""
 
-    return head(f"{title}｜{db['show']}｜欣晨工業", desc, url, ld,
+    # 片名本身就長，節目名留在頁面與結構化資料裡，標題只加品牌，免得在搜尋結果被截斷
+    return head(f"{title}｜欣晨工業", desc, url, ld,
                 og_image=f"https://i.ytimg.com/vi/{ep['id']}/maxresdefault.jpg") + f"""
 <body>
   <a href="#main-content" class="skip-link">跳到主要內容 / Skip to content</a>

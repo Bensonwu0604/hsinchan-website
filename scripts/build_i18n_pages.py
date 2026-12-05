@@ -27,6 +27,8 @@ BASE = "https://www.hsinchan.com/"
 LANGS = {"en": {"html": "en", "og": "en_US", "hreflang": "en"},
          "ja": {"html": "ja", "og": "ja_JP", "hreflang": "ja"}}
 SITE = {"en": "Hsin-Chan Industrial Co., Ltd.", "ja": "欣晨工業 Hsin-Chan Industrial"}
+# <title> 後綴用短名：Google 搜尋結果標題約 60 個半形字寬就截斷
+SITE_SHORT = {"en": "Hsin-Chan Industrial", "ja": "欣晨工業"}
 
 # 影片頁由 build_videos_page.py 產生，內容（逐字稿）沒有翻譯，不在此列
 PAGES = ["index.html", "about.html", "products.html", "services.html",
@@ -35,15 +37,16 @@ PAGES = ["index.html", "about.html", "products.html", "services.html",
          "service-digital-twin.html", "service-robot-integration.html",
          "service-custom-automation.html", "service-machine-vision.html",
          "service-fixture-design.html", "service-smart-upgrade.html", "service-nano-bubble.html",
-         "technology.html", "esg.html", "careers.html", "contact.html", "privacy.html"]
+         "technology.html", "esg.html", "careers.html", "contact.html"]
+# privacy.html 沒有翻譯：產生外文版只會是一份中文內容的重複頁，外文頁直接連回中文版
 
 # 首頁的大標是兩段動畫文字，不是單一翻譯鍵，標題與說明直接寫
 INDEX_META = {
-    "en": ("Hsin-Chan Industrial | Industrial Heaters, Thermocouples, SiC Tubes & Factory Automation — Taiwan",
+    "en": ("Hsin-Chan Industrial | Industrial Heaters, SiC Tubes & Automation, Taiwan",
            "Taiwan manufacturer since 1996: industrial heaters, thermocouples, integrated barrels, "
            "SiC protection tubes, refractory materials and nano-bubble fluid modules, plus robot "
            "integration, AOI machine vision, digital twin and custom automation services."),
-    "ja": ("欣晨工業｜工業用ヒーター・熱電対・SiC保護管・工場自動化（台湾）",
+    "ja": ("欣晨工業｜工業用ヒーター・熱電対・SiC保護管・自動化（台湾）",
            "1996年創業の台湾メーカー。工業用ヒーター、熱電対、一体型バレル、SiC保護管、耐火材料、"
            "ナノバブル流体モジュールを製造し、ロボット統合、AOI画像検査、デジタルツイン、"
            "専用機設計などの自動化サービスを提供します。"),
@@ -323,7 +326,7 @@ def page_meta(page, lang, T):
         h1 = first_text(src, table, "page-banner__title") or first_text(src, table, "hero__title")
         lead = first_text(src, table, "page-banner__lead") or first_text(src, table, "hero__subtitle")
         sep = " | " if lang == "en" else "｜"
-        title = f"{h1}{sep}{SITE[lang]}" if h1 else SITE[lang]
+        title = f"{h1}{sep}{SITE_SHORT[lang]}" if h1 else SITE[lang]
         desc = lead or INDEX_META[lang][1]
     desc = re.sub(r"\s+", " ", desc).strip()
     if len(desc) > 300:
