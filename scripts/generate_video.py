@@ -610,8 +610,9 @@ def set_youtube_thumbnail(video_id, thumb_path, youtube=None):
     except Exception as e:                              # noqa: BLE001
         msg = str(e)
         if "403" in msg or "forbidden" in msg.lower():
-            print("   ⚠️  無法設定自訂縮圖：頻道需先完成電話驗證"
-                  "（YouTube Studio → 設定 → 頻道 → 功能使用資格）")
+            reason = re.search(r"'reason': '([^']+)'", msg)
+            print("   ⚠️  無法設定自訂縮圖（" + (reason.group(1) if reason else "403") + "）："
+                  "頻道通常需先完成電話驗證（YouTube Studio → 設定 → 頻道 → 功能使用資格）")
         else:
             print(f"   ⚠️  自訂縮圖上傳失敗：{msg[:200]}")
         return False
