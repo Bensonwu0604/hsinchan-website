@@ -1,0 +1,50 @@
+name: 補齊舊集數（播放清單＋官網逐字稿）
+
+# 手動執行。把已發布的集數加入 YouTube 節目播放清單，並從我們自己上傳的
+# 繁體中文字幕軌補回官網文章頁的逐字稿。可重複執行，不會重複加入或覆蓋。
+on:
+  workflow_dispatch:
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: scripts/requirements.txt
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+        working-directory: scripts
+
+      - name: Playlist and transcripts
+        run: python youtube_backfill.py
+        working-directory: scripts
+        env:
+          YT_CLIENT_ID:     ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+
+      - name: Rebuild pages, commit and notify Bing
+        run: |
+          (cd scripts && python build_videos_page.py)
+          git add videos.json videos.html video-*.html index.html sitemap.xml feed.xml llms.txt llms-full.txt
+          if git diff --cached --quiet; then
+            echo "沒有變動"; exit 0
+          fi
+          CHANGED=$(git diff --cached --name-only | tr '\n' ' ')
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: 補上舊集數的逐字稿（自動）"
+          git pull --rebase origin main
+          git push
+          python scripts/indexnow.py --files $CHANGED --wait || true

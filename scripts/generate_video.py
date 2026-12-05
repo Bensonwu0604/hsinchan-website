@@ -95,6 +95,11 @@ SCRIPT_EST_MIN = 9.5 * 60     # 粗估低於此值就請 Claude 加長
 SCRIPT_EST_MAX = 15.5 * 60    # 粗估高於此值才重寫。估算誤差約 ±10%，
                               # 卡太緊會讓邊界值白白重跑一次最貴的呼叫
 MAX_RATE_ADJ   = 15           # 語速調整上限 ±15%（再多就不自然）
+# Azure 配音時，腳本只是略長（粗估 15.5 分鐘以上）就把語速調快最多 6%
+# 壓回 15 分鐘內，而不是花約 US$1.3 整支重生。6% 聽感上幾乎察覺不到。
+# 用 Azure 實測過粗估值：同一份腳本粗估 340.7 秒、實際 340.3 秒。
+MAX_SPEEDUP_PCT = 6
+SPEECH_RATE_PCT = 0           # 本集實際採用的加速百分比，由 main 決定
 
 # tts-1-hd 比 tts-1 貴一倍，但整支影片也只差約 $0.04，為成片品質值得
 # 配音來源，依序嘗試：
@@ -1247,11 +1252,22 @@ def validate_script(script, check_length=True, check_content=True):
 
     # 片長檢查的目的是約束 Claude 的產出；用現成腳本測試流程時不適用
     est = estimate_script_seconds(script)
-    if check_length and not (SCRIPT_EST_MIN <= est <= SCRIPT_EST_MAX):
+    # Azure 可以用語速吸收略長的腳本，上限放寬到加速後仍落在 15 分鐘內
+    est_max = (TARGET_MAX_SEC * (1 + MAX_SPEEDUP_PCT / 100)
+               if ACTIVE_TTS["provider"] == "azure" else SCRIPT_EST_MAX)
+    if check_length and not (SCRIPT_EST_MIN <= est <= est_max):
         raise ValueError(
             f"腳本粗估片長 {est/60:.1f} 分鐘，超出可接受範圍 "
-            f"{SCRIPT_EST_MIN/60:.1f}-{SCRIPT_EST_MAX/60:.1f} 分鐘"
+            f"{SCRIPT_EST_MIN/60:.1f}-{est_max/60:.1f} 分鐘"
         )
+
+
+def speedup_for(est):
+    """粗估超過 15 分鐘時，回傳讓成片回到 15 分鐘內所需的加速百分比（Azure 才用）"""
+    limit = TARGET_MAX_SEC - 10
+    if ACTIVE_TTS["provider"] != "azure" or est <= limit:
+        return 0
+    return min(MAX_SPEEDUP_PCT, math.ceil((est / limit - 1) * 100))
 
 # ── 語音旁白（雙主持人對話）──────────────────────────────────────────────────
 def _tts_edge(text, voice, out_path):
@@ -1267,8 +1283,11 @@ def _tts_edge(text, voice, out_path):
 def _tts_azure(text, voice, out_path):
     """Azure 語音服務 REST API：與 edge-tts 相同的台灣中文語音，正式端點"""
     from xml.sax.saxutils import escape
+    body = escape(text)
+    if SPEECH_RATE_PCT:
+        body = f"<prosody rate='+{SPEECH_RATE_PCT}%'>{body}</prosody>"
     ssml = (f"<speak version='1.0' xml:lang='zh-TW'>"
-            f"<voice name='{voice}'>{escape(text)}</voice></speak>")
+            f"<voice name='{voice}'>{body}</voice></speak>")
     resp = requests.post(
         f"https://{AZURE_SPEECH_REGION}.tts.speech.microsoft.com/cognitiveservices/v1",
         headers={
@@ -1537,7 +1556,8 @@ def _render_vertical(frame_path, audio_src, duration, subs, out_path, video_src=
            "-filter_complex", ";".join(chain),
            "-map", "[vout]", "-map", "[aout]", "-t", f"{duration:.2f}",
            "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", str(VIDEO_FPS),
-           "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2", str(out_path)]
+           # Facebook Reels 規格要求 48 kHz；YouTube Shorts 兩者皆可
+           "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2", str(out_path)]
     r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode != 0:
         raise RuntimeError(f"Shorts 合成失敗：{r.stderr[-600:]}")
@@ -1677,6 +1697,102 @@ def upload_short_to_youtube(short_path, ep_title, full_video_id, publish_at=None
     when = f"已排程 {publish_at:%m/%d %H:%M} 發布" if publish_at and not UPLOAD_TEST else "上傳完成"
     print(f"✅ Shorts {when}：https://youtube.com/shorts/{sid}")
     return sid
+
+
+SHOW_PLAYLIST = "第一性原理拆解智慧製造"
+
+
+def add_to_show_playlist(video_id, youtube=None):
+    """把這一集加進節目播放清單，找不到清單就建一個
+
+    播放清單在 YouTube 搜尋結果裡是獨立的一列，也會在看完一集時自動接下一集，
+    觀看時間拉長，演算法才會繼續推薦。私人／排程中的影片也能先加入，公開後才顯示。
+    """
+    youtube = youtube or _youtube_client()
+    if not youtube or not video_id:
+        return None
+    pl_id, token = None, None
+    while not pl_id:
+        resp = youtube.playlists().list(part="snippet", mine=True, maxResults=50,
+                                        pageToken=token).execute()
+        pl_id = next((p["id"] for p in resp.get("items", [])
+                      if p["snippet"]["title"] == SHOW_PLAYLIST), None)
+        token = resp.get("nextPageToken")
+        if not token:
+            break
+    if not pl_id:
+        pl_id = youtube.playlists().insert(part="snippet,status", body={
+            "snippet": {"title": SHOW_PLAYLIST, "defaultLanguage": "zh-TW",
+                        "description": ("用第一性原理與馬斯克五步演算法（質疑、刪除、簡化、加速、自動化）"
+                                        "拆解智慧製造。每週三上午 10:00 更新，附繁中／英文字幕。\n"
+                                        f"每集重點與執行 SOP：{SITE_URL}/videos.html\n"
+                                        "製作：欣晨工業有限公司 Hsin-Chan Industrial")},
+            "status": {"privacyStatus": "public"},
+        }).execute()["id"]
+        print(f"   🆕 建立播放清單「{SHOW_PLAYLIST}」")
+    existing = youtube.playlistItems().list(part="contentDetails", playlistId=pl_id,
+                                            videoId=video_id).execute()
+    if not existing.get("items"):
+        youtube.playlistItems().insert(part="snippet", body={"snippet": {
+            "playlistId": pl_id,
+            "resourceId": {"kind": "youtube#video", "videoId": video_id}}}).execute()
+    print(f"✅ 已加入播放清單：https://www.youtube.com/playlist?list={pl_id}")
+    return pl_id
+
+
+def upload_reel_to_facebook(short_path, sh, ep_title, full_video_id, publish_at=None):
+    """同一支直式短片也發到 Facebook Reels
+
+    粉專的一般影片只推給既有粉絲，Reels 會推給沒追蹤的人，是粉專觸及新客的主要管道。
+    三段式上傳：start 取得 video_id → rupload 傳檔 → finish 發布或排程。
+    """
+    page_id = os.environ["FB_PAGE_ID"]
+    token   = os.environ["FB_ACCESS_TOKEN"]
+    graph   = f"https://graph.facebook.com/v25.0/{page_id}/video_reels"
+
+    def _ok(resp, step):
+        data = resp.json()
+        if "error" in data:
+            raise RuntimeError(f"Reels {step} 失敗：{data['error'].get('message')}")
+        return data
+
+    vid = _ok(requests.post(graph, data={"upload_phase": "start", "access_token": token},
+                            timeout=60), "start")["video_id"]
+    size = Path(short_path).stat().st_size
+    with open(short_path, "rb") as f:
+        _ok(requests.post(f"https://rupload.facebook.com/video-upload/v25.0/{vid}",
+                          headers={"Authorization": f"OAuth {token}", "offset": "0",
+                                   "file_size": str(size),
+                                   "Content-Type": "application/octet-stream"},
+                          data=f, timeout=300), "upload")
+
+    # 短片是開場 Hook 備援版時沒有 short 段落，只放片名
+    if sh:
+        steps = "\n".join(f"{i}. {s.get('text', '')}" for i, s in enumerate(sh.get("steps", []), 1))
+        head = f"{sh.get('problem', '')}\n\n✅ {sh.get('benefit', '')}\n\n{steps}"
+    else:
+        head = ep_title
+    desc = (f"{head}\n\n"
+            f"▶️ 完整版：https://youtu.be/{full_video_id}\n"
+            f"🌐 {SITE_URL}\n"
+            "#智慧製造 #第一性原理 #製造業 #工廠管理 #欣晨工業")
+    form = {"upload_phase": "finish", "video_id": vid, "access_token": token,
+            "description": desc,
+            # 腳本與配音由 AI 產生，照實揭露
+            "is_ai_generated": "true"}
+    if UPLOAD_TEST:
+        # 上傳測試只存成草稿：整條上傳流程都真的走過，但不會出現在粉專上
+        form["video_state"] = "DRAFT"
+    elif publish_at:
+        form.update(video_state="SCHEDULED",
+                    scheduled_publish_time=str(int(publish_at.timestamp())))
+    else:
+        form["video_state"] = "PUBLISHED"
+    _ok(requests.post(graph, data=form, timeout=60), "finish")
+    when = ("已存成草稿（上傳測試，請到 Meta Business Suite 刪除）" if UPLOAD_TEST
+            else f"已排程 {publish_at:%m/%d %H:%M} 發布" if publish_at else "已發布")
+    print(f"✅ Facebook Reels {when}：video {vid}")
+    return vid
 
 
 def upload_video_to_facebook(video_path, caption, publish_at=None):
@@ -2061,6 +2177,11 @@ def main():
     else:
         script = generate_video_script(topic_title, topic_angle)
     print(f"\n📝 影片主標：{script['video_title']}")
+    global SPEECH_RATE_PCT
+    est = estimate_script_seconds(script)
+    SPEECH_RATE_PCT = 0 if fixture else speedup_for(est)
+    if SPEECH_RATE_PCT:
+        print(f"⏩ 粗估 {est/60:.1f} 分鐘，配音語速加快 {SPEECH_RATE_PCT}% 收進 15 分鐘內")
     for dim in script["dimensions"]:
         print(f"   維度：{dim['name']}")
 
@@ -2222,10 +2343,12 @@ def main():
         # 5b. Shorts：優先用腳本的 short 段落（問題 → 效益 → 執行步驟）；
         # 沒有或不合格時退回用開場 Hook。任何失敗都不影響長片發布。
         short_path = tmp / f"hsinchan_short_{date_str}.mp4"
+        short_sh = None                                 # 腳本版短片的內容，供 Reels 說明使用
         try:
             try:
                 _check_short(script)
                 make_short_from_script(script["short"], short_path, bold_path, reg_path, tmp)
+                short_sh = script["short"]
             except ValueError as e:
                 print(f"   ⚠️  short 段落不合格（{str(e)[:80]}），改用開場 Hook 製作 Shorts")
                 hook_end = chapters[1][1] if len(chapters) > 1 else total_duration
@@ -2265,9 +2388,15 @@ def main():
         )
         # 字幕軌必須在影片上傳完成、拿到 video_id 之後才能掛上去
         upload_captions(yt_id, srt_files)
+        if yt_id and not UPLOAD_TEST:
+            try:
+                add_to_show_playlist(yt_id)
+            except Exception as e:                      # noqa: BLE001
+                print(f"   ⚠️  加入播放清單失敗（影片不受影響）：{str(e)[:200]}")
 
         # Shorts 排在週五中午：同一集在週中再推一次，而且此時完整版已公開，
         # 短片說明欄的連結點得進去。立即發布模式則跟著立即上傳。
+        # 同一支短片同時排上 Facebook Reels，兩邊各自失敗互不影響。
         if short_path and yt_id:
             short_at = ((publish_at + timedelta(days=2)).replace(hour=12)
                         if publish_at else None)
@@ -2275,6 +2404,10 @@ def main():
                 upload_short_to_youtube(short_path, script["video_title"], yt_id, short_at)
             except Exception as e:                      # noqa: BLE001
                 print(f"   ⚠️  Shorts 上傳失敗（長片不受影響）：{str(e)[:200]}")
+            try:
+                upload_reel_to_facebook(short_path, short_sh, script["video_title"], yt_id, short_at)
+            except Exception as e:                      # noqa: BLE001
+                print(f"   ⚠️  Facebook Reels 上傳失敗（長片不受影響）：{str(e)[:200]}")
 
         # 把這一集寫下來，交由工作流程更新官網的影片頁。
         # 不在這裡直接改 HTML：產生頁面與產生影片是兩件事，
@@ -2297,6 +2430,13 @@ def main():
                 "benefits": script.get("benefits", []),
                 "chapters": [[label, int(t)] for label, t in chapters],
                 "tags": re.findall(r"#(\S+)", script["fb_caption"]),
+                # 逐字稿：一集約四千字的完整論述，是 Google 與 LLM 能直接引用的
+                # 內容主體。依章節分段，與 chapters 一一對應。
+                "transcript": [
+                    {"chapter": label, "t": int(t),
+                     "lines": [[str(x["speaker"]), str(x["line"]).strip()] for x in dialogue]}
+                    for (label, t), dialogue in zip(chapters, iter_dialogues(script))
+                ],
             }, ensure_ascii=False), encoding="utf-8")
             print("📝 已記錄本集資訊，供官網影片頁更新")
 

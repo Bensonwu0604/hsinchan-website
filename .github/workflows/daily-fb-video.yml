@@ -3,13 +3,14 @@ name: 每週智慧製造 FB + YouTube 影片自動發文
 on:
   # 每週一集，週三上午 10:00（台灣時間）上線。
   #
-  # 這裡在「週二」10:00 執行，產生影片後以排程方式上傳，由 YouTube
+  # 這裡在「週一」10:00 執行，產生影片後以排程方式上傳，由 YouTube
   #（publishAt）與 Facebook（scheduled_publish_time）在週三 10:00 自行發布。
-  # 不直接排在週三 10:00 執行，是因為 GitHub 排程實測延遲 5.5–7.5 小時，
-  # 影片會拖到下午五、六點才上線。提前一天產生，延遲再久也趕得上。
+  # GitHub 排程實測延遲 5.5–16 小時（12/1 那次晚了 16 小時，週三凌晨
+  # 兩點才跑完），所以提前兩天產生；萬一失敗（例如 Anthropic 額度用完），
+  # 週二還有一整天可以補跑。
   # 官網的該集頁面由 publish-site.yml 在週三上線後才放出。
   schedule:
-    - cron: '0 2 * * 2'
+    - cron: '0 2 * * 1'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -108,7 +109,7 @@ jobs:
           fi
           (cd scripts && python build_videos_page.py --from-json _published.json)
           rm -f scripts/_published.json
-          git add videos.json videos.html video-*.html index.html sitemap.xml
+          git add videos.json videos.html video-*.html index.html sitemap.xml feed.xml llms.txt llms-full.txt
           if git diff --cached --quiet; then
             echo "影片頁無變動"; exit 0
           fi
