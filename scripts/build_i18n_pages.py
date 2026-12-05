@@ -59,12 +59,12 @@ CJK = re.compile(r"[㐀-鿿]")
 
 # ── 翻譯表 ────────────────────────────────────────────────────────────────
 def load_translations():
-    """直接讀 main.js 的 translations 物件（沿用 translate_i18n.py 的掃描器）"""
+    """直接讀 i18n.js 的 translations 物件（沿用 translate_i18n.py 的掃描器）"""
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from translate_i18n import find_block, scan_entries
 
-    src = (ROOT / "main.js").read_text(encoding="utf-8")
+    src = (ROOT / "i18n.js").read_text(encoding="utf-8")
 
     def unescape(lit):
         # scan_entries 的解碼遇到中文加跳脫字元會變亂碼，這裡從原始字面量自己解
@@ -458,8 +458,16 @@ def stamp_assets():
     檔案一改網址就變，長快取與即時更新兩者兼得。
     """
     import hashlib
-    ver = {name: hashlib.sha1((ROOT / name).read_bytes()).hexdigest()[:10]
-           for name in ("style.css", "main.js")}
+
+    def sha(name):
+        return hashlib.sha1((ROOT / name).read_bytes()).hexdigest()[:10]
+
+    # main.js 裡引用 i18n.js 的版本先填好，main.js 自己的雜湊才會反映這個變動
+    js = (ROOT / "main.js").read_text(encoding="utf-8")
+    js2 = re.sub(r"'/i18n\.js\?v=[0-9a-f]+'", f"'/i18n.js?v={sha('i18n.js')}'", js)
+    if js2 != js:
+        (ROOT / "main.js").write_bytes(js2.encode("utf-8"))
+    ver = {name: sha(name) for name in ("style.css", "main.js")}
     for f in [*ROOT.glob("*.html"), *ROOT.glob("en/*.html"), *ROOT.glob("ja/*.html")]:
         s = f.read_text(encoding="utf-8")
         new = ASSET_RE.sub(lambda m: f"{m.group(1)}{m.group(2)}{m.group(3)}?v={ver[m.group(3)]}{m.group(4)}", s)

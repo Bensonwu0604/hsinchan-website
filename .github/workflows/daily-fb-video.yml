@@ -109,7 +109,7 @@ jobs:
           fi
           (cd scripts && python build_videos_page.py --from-json _published.json && python build_i18n_pages.py)
           rm -f scripts/_published.json
-          git add videos.json videos.html video-*.html index.html sitemap.xml feed.xml llms.txt llms-full.txt en ja
+          git add videos.json videos.html video-*.html index.html sitemap.xml feed.xml llms.txt llms-full.txt en ja main.js
           if git diff --cached --quiet; then
             echo "影片頁無變動"; exit 0
           fi

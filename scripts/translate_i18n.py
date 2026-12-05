@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""把 main.js 裡尚未翻譯的日文／英文項目補齊。
+"""把 i18n.js（翻譯表，原本在 main.js 裡）尚未翻譯的日文／英文項目補齊。
 
 判定方式：某個鍵的 ja/en 值與 zh 值完全相同，且 zh 值含中文字，
 就視為未翻譯。純英文或純數字的值（ESG、SCROLL、1200°C）三語本
@@ -20,7 +20,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent.parent
-MAIN_JS = ROOT / "main.js"
+MAIN_JS = ROOT / "i18n.js"   # 翻譯表已從 main.js 拆出
 MODEL = os.environ.get("TRANSLATE_MODEL", "claude-haiku-5-5")
 BATCH = int(os.environ.get("TRANSLATE_BATCH", "30"))
 DRY_RUN = "--dry-run" in sys.argv

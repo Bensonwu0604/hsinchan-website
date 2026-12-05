@@ -9,6 +9,7 @@ on:
     paths:
       - '*.html'
       - 'main.js'
+      - 'i18n.js'
       - 'content.json'
       - 'scripts/build_i18n_pages.py'
       - 'scripts/i18n_ld_extra.json'
@@ -32,7 +33,7 @@ jobs:
       - name: Build, commit and notify Bing
         run: |
           (cd scripts && python build_i18n_pages.py)
-          git add en ja sitemap.xml llms.txt $(git ls-files '*.html')
+          git add en ja main.js sitemap.xml llms.txt $(git ls-files '*.html')
           if git diff --cached --quiet; then
             echo "英日文頁已是最新"; exit 0
           fi

@@ -47,15 +47,17 @@ jobs:
       - name: Verify and commit
         if: ${{ inputs.dry_run != 'true' }}
         run: |
-          # main.js 是整站的翻譯來源，語法壞掉會讓每一頁都失去切換語言的能力
-          node --check main.js
+          # i18n.js 是整站的翻譯來源，語法壞掉會讓每一頁都失去切換語言的能力
+          node --check i18n.js
           python check_site.py || true
-          if git diff --quiet main.js; then
+          if git diff --quiet i18n.js; then
             echo "沒有變更"; exit 0
           fi
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add main.js
+          # 新翻譯要反映到英日文靜態頁；機器人推送不會觸發 i18n-pages.yml，這裡自己重建
+          (cd scripts && python build_i18n_pages.py)
+          git add i18n.js main.js en ja sitemap.xml llms.txt $(git ls-files '*.html')
           git commit -m "chore: 補齊日文／英文翻譯（自動）"
           # 翻譯要跑十幾分鐘，期間遠端可能已有其他推送，先拉再推，
           # 否則整批翻譯成果會因為推送被拒而白費
