@@ -52,11 +52,13 @@ CHECK_SVG = ('<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" '
              'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" '
              'aria-hidden="true"><path d="m4 10.5 4 4 8-9"/></svg>')
 
+FONT_CSS = ("https://fonts.googleapis.com/css2?family=Barlow+Condensed:"
+            "wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700&display=swap")
+# 字型 CSS 以 media="print" 非阻塞載入，main.js 載入後切回 all（CSP 不允許行內 onload）
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
          '  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-         '  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:'
-         'wght@300;400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&'
-         'family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">\n'
+         f'  <link href="{FONT_CSS}" rel="stylesheet" media="print" data-async-css>\n'
+         f'  <noscript><link href="{FONT_CSS}" rel="stylesheet"></noscript>\n'
          '  <link rel="stylesheet" href="style.css">')
 
 e = html.escape

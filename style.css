@@ -30,10 +30,10 @@
 
   --c-text:          #1a2332;
   --c-text-muted:    #4a6080;
-  --c-text-dim:      #7a90a5;
+  --c-text-dim:      #5a6f84;   /* 淺底上 ≥4.5:1（原 #7a90a5 只有 3.1）*/
 
   /* Typography */
-  --font-display:    'Barlow Condensed', 'Rajdhani', sans-serif;
+  --font-display:    'Barlow Condensed', sans-serif;
   --font-body:       'Noto Sans TC', sans-serif;
 
   /* Section vertical rhythm */
@@ -195,9 +195,12 @@ h1, h2, h3, h4, h5, h6 {
   50%       { opacity: 0.55; transform: scale(1.06); }
 }
 
-@keyframes badgePulse {
-  0%, 100% { box-shadow: 0 0 0 0   rgba(196,30,30,0.5); }
-  50%       { box-shadow: 0 0 0 6px rgba(196,30,30,0); }
+/* 只動 transform 與 opacity：交給 GPU 合成，不必每格重新排版或重繪。
+   原本用 box-shadow 與 top 做無限循環，首頁每秒六十次重算版面，
+   手機上光樣式與排版就吃掉六秒多的主執行緒時間。 */
+@keyframes badgeRing {
+  0%        { transform: scale(1); opacity: 0.6; }
+  70%, 100% { transform: scale(3); opacity: 0; }
 }
 
 @keyframes scrollBounce {
@@ -211,10 +214,10 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @keyframes heroScan {
-  0%         { top: -2px; opacity: 0; }
+  0%         { transform: translateY(-2px); opacity: 0; }
   3%         { opacity: 1; }
   92%        { opacity: 0.6; }
-  100%       { top: 100%; opacity: 0; }
+  100%       { transform: translateY(100vh); opacity: 0; }
 }
 
 @keyframes shimmer {
@@ -258,6 +261,23 @@ h1, h2, h3, h4, h5, h6 {
 [data-reveal].is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* 首屏內容不等 JavaScript：頁首橫幅與首頁副標從第一格就看得到，只保留上滑。
+   透明度從 0 開始的元素不算「已繪製」，Google 量到的最大內容繪製（LCP）
+   會被拖到 main.js 跑完、動畫播完之後，手機上因此晚了數秒。 */
+@keyframes riseIn {
+  from { transform: translateY(18px); }
+  to   { transform: translateY(0); }
+}
+.page-banner [data-reveal] {
+  opacity: 1;
+  transform: none;
+  animation: riseIn 0.6s cubic-bezier(0.4,0,0.2,1) both;
+}
+.hero__subtitle.hero__anim {
+  opacity: 1;
+  animation-name: riseIn;
 }
 
 /* ─── 7. SKIP LINK ─────────────────────────────────────────────────────── */
@@ -759,6 +779,7 @@ h1, h2, h3, h4, h5, h6 {
     transparent 100%
   );
   animation: heroScan 8s ease-in-out infinite 1.5s;
+  will-change: transform, opacity;
 }
 
 /* Diagonal accent */
@@ -846,11 +867,19 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .hero__badge-dot {
+  position: relative;
   width: 6px; height: 6px;
   border-radius: 50%;
   background: var(--c-accent-light);
-  animation: badgePulse 2.5s ease-in-out infinite;
   flex-shrink: 0;
+}
+.hero__badge-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(196,30,30,0.5);
+  animation: badgeRing 2.5s ease-out infinite;
 }
 
 /* Title */
@@ -933,7 +962,7 @@ h1, h2, h3, h4, h5, h6 {
   flex-direction: column;
   align-items: center;
   gap: 0.5rem;
-  color: var(--c-text-dim);
+  color: #7a90a5;
   font-family: var(--font-display);
   font-size: 0.6rem;
   letter-spacing: 0.22em;
@@ -2157,6 +2186,7 @@ h1, h2, h3, h4, h5, h6 {
   .marquee__track { animation: none; }
 
   [data-reveal] { opacity: 1; transform: none; }
+  .page-banner [data-reveal] { animation: none; }
 
   .hero__anim {
     opacity: 1;
@@ -4837,3 +4867,12 @@ h1, h2, h3, h4, h5, h6 {
   .ep-nav { grid-template-columns: 1fr; }
   .ep-nav__link--next { grid-column: auto; text-align: left; }
 }
+
+/* ── 原本寫在 HTML style 屬性裡的樣式 ─────────────────────────────
+   網站的 CSP 不允許行內樣式（style-src 沒有 'unsafe-inline'），
+   寫在 style 屬性裡的設定在瀏覽器裡根本不會生效，還會在主控台報錯。 */
+.u-accent-light { color: var(--c-accent-light); }
+.u-mb-15 { margin-bottom: 1.5rem; }
+.section--surface { background: var(--c-surface); }
+.section-eyebrow--center { text-align: center; margin-bottom: 2.5rem; }
+.adv-card__sub { font-size: 0.75em; opacity: 0.6; font-weight: 400; }

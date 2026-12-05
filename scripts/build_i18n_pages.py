@@ -444,6 +444,26 @@ def update_llms(T):
     p.write_bytes(s.encode("utf-8"))
 
 
+ASSET_RE = re.compile(r'((?:href|src)=")(/?)(style\.css|main\.js)(?:\?v=[0-9a-f]+)?(")')
+
+
+def stamp_assets():
+    """style.css、main.js 的引用加上內容雜湊 ?v=
+
+    vercel.json 讓 css/js 快取一年（immutable）。檔名不變時，回訪的人會一直
+    拿到舊版——手機選單修好了，他們看到的還是壞的。網址帶內容雜湊，
+    檔案一改網址就變，長快取與即時更新兩者兼得。
+    """
+    import hashlib
+    ver = {name: hashlib.sha1((ROOT / name).read_bytes()).hexdigest()[:10]
+           for name in ("style.css", "main.js")}
+    for f in [*ROOT.glob("*.html"), *ROOT.glob("en/*.html"), *ROOT.glob("ja/*.html")]:
+        s = f.read_text(encoding="utf-8")
+        new = ASSET_RE.sub(lambda m: f"{m.group(1)}{m.group(2)}{m.group(3)}?v={ver[m.group(3)]}{m.group(4)}", s)
+        if new != s:
+            f.write_bytes(new.encode("utf-8"))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--report", action="store_true")
@@ -467,6 +487,7 @@ def main():
     update_zh_hreflang()
     update_sitemap()
     update_llms(T)
+    stamp_assets()
     print(f"已產生 {len(PAGES) * len(LANGS)} 頁（en/、ja/），未翻譯片段合計 {total} 段")
 
 

@@ -15,6 +15,10 @@
 
 'use strict';
 
+/* 非阻塞字型：<head> 以 media="print" 載入 Google Fonts，頁面不必等它就能先畫出來；
+   這裡切回 all 套用。CSP 不允許行內 onload，所以放在這裡，而且要在最前面執行。 */
+document.querySelectorAll('link[data-async-css]').forEach(link => { link.media = 'all'; });
+
 /* ═══════════════════════════════════════════════════════════════════════════
    1. i18n TRANSLATIONS
    ═══════════════════════════════════════════════════════════════════════════ */
