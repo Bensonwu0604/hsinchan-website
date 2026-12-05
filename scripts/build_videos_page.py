@@ -6,6 +6,8 @@
   video-<id>.html      每一集的文章頁（重點、SOP、效益、章節、嵌入影片）
   index.html           首頁「最新一集」區塊（只改標記之間的內容）
   sitemap.xml          補上各集文章頁
+  feed.xml             Atom 訂閱源
+  llms.txt / llms-full.txt  標記之間的集數清單
 
 為什麼每集要有文章頁：影片對搜尋引擎只露出標題與說明，每集腳本裡
 的重點、SOP 與效益才是能被搜尋、被 LLM 引用的實質內容。一集影片
@@ -36,8 +38,15 @@ BASE = "https://www.hsinchan.com/"
 CHANNEL = "https://www.youtube.com/@欣晨工業有限公司"
 # 頻道的永久網址。@帳號代稱可以改名，UC 開頭的頻道 ID 不會變。
 CHANNEL_PERMANENT = "https://www.youtube.com/channel/UC4AcgKzO2uL9CyxEfzv3hMQ"
+FB_PAGE = "https://www.facebook.com/profile.php?id=100069099361989"
+FEED = ROOT / "feed.xml"
+LLMS = [ROOT / "llms.txt", ROOT / "llms-full.txt"]
 MARK_START = "<!-- LATEST-EPISODE:START -->"
 MARK_END = "<!-- LATEST-EPISODE:END -->"
+LLMS_START = "<!-- EPISODES:START -->"
+LLMS_END = "<!-- EPISODES:END -->"
+# 逐字稿的講者標示。腳本裡兩位主持人只有代號，沒有名字
+SPEAKERS = {"A": "主持人 A", "B": "主持人 B"}
 
 CHECK_SVG = ('<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" '
              'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" '
@@ -145,7 +154,14 @@ def video_object(ep):
              "url": f"https://www.youtube.com/watch?v={ep['id']}&t={t}s"}
             for i, (label, t) in enumerate(ch)
         ]
+    # 逐字稿：VideoObject 的標準欄位，搜尋引擎與 LLM 不必看影片也能讀到整集內容
+    if ep.get("transcript"):
+        vo["transcript"] = transcript_text(ep)
     return vo
+
+
+def transcript_text(ep):
+    return "\n".join(line for ch in ep.get("transcript") or [] for _, line in ch["lines"])
 
 
 def head(title, desc, canonical, ld, og_image=f"{BASE}Logo.jpg"):
@@ -168,6 +184,7 @@ def head(title, desc, canonical, ld, og_image=f"{BASE}Logo.jpg"):
   <meta name="twitter:description" content="{e(desc)}">
 
   <title>{e(title)}</title>
+  <link rel="alternate" type="application/atom+xml" title="第一性原理拆解智慧製造" href="{BASE}feed.xml">
 
   <script type="application/ld+json">
 {ld}
@@ -328,6 +345,23 @@ def build_episode(db, ep, header, footer, prev_ep, next_ep):
         blocks.append(section("chapters", "CHAPTERS", "ep_chapters", "章節",
                               f'        <ol class="ep-chapters" role="list" data-reveal>\n{items}\n        </ol>', alt))
         alt = not alt
+    if ep.get("transcript"):
+        # 收在 <details> 裡：頁面不會被四千字的逐字稿撐長，
+        # 但內容仍在 HTML 中，搜尋引擎與 LLM 都讀得到。
+        parts = []
+        for ch in ep["transcript"]:
+            lines = "\n".join(
+                f'            <p>{"<b>" + SPEAKERS.get(who, e(who)) + "：</b>" if who else ""}{e(line)}</p>'
+                for who, line in ch["lines"])
+            parts.append(
+                f'          <h3 class="ep-transcript__chapter"><a href="https://www.youtube.com/watch?v={ep["id"]}&amp;t={ch["t"]}s" '
+                f'target="_blank" rel="noopener"><span class="ep-chapters__time">{mmss(ch["t"])}</span>{e(ch["chapter"])}</a></h3>\n'
+                f'          <div class="ep-transcript__lines">\n{lines}\n          </div>')
+        body = ('        <details class="ep-transcript" data-reveal>\n'
+                '          <summary data-i18n="ep_transcript_open">展開完整逐字稿</summary>\n'
+                + "\n".join(parts) + "\n        </details>")
+        blocks.append(section("transcript", "TRANSCRIPT", "ep_transcript", "完整逐字稿", body, alt))
+        alt = not alt
 
     nav = []
     if prev_ep:
@@ -369,7 +403,12 @@ def build_episode(db, ep, header, footer, prev_ep, next_ep):
                   loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
                   allowfullscreen></iframe>
         </div>
-        <p class="ep-intro" data-reveal>{e(ep.get('intro') or ep.get('summary') or '')}</p>{nav_html}
+        <p class="ep-intro" data-reveal>{e(ep.get('intro') or ep.get('summary') or '')}</p>
+        <div class="ep-follow" data-reveal>
+          <a href="{CHANNEL}?sub_confirmation=1" class="btn btn--accent" target="_blank" rel="noopener" data-i18n="ep_subscribe">訂閱 YouTube 頻道</a>
+          <a href="{FB_PAGE}" class="btn btn--outline" target="_blank" rel="noopener" data-i18n="ep_follow_fb">追蹤 Facebook 粉專</a>
+          <span class="ep-follow__note" data-i18n="ep_schedule">每週三上午 10:00 更新</span>
+        </div>{nav_html}
       </div>
     </section>
 {''.join(blocks)}
@@ -456,8 +495,11 @@ def update_sitemap(db):
     s = SITEMAP.read_text(encoding="utf-8")
     if VIDEO_NS not in s:
         s = s.replace("<urlset ", f"<urlset {VIDEO_NS}\n        ", 1)
-    s = re.sub(r"\n  <url>\s*<loc>https://www\.hsinchan\.com/video-[^<]+</loc>.*?</url>\n",
-               "\n", s, flags=re.S)
+    # 不吃結尾換行：相鄰兩個區塊若共用同一個換行，re.sub 會跳過下一個，
+    # 每次重建就多留一份重複的項目（曾經發生過）
+    s = re.sub(r"[ \t]*<url>\s*<loc>https://www\.hsinchan\.com/video-[^<]+</loc>.*?</url>[ \t]*\n?",
+               "", s, flags=re.S)
+    s = re.sub(r"\n{3,}", "\n\n", s)
 
     blocks = []
     for ep in db["episodes"]:
@@ -481,6 +523,78 @@ def update_sitemap(db):
     s = s.replace("</urlset>", "\n".join(blocks) + "\n</urlset>")
     SITEMAP.write_bytes(s.replace("\r\n", "\n").encode("utf-8"))
     print(f"   sitemap：{len(blocks)} 集含影片擴充欄位")
+
+
+def update_feed(db):
+    """Atom 訂閱源：Feedly 等閱讀器、Bing 與 LLM 爬蟲都會定期抓 feed 找新內容"""
+    eps = db["episodes"][:30]
+    updated = (eps[0].get("publish_at") or f"{eps[0]['published']}T10:00:00+08:00") if eps \
+        else "2026-11-03T10:00:00+08:00"
+    entries = []
+    for ep in eps:
+        when = ep.get("publish_at") or f"{ep['published']}T10:00:00+08:00"
+        pts = "".join(f"<li>{e(p)}</li>" for p in ep.get("key_points") or [])
+        content = (f"<p>{e(ep.get('intro') or ep.get('summary') or '')}</p>"
+                   + (f"<ol>{pts}</ol>" if pts else "")
+                   + f'<p><a href="https://www.youtube.com/watch?v={ep["id"]}">YouTube</a></p>')
+        entries.append(f"""  <entry>
+    <title>{e(ep['title'])}</title>
+    <link href="{BASE}{page_url(ep)}"/>
+    <id>{BASE}{page_url(ep)}</id>
+    <published>{when}</published>
+    <updated>{when}</updated>
+    <summary>{e((ep.get('intro') or ep.get('summary') or ep['title'])[:300])}</summary>
+    <content type="html">{e(content)}</content>
+  </entry>""")
+    feed = f"""<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-TW">
+  <title>{e(db['show'])}｜欣晨工業</title>
+  <subtitle>用第一性原理與五步演算法拆解智慧製造，每週三上午 10:00 更新</subtitle>
+  <link href="{BASE}videos.html"/>
+  <link rel="self" href="{BASE}feed.xml"/>
+  <id>{BASE}videos.html</id>
+  <updated>{updated}</updated>
+  <author><name>欣晨工業有限公司 Hsin-Chan Industrial</name><uri>{BASE}</uri></author>
+{chr(10).join(entries)}
+</feed>
+"""
+    write(FEED, feed)
+
+
+def update_llms(db):
+    """llms.txt / llms-full.txt 的集數清單，只改標記之間的內容
+
+    llms.txt 列每集的標題、網址與重點；llms-full.txt 再加上 SOP 與效益。
+    LLM 回答「怎麼導入智慧製造」這類問題時，引用得到的是具體作法，
+    出處則指回欣晨的官網。
+    """
+    for path in LLMS:
+        if not path.exists():
+            continue
+        full = path.name == "llms-full.txt"
+        s = path.read_text(encoding="utf-8")
+        if LLMS_START not in s:
+            s = s.rstrip("\n") + (
+                "\n\n## 11. 影片節目逐集內容 / Video Episodes\n\n" if full
+                else "\n\n### 集數 / Episodes\n\n") + f"{LLMS_START}\n{LLMS_END}\n"
+        out = []
+        for ep in db["episodes"]:
+            out.append(f"#### EP.{ep['no']}　{ep['title']}\n"
+                       f"- 發布：{ep['published']}　片長：{mmss(ep['seconds'])}\n"
+                       f"- 文章頁：{BASE}{page_url(ep)}\n"
+                       f"- YouTube：https://www.youtube.com/watch?v={ep['id']}")
+            if ep.get("key_points"):
+                out.append("重點：\n" + "\n".join(f"- {p}" for p in ep["key_points"]))
+            if full and ep.get("sop_steps"):
+                out.append("導入 SOP（依質疑→刪除→簡化→加快→自動化排序）：\n"
+                           + "\n".join(f"{i}. {x}" for i, x in enumerate(ep["sop_steps"], 1)))
+            if full and ep.get("benefits"):
+                out.append("執行效益：\n" + "\n".join(f"- {b}" for b in ep["benefits"]))
+            out.append("")
+        a = s.index(LLMS_START) + len(LLMS_START)
+        b = s.index(LLMS_END)
+        s = s[:a] + "\n" + "\n".join(out) + s[b:]
+        write(path, s)
 
 
 def write(path, text):
@@ -528,7 +642,9 @@ def main():
         write(ROOT / page_url(ep), build_episode(db, ep, header, footer, prev_ep, next_ep))
     update_index(db)
     update_sitemap(db)
-    print(f"已重建：videos.html、{len(db['episodes'])} 個單集頁、首頁最新一集、sitemap")
+    update_feed(db)
+    update_llms(db)
+    print(f"已重建：videos.html、{len(db['episodes'])} 個單集頁、首頁最新一集、sitemap、feed、llms")
 
 
 if __name__ == "__main__":

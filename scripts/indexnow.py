@@ -39,7 +39,7 @@ def file_to_url(name):
         return BASE
     if name.endswith(".html"):
         return BASE + name
-    if name in ("sitemap.xml", "llms.txt", "llms-full.txt", "robots.txt"):
+    if name in ("sitemap.xml", "feed.xml", "llms.txt", "llms-full.txt", "robots.txt"):
         return BASE + name
     return None
 

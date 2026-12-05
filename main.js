@@ -1377,6 +1377,10 @@ const translations = {
     ep_sop: "導入 SOP：明天就能開始",
     ep_benefits: "執行效益",
     ep_chapters: "章節",
+    ep_transcript: "完整逐字稿",
+    ep_transcript_open: "展開完整逐字稿",
+    ep_follow_fb: "追蹤 Facebook 粉專",
+    ep_schedule: "每週三上午 10:00 更新",
   },
 
   ja: {
@@ -2731,6 +2735,10 @@ const translations = {
     ep_sop: "導入SOP：明日から始められる手順",
     ep_benefits: "期待できる効果",
     ep_chapters: "チャプター",
+    ep_transcript: "全文書き起こし",
+    ep_transcript_open: "全文書き起こしを表示",
+    ep_follow_fb: "Facebookページをフォロー",
+    ep_schedule: "毎週水曜 10:00（台湾時間）更新",
   },
 
   en: {
@@ -4085,6 +4093,10 @@ const translations = {
     ep_sop: "SOP: steps you can start tomorrow",
     ep_benefits: "Expected benefits",
     ep_chapters: "Chapters",
+    ep_transcript: "Full transcript",
+    ep_transcript_open: "Show full transcript",
+    ep_follow_fb: "Follow on Facebook",
+    ep_schedule: "New episode every Wednesday, 10:00 (Taiwan)",
   },
 };
 

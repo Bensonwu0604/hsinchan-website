@@ -33,7 +33,7 @@ jobs:
 
       - name: Commit and notify Bing
         run: |
-          git add videos.json videos.html video-*.html index.html sitemap.xml
+          git add videos.json videos.html video-*.html index.html sitemap.xml feed.xml llms.txt llms-full.txt
           if git diff --cached --quiet; then
             echo "沒有新上線的集數"; exit 0
           fi
