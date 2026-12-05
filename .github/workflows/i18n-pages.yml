@@ -1,0 +1,46 @@
+name: 重建英日文靜態頁
+
+# 中文頁或翻譯表（main.js）改了，/en/、/ja/ 的靜態頁要跟著重建，
+# 否則 LLM 與搜尋引擎看到的外文版會停在舊內容。
+# 本機修改時通常已一併重建，這裡沒有差異就不會產生 commit。
+on:
+  push:
+    branches: [main]
+    paths:
+      - '*.html'
+      - 'main.js'
+      - 'content.json'
+      - 'scripts/build_i18n_pages.py'
+      - 'scripts/i18n_ld_extra.json'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build, commit and notify Bing
+        run: |
+          (cd scripts && python build_i18n_pages.py)
+          git add en ja sitemap.xml llms.txt $(git ls-files '*.html')
+          if git diff --cached --quiet; then
+            echo "英日文頁已是最新"; exit 0
+          fi
+          CHANGED=$(git diff --cached --name-only | tr '\n' ' ')
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: 重建英日文靜態頁（自動）"
+          git pull --rebase origin main
+          git push
+          # 機器人推送不會觸發 indexnow.yml，這裡自己通知
+          python scripts/indexnow.py --files $CHANGED --wait || true

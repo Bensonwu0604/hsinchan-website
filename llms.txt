@@ -26,6 +26,46 @@
 - [人力資源 / Careers](https://www.hsinchan.com/careers.html): 職缺、福利、應徵方式
 - [聯絡我們 / Contact](https://www.hsinchan.com/contact.html): 地址、電話、線上詢問
 
+<!-- I18N-PAGES:START -->
+## 英文與日文版 / English & Japanese Versions
+
+Every product and service page is also published as static English and Japanese HTML.
+
+### English pages
+- [Products](https://www.hsinchan.com/en/products.html): Hsin-Chan Industrial Co., Ltd.'s six high-temperature industrial consumable product lines deliver reliable material solutions for demanding environments across the semiconductor, foundry, and energy industries.
+- [Services](https://www.hsinchan.com/en/services.html): Seven services spanning planning to handover, suited to precision manufacturing and automation lines.
+- [Industrial Heaters](https://www.hsinchan.com/en/product-heater.html): Precision heating elements for everything from injection molding to aluminum die casting, rated up to 1200°C, with full customization support.
+- [Thermocouples](https://www.hsinchan.com/en/product-thermocouple.html): Hsin-Chan Industrial is a professional thermocouple manufacturer in Taiwan, offering a full range of industrial thermocouples — Types K, J, T, E, R, S, and B — covering -200°C to +1820°C and compliant with the IEC 584 international standard.
+- [Integrated Barrels](https://www.hsinchan.com/en/product-integrated-barrel.html): Hsin-Chan Industrial is a professional barrel manufacturer in Taiwan, offering a seamless, single-piece design that eliminates the leakage risks of conventional barrels. Made from bimetallic alloy or nitrided alloy for outstanding wear and corrosion resistance.
+- [Silicon Carbide Protection Tubes](https://www.hsinchan.com/en/product-sic-tube.html): Hsin-Chan Industrial is a professional SiC protection tube manufacturer in Taiwan. Made from high-purity silicon carbide (SiC), rated above 1600°C with excellent thermal shock resistance, oxidation resistance, and corrosion resistance — ideal for semiconductor processes and aluminum casting environments.
+- [Refractory Materials](https://www.hsinchan.com/en/product-refractory.html): Hsin-Chan Industrial is a professional refractory materials manufacturer in Taiwan, offering refractory bricks, refractory mortar, and shaped refractory products rated up to 1800°C — suited to a wide range of metallurgical furnaces, industrial kilns, and high-temperature process equipment.
+- [High-Concentration Nano-Bubble Fluid Module](https://www.hsinchan.com/en/product-graphite-tube.html): Hsin-Chan Industrial is a professional nano-bubble equipment manufacturer in Taiwan, generating high-concentration nano-bubble fluid with bubble sizes under 100nm, for use in semiconductor processes, medical devices, and liquid cooling systems — delivering energy savings, high density, and chemical-free cleaning.
+- [Digital Twin Automation Planning](https://www.hsinchan.com/en/service-digital-twin.html): Before physical construction, simulate the entire production line operation virtually using digital twin technology. 3D models and dynamic simulation identify design flaws early, significantly reducing construction risk and modification costs.
+- [Robotic Arm Applications](https://www.hsinchan.com/en/service-robot-integration.html): Hsin-Chan Industrial is a robotic arm integrator in Taiwan, integrating major brand industrial robots (FANUC, ABB, KUKA, Yaskawa, etc.) for handling, welding, assembly, and dispensing applications, combined with end-effector design and path planning to build efficient, flexible production lines.
+- [Custom Machine Design & Build](https://www.hsinchan.com/en/service-custom-automation.html): From customer requirements analysis, mechanism design, engineering drawings, and component manufacturing to complete assembly, programming, and on-site commissioning — full turnkey automation equipment design and manufacturing.
+- [Machine Vision Inspection](https://www.hsinchan.com/en/service-machine-vision.html): Hsin-Chan Industrial is a machine vision (AOI) provider in Taiwan, combining industrial cameras, high-precision lenses, and AI image analysis to achieve product appearance defect detection, dimensional measurement, barcode recognition, and position guidance — replacing manual inspection.
+- [Fixture & Jig Design](https://www.hsinchan.com/en/service-fixture-design.html): Hsin-Chan Industrial is a fixture and jig manufacturer in Taiwan, designing and manufacturing high-precision fixtures and jigs for automated assembly, machining, and inspection processes. Precise positioning and clamping ensures consistent machining positions for every product, improving yield rates.
+- [Equipment Intelligence Upgrade](https://www.hsinchan.com/en/service-smart-upgrade.html): Retrofit existing traditional equipment with PLC, HMI, and IoT modules to enable remote monitoring, data collection, and predictive maintenance — upgrading legacy production lines digitally with minimal investment.
+- [High-Concentration Nano-Bubble Fluid Industrial Applications](https://www.hsinchan.com/en/service-nano-bubble.html): Deploys high-concentration nano-bubble fluid modules for semiconductor process water, biomedical equipment cleaning, and data center liquid cooling — covering selection assessment, piping integration, and performance validation. Physical nano-bubbles replace chemical additives, delivering an energy-saving, chemical-free process upgrade.
+
+### 日本語ページ
+- [製品情報](https://www.hsinchan.com/ja/products.html): 欣晨工業有限公司の6大高温工業用消耗品ラインは、半導体・鋳造・エネルギーなどの産業に、過酷な環境下でも信頼性の高い素材ソリューションを提供します。
+- [サービス項目](https://www.hsinchan.com/ja/services.html): 7つのサービスで計画から納品までを網羅し、精密製造・自動化ラインに対応します。
+- [産業用ヒーター](https://www.hsinchan.com/ja/product-heater.html): 射出成形からアルミ鋳造まで対応する精密加熱エレメント。最高使用温度1200°C、フルカスタム仕様に対応します。
+- [熱電対](https://www.hsinchan.com/ja/product-thermocouple.html): 欣晨工業は台湾の専門熱電対メーカーです。K、J、T、E、R、S、B型まで全シリーズの工業用熱電対を取り揃え、測温範囲は-200°C～+1820°C、IEC 584国際規格に準拠しています。
+- [一体型バレル](https://www.hsinchan.com/ja/product-integrated-barrel.html): 欣晨工業は台湾の専門バレルメーカーです。一体成形によるシームレス設計で、従来のバレルにあった漏れのリスクを解消。バイメタル合金や窒化合金材質により、優れた耐摩耗性と耐腐食性を実現します。
+- [炭化ケイ素保護管](https://www.hsinchan.com/ja/product-sic-tube.html): 欣晨工業は台湾の専門SiC保護管メーカーです。高純度炭化ケイ素（SiC）製で、耐熱温度1600°C以上、優れた耐熱衝撃性・耐酸化性・耐腐食性を備え、半導体プロセスやアルミ鋳造の高温環境に適しています。
+- [耐火材料](https://www.hsinchan.com/ja/product-refractory.html): 欣晨工業は台湾の専門耐火材料メーカーです。耐火レンガ、耐火キャスタブル、定形耐火製品を提供し、耐熱温度1800°Cに対応、各種冶金炉、工業窯炉、高温プロセス設備に適しています。
+- [高濃度ナノバブル流体モジュール](https://www.hsinchan.com/ja/product-graphite-tube.html): 欣晨工業は台湾の専門ナノバブル設備メーカーです。気泡サイズ100nm未満の高濃度ナノバブル流体を生成し、半導体プロセス、医療機器、液冷システムに応用。省エネ・高密度・薬剤不使用のクリーンな効果を実現します。
+- [デジタルツイン自動化設計](https://www.hsinchan.com/ja/service-digital-twin.html): 実体構築前にデジタルツイン技術で仮想環境において生産ラインの運用を完全シミュレーション。3Dモデルと動的シミュレーションで設計上の欠陥を事前に発見し、建設リスクと修正コストを大幅に削減します。
+- [ロボットアーム応用](https://www.hsinchan.com/ja/service-robot-integration.html): 欣晨工業は台湾のロボットアーム統合メーカーです。主要ブランドの産業用ロボット（FANUC・ABB・KUKA・Yaskawa等）を統合し、搬送・溶接・組立・塗布など多様な用途に対応。エンドエフェクター設計と経路計画で高効率フレキシブル生産ラインを構築します。
+- [単機自動化設計製造](https://www.hsinchan.com/ja/service-custom-automation.html): 顧客要件分析・機構概念設計・工程図面作成・部品加工製造から、完成機組立・プログラム作成・現場調整まで、完全一貫の自動化設備設計製造サービスを提供します。
+- [視覚検査](https://www.hsinchan.com/ja/service-machine-vision.html): 欣晨工業は台湾の画像検査（AOI）メーカーです。産業用カメラ・高精度レンズ・AI画像解析を組み合わせ、製品外観の欠陥検出・寸法測定・バーコード識別・位置誘導を実現。目視検査に代わり、検査効率と一貫性を大幅に向上させます。
+- [治具設計製造](https://www.hsinchan.com/ja/service-fixture-design.html): 欣晨工業は台湾の治具メーカーです。自動化組立・加工・検査プロセス向けの高精度工作治具・固定具を設計・製造。精確な位置決めとクランプ設計により、すべての製品の加工位置の一貫性を確保し、良品率を向上させます。
+- [設備インテリジェント化](https://www.hsinchan.com/ja/service-smart-upgrade.html): 既存の従来型設備にPLC・HMI・IoTモジュールを追加し、遠隔監視・データ収集・予知保全機能を実現。設備を全面更新することなく、最小限の投資で生産ラインのデジタル化レベルを向上させます。
+- [高濃度ナノバブル流体産業応用](https://www.hsinchan.com/ja/service-nano-bubble.html): 半導体プロセス用水、生医療機器洗浄、データセンター液冷などの分野に高濃度ナノバブル流体モジュールを導入。選定評価、配管統合設置、性能検証を提供し、物理的なナノバブルで化学薬品を代替し、省エネかつ薬品不使用のプロセスアップグレードを実現します。
+<!-- I18N-PAGES:END -->
+
 ## 核心實體資訊 / Core Entity
 
 | 欄位 | 內容 |

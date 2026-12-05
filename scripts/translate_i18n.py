@@ -18,7 +18,6 @@ import sys
 import time
 from pathlib import Path
 
-import anthropic
 
 ROOT = Path(__file__).resolve().parent.parent
 MAIN_JS = ROOT / "main.js"
@@ -199,6 +198,8 @@ def main():
                 print(f"   {k}: {zh[k][:50]}")
         return
 
+    # 延後匯入：build_i18n_pages.py 只借用本檔的掃描器，不需要安裝 SDK
+    import anthropic
     client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
     results = {"ja": {}, "en": {}}
 

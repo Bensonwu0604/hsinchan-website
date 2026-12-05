@@ -28,12 +28,12 @@ jobs:
           python-version: '3.12'
 
       - name: Rebuild video pages
-        run: python build_videos_page.py
+        run: python build_videos_page.py && python build_i18n_pages.py
         working-directory: scripts
 
       - name: Commit and notify Bing
         run: |
-          git add videos.json videos.html video-*.html index.html sitemap.xml feed.xml llms.txt llms-full.txt
+          git add videos.json videos.html video-*.html index.html sitemap.xml feed.xml llms.txt llms-full.txt en ja
           if git diff --cached --quiet; then
             echo "沒有新上線的集數"; exit 0
           fi

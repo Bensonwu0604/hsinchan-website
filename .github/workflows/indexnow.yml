@@ -9,6 +9,8 @@ on:
     branches: [main]
     paths:
       - '*.html'
+      - 'en/*.html'
+      - 'ja/*.html'
       - 'sitemap.xml'
       - 'feed.xml'
       - 'llms.txt'

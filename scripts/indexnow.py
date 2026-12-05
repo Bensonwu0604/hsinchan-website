@@ -34,11 +34,14 @@ ENDPOINT = "https://api.indexnow.org/indexnow"
 
 
 def file_to_url(name):
-    name = Path(name).name
+    parts = Path(name).as_posix().split("/")
+    # 英日文靜態頁在 en/、ja/ 子目錄，網址要保留目錄
+    prefix = parts[-2] + "/" if len(parts) >= 2 and parts[-2] in ("en", "ja") else ""
+    name = parts[-1]
     if name == "index.html":
-        return BASE
+        return BASE + prefix
     if name.endswith(".html"):
-        return BASE + name
+        return BASE + prefix + name
     if name in ("sitemap.xml", "feed.xml", "llms.txt", "llms-full.txt", "robots.txt"):
         return BASE + name
     return None

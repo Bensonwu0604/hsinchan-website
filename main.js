@@ -4149,12 +4149,35 @@ const i18n = (() => {
     } catch (_) { return DEFAULT; }
   }
 
+  // /en/、/ja/ 底下是預先產生的靜態翻譯頁，語言由網址決定
+  const PATH_LANG = (window.location.pathname.match(/^\/(en|ja)\//) || [])[1] || null;
+
+  // 有靜態版本的頁面切換語言時直接換網址：每種語言都有自己的網址，
+  // 分享出去的連結與搜尋引擎看到的內容一致。沒有靜態版本的頁面維持就地切換。
+  function staticUrl(lang) {
+    const alt = document.querySelector(`link[rel="alternate"][hreflang="${LANG_ATTR[lang]}"]`);
+    if (!alt || alt.getAttribute('href').includes('?lang=')) return null;
+    const url = new URL(alt.getAttribute('href'), window.location.href);
+    // 本機預覽或預覽網域時留在同一個站台
+    return url.pathname + window.location.hash;
+  }
+
   function init() {
     document.querySelectorAll('.lang-btn').forEach(btn => {
-      btn.addEventListener('click', () => apply(btn.getAttribute('data-lang')));
+      btn.addEventListener('click', () => {
+        const lang = btn.getAttribute('data-lang');
+        const target = staticUrl(lang);
+        const here = window.location.pathname + window.location.hash;
+        if (target && target !== here && window.location.protocol !== 'file:') {
+          try { localStorage.setItem(STORAGE_KEY, lang); } catch (_) {}
+          window.location.href = target;
+          return;
+        }
+        apply(lang);
+      });
     });
     const urlLang = new URLSearchParams(window.location.search).get('lang');
-    apply(SUPPORTED.includes(urlLang) ? urlLang : saved());
+    apply(PATH_LANG || (SUPPORTED.includes(urlLang) ? urlLang : saved()));
   }
 
   return { init, apply, current: () => current };

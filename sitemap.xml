@@ -11,8 +11,8 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/"/>
-    <xhtml:link rel="alternate" hreflang="en"    href="https://www.hsinchan.com/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ja"    href="https://www.hsinchan.com/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="en"    href="https://www.hsinchan.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja"    href="https://www.hsinchan.com/ja/"/>
   </url>
 
   <!-- 公司簡介 -->
@@ -22,8 +22,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/about.html"/>
-    <xhtml:link rel="alternate" hreflang="en"    href="https://www.hsinchan.com/about.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ja"    href="https://www.hsinchan.com/about.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="en"    href="https://www.hsinchan.com/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ja"    href="https://www.hsinchan.com/ja/about.html"/>
   </url>
 
   <!-- 產品資訊 -->
@@ -33,8 +33,8 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/products.html"/>
-    <xhtml:link rel="alternate" hreflang="en"    href="https://www.hsinchan.com/products.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ja"    href="https://www.hsinchan.com/products.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="en"    href="https://www.hsinchan.com/en/products.html"/>
+    <xhtml:link rel="alternate" hreflang="ja"    href="https://www.hsinchan.com/ja/products.html"/>
   </url>
 
   <!-- 服務項目 -->
@@ -44,8 +44,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/services.html"/>
-    <xhtml:link rel="alternate" hreflang="en"    href="https://www.hsinchan.com/services.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ja"    href="https://www.hsinchan.com/services.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="en"    href="https://www.hsinchan.com/en/services.html"/>
+    <xhtml:link rel="alternate" hreflang="ja"    href="https://www.hsinchan.com/ja/services.html"/>
   </url>
 
   <!-- 新技術討論 -->
@@ -55,8 +55,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/technology.html"/>
-    <xhtml:link rel="alternate" hreflang="en"    href="https://www.hsinchan.com/technology.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ja"    href="https://www.hsinchan.com/technology.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="en"    href="https://www.hsinchan.com/en/technology.html"/>
+    <xhtml:link rel="alternate" hreflang="ja"    href="https://www.hsinchan.com/ja/technology.html"/>
   </url>
 
   <!-- ESG永續發展 -->
@@ -66,8 +66,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/esg.html"/>
-    <xhtml:link rel="alternate" hreflang="en"    href="https://www.hsinchan.com/esg.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ja"    href="https://www.hsinchan.com/esg.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="en"    href="https://www.hsinchan.com/en/esg.html"/>
+    <xhtml:link rel="alternate" hreflang="ja"    href="https://www.hsinchan.com/ja/esg.html"/>
   </url>
 
   <!-- 人力資源 -->
@@ -77,8 +77,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/careers.html"/>
-    <xhtml:link rel="alternate" hreflang="en"    href="https://www.hsinchan.com/careers.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ja"    href="https://www.hsinchan.com/careers.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="en"    href="https://www.hsinchan.com/en/careers.html"/>
+    <xhtml:link rel="alternate" hreflang="ja"    href="https://www.hsinchan.com/ja/careers.html"/>
   </url>
 
   <!-- 聯絡我們 -->
@@ -88,8 +88,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/contact.html"/>
-    <xhtml:link rel="alternate" hreflang="en"    href="https://www.hsinchan.com/contact.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ja"    href="https://www.hsinchan.com/contact.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="en"    href="https://www.hsinchan.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ja"    href="https://www.hsinchan.com/ja/contact.html"/>
   </url>
 
   <url>
@@ -230,6 +230,404 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/videos.html"/>
   </url>
 
+  <!-- I18N-PAGES:START -->
+  <url>
+    <loc>https://www.hsinchan.com/en/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/en/about.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/about.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/en/products.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/products.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/products.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/products.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/products.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/en/services.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/services.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/services.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/services.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/services.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/en/product-heater.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/product-heater.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/product-heater.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/product-heater.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/product-heater.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/en/product-thermocouple.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/product-thermocouple.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/product-thermocouple.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/product-thermocouple.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/product-thermocouple.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/en/product-integrated-barrel.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/product-integrated-barrel.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/product-integrated-barrel.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/product-integrated-barrel.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/product-integrated-barrel.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/en/product-sic-tube.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/product-sic-tube.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/product-sic-tube.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/product-sic-tube.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/product-sic-tube.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/en/product-refractory.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/product-refractory.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/product-refractory.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/product-refractory.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/product-refractory.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/en/product-graphite-tube.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/product-graphite-tube.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/product-graphite-tube.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/product-graphite-tube.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/product-graphite-tube.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/en/service-digital-twin.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/service-digital-twin.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/service-digital-twin.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/service-digital-twin.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/service-digital-twin.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/en/service-robot-integration.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/service-robot-integration.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/service-robot-integration.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/service-robot-integration.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/service-robot-integration.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/en/service-custom-automation.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/service-custom-automation.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/service-custom-automation.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/service-custom-automation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/service-custom-automation.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/en/service-machine-vision.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/service-machine-vision.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/service-machine-vision.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/service-machine-vision.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/service-machine-vision.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/en/service-fixture-design.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/service-fixture-design.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/service-fixture-design.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/service-fixture-design.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/service-fixture-design.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/en/service-smart-upgrade.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/service-smart-upgrade.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/service-smart-upgrade.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/service-smart-upgrade.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/service-smart-upgrade.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/en/service-nano-bubble.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/service-nano-bubble.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/service-nano-bubble.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/service-nano-bubble.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/service-nano-bubble.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/en/technology.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/technology.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/technology.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/technology.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/technology.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/en/esg.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/esg.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/esg.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/esg.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/esg.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/en/careers.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/careers.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/careers.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/careers.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/careers.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/en/contact.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/contact.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/en/privacy.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/ja/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/ja/about.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/about.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/ja/products.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/products.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/products.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/products.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/products.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/ja/services.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/services.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/services.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/services.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/services.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/ja/product-heater.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/product-heater.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/product-heater.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/product-heater.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/product-heater.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/ja/product-thermocouple.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/product-thermocouple.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/product-thermocouple.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/product-thermocouple.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/product-thermocouple.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/ja/product-integrated-barrel.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/product-integrated-barrel.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/product-integrated-barrel.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/product-integrated-barrel.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/product-integrated-barrel.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/ja/product-sic-tube.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/product-sic-tube.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/product-sic-tube.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/product-sic-tube.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/product-sic-tube.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/ja/product-refractory.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/product-refractory.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/product-refractory.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/product-refractory.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/product-refractory.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/ja/product-graphite-tube.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/product-graphite-tube.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/product-graphite-tube.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/product-graphite-tube.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/product-graphite-tube.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/ja/service-digital-twin.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/service-digital-twin.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/service-digital-twin.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/service-digital-twin.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/service-digital-twin.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/ja/service-robot-integration.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/service-robot-integration.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/service-robot-integration.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/service-robot-integration.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/service-robot-integration.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/ja/service-custom-automation.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/service-custom-automation.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/service-custom-automation.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/service-custom-automation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/service-custom-automation.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/ja/service-machine-vision.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/service-machine-vision.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/service-machine-vision.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/service-machine-vision.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/service-machine-vision.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/ja/service-fixture-design.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/service-fixture-design.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/service-fixture-design.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/service-fixture-design.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/service-fixture-design.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/ja/service-smart-upgrade.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/service-smart-upgrade.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/service-smart-upgrade.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/service-smart-upgrade.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/service-smart-upgrade.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/ja/service-nano-bubble.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/service-nano-bubble.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/service-nano-bubble.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/service-nano-bubble.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/service-nano-bubble.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/ja/technology.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/technology.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/technology.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/technology.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/technology.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/ja/esg.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/esg.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/esg.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/esg.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/esg.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/ja/careers.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/careers.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/careers.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/careers.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/careers.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/ja/contact.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/contact.html"/>
+  </url>
+  <url>
+    <loc>https://www.hsinchan.com/ja/privacy.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/privacy.html"/>
+  </url>
+  <!-- I18N-PAGES:END -->
   <url>
     <loc>https://www.hsinchan.com/video-Hf0P6wqY9HE.html</loc>
     <lastmod>2026-12-02</lastmod>

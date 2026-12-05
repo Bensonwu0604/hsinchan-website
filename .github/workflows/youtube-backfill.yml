@@ -45,8 +45,8 @@ jobs:
 
       - name: Rebuild pages, commit and notify Bing
         run: |
-          (cd scripts && python build_videos_page.py)
-          git add videos.json videos.html video-*.html index.html sitemap.xml feed.xml llms.txt llms-full.txt
+          (cd scripts && python build_videos_page.py && python build_i18n_pages.py)
+          git add videos.json videos.html video-*.html index.html sitemap.xml feed.xml llms.txt llms-full.txt en ja
           if git diff --cached --quiet; then
             echo "沒有變動"; exit 0
           fi
