@@ -133,4 +133,5 @@ jobs:
             scripts/hsinchan_video_*.mp4
             scripts/hsinchan_video_*.srt
             scripts/hsinchan_short_*.mp4
+            scripts/hsinchan_thumb_*.jpg
           retention-days: 3

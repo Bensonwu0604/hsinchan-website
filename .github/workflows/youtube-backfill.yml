@@ -1,6 +1,6 @@
-name: 補齊舊集數（播放清單＋官網逐字稿）
+name: 補齊舊集數（播放清單＋縮圖＋官網逐字稿）
 
-# 手動執行。把已發布的集數加入 YouTube 節目播放清單，並從我們自己上傳的
+# 手動執行。把已發布的集數加入 YouTube 節目播放清單、換上自訂縮圖，並從我們自己上傳的
 # 繁體中文字幕軌補回官網文章頁的逐字稿。可重複執行，不會重複加入或覆蓋。
 on:
   workflow_dispatch:
@@ -14,6 +14,15 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Install CJK fonts
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+
+      - name: Download display font
+        continue-on-error: true
+        run: |
+          mkdir -p scripts/fonts
+          curl -sfL --retry 3 --max-time 180 -o scripts/fonts/NotoSerifTC-Bold.otf             https://github.com/notofonts/noto-cjk/raw/main/Serif/SubsetOTF/TC/NotoSerifTC-Bold.otf
 
       - name: Set up Python
         uses: actions/setup-python@v5

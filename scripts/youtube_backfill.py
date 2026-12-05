@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""補齊已發布集數：加入節目播放清單、從字幕軌補回官網逐字稿
+"""補齊已發布集數：加入節目播放清單、換上自訂縮圖、從字幕軌補回官網逐字稿
 
 新功能上線前發布的集數不會自動享有這些好處，這支工具一次補齊。
 可重複執行：已在清單裡的不會重複加入，已有逐字稿的不會覆蓋。
@@ -18,6 +18,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import generate_video as gv  # noqa: E402
 from generate_video import _youtube_client, add_to_show_playlist  # noqa: E402
 
 DATA = Path(__file__).resolve().parent.parent / "videos.json"
@@ -62,10 +63,16 @@ def main():
     if not youtube:
         raise SystemExit("缺少 YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN")
     db = json.loads(DATA.read_text(encoding="utf-8"))
+    bold, _ = gv.load_fonts()
+    gv.DISPLAY_FONT = gv.load_display_font(bold)
     changed = False
     for ep in sorted(db["episodes"], key=lambda x: x["published"]):
         print(f"── {ep['id']}　{ep['title'][:30]}")
         add_to_show_playlist(ep["id"], youtube)
+        # 縮圖每次重設：設計調整後重跑一次，舊集數就一起更新
+        thumb = Path(f"/tmp/thumb_{ep['id']}.jpg")
+        gv.make_thumbnail(ep["title"], bold, thumb)
+        gv.set_youtube_thumbnail(ep["id"], thumb, youtube)
         if not ep.get("transcript"):
             tr = transcript_from_captions(youtube, ep["id"], ep.get("chapters") or [])
             if tr:

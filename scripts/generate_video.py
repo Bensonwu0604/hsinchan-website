@@ -539,6 +539,84 @@ def make_title_slide(topic_title, topic_tag, bold_path, reg_path, out_path, asse
 
     img.save(out_path)
 
+def _fit_lines(draw, text, font_path, max_w, max_lines, start, stop):
+    """由大到小試字級，回傳能在 max_lines 行內排下的 (字型, 各行)"""
+    for size in range(start, stop - 1, -4):
+        font = ImageFont.truetype(font_path, size)
+        lines = _wrap_cjk(draw, text, font, max_w)
+        if len(lines) <= max_lines:
+            return font, lines
+    font = ImageFont.truetype(font_path, stop)
+    return font, _wrap_cjk(draw, text, font, max_w)[:max_lines]
+
+
+def make_thumbnail(title, bold_path, out_path, image_path=None):
+    """YouTube 自訂縮圖（1280×720 JPEG）
+
+    YouTube 自動挑的影格常是說明投影片中段，手機上縮成一張郵票大小時
+    什麼字都看不清楚。觀眾決定點不點只看縮圖與標題，縮圖要做到：
+    一句鉤子、大到手機上也讀得到、高對比。片名以「：」拆成鉤子與解方兩段。
+    """
+    m = re.match(r"(.+?[：？?])\s*(.+)", title)
+    hook, answer = (m.group(1).rstrip("："), m.group(2)) if m else (title, "")
+
+    img = Image.new("RGB", (W, H))
+    draw_bg_gradient(img)
+    draw_hero_photo(img, "ev_line", image_path)
+    # 左側再壓暗一層，任何底圖上大字都讀得到
+    shade = Image.new("L", (W, H), 0)
+    sd = ImageDraw.Draw(shade)
+    for x in range(W):
+        sd.line([(x, 0), (x, H)], fill=int(200 * max(1 - x / (W * 0.75), 0)))
+    img.paste(Image.new("RGB", (W, H), BG), (0, 0), shade)
+    d = ImageDraw.Draw(img)
+
+    d.rectangle([0, 0, W, 14], fill=ACCENT)
+    d.text((90, 80), "第一性原理拆解智慧製造", font=ImageFont.truetype(bold_path, 52), fill=ACCENT_LT)
+
+    f_hook, hook_lines = _fit_lines(d, hook, DISPLAY_FONT or bold_path, 1250, 3, 170, 100)
+    y = 190
+    lh = int(f_hook.size * 1.18)
+    for line in hook_lines:
+        d.text((90, y), line, font=f_hook, fill=WHITE, stroke_width=5, stroke_fill=BG)
+        y += lh
+
+    if answer:
+        f_ans, ans_lines = _fit_lines(d, answer, bold_path, 1300, 2, 72, 50)
+        y += 30
+        pad = 22
+        alh = int(f_ans.size * 1.3)
+        box_w = max(d.textbbox((0, 0), l, font=f_ans)[2] for l in ans_lines) + pad * 2
+        d.rounded_rectangle([90, y, 90 + box_w, y + alh * len(ans_lines) + pad * 2 - (alh - f_ans.size)],
+                            radius=14, fill=ACCENT)
+        for k, line in enumerate(ans_lines):
+            d.text((90 + pad, y + pad + k * alh), line, font=f_ans, fill=WHITE)
+
+    d.text((90, H - 110), "欣晨工業 Hsin-Chan Industrial", font=ImageFont.truetype(bold_path, 40), fill=GRAY)
+    img.resize((1280, 720), Image.LANCZOS).save(out_path, "JPEG", quality=90)
+
+
+def set_youtube_thumbnail(video_id, thumb_path, youtube=None):
+    """上傳自訂縮圖。頻道沒完成電話驗證時 YouTube 回 403，只警告不中斷"""
+    youtube = youtube or _youtube_client()
+    if not youtube or not video_id:
+        return False
+    try:
+        youtube.thumbnails().set(videoId=video_id,
+                                 media_body=MediaFileUpload(str(thumb_path), mimetype="image/jpeg")
+                                 ).execute()
+        print(f"✅ 自訂縮圖已設定：{video_id}")
+        return True
+    except Exception as e:                              # noqa: BLE001
+        msg = str(e)
+        if "403" in msg or "forbidden" in msg.lower():
+            print("   ⚠️  無法設定自訂縮圖：頻道需先完成電話驗證"
+                  "（YouTube Studio → 設定 → 頻道 → 功能使用資格）")
+        else:
+            print(f"   ⚠️  自訂縮圖上傳失敗：{msg[:200]}")
+        return False
+
+
 def make_chapter_slide(index, total, title, bullets, icon_key, asset_key, bold_path, reg_path, out_path,
                        image_path=None, diagram=None):
     """每個 beat 一張：左欄圖說文字，右側放圖解或照片
@@ -1702,6 +1780,16 @@ def upload_short_to_youtube(short_path, ep_title, full_video_id, publish_at=None
 SHOW_PLAYLIST = "第一性原理拆解智慧製造"
 
 
+def _wait_playlist(youtube, pl_id, tries=8):
+    """剛建立的播放清單要過幾秒才查得到，馬上加影片會回 404 playlistNotFound"""
+    for k in range(tries):
+        try:
+            youtube.playlistItems().list(part="id", playlistId=pl_id, maxResults=1).execute()
+            return
+        except Exception:                               # noqa: BLE001
+            time.sleep(3 * (k + 1))
+
+
 def add_to_show_playlist(video_id, youtube=None):
     """把這一集加進節目播放清單，找不到清單就建一個
 
@@ -1730,6 +1818,7 @@ def add_to_show_playlist(video_id, youtube=None):
             "status": {"privacyStatus": "public"},
         }).execute()["id"]
         print(f"   🆕 建立播放清單「{SHOW_PLAYLIST}」")
+        _wait_playlist(youtube, pl_id)
     existing = youtube.playlistItems().list(part="contentDetails", playlistId=pl_id,
                                             videoId=video_id).execute()
     if not existing.get("items"):
@@ -2342,6 +2431,14 @@ def main():
 
         # 5b. Shorts：優先用腳本的 short 段落（問題 → 效益 → 執行步驟）；
         # 沒有或不合格時退回用開場 Hook。任何失敗都不影響長片發布。
+        # 5a. 自訂縮圖：鉤子大字＋解方，手機上縮小也讀得到
+        thumb_path = tmp / f"hsinchan_thumb_{date_str}.jpg"
+        try:
+            make_thumbnail(script["video_title"], bold_path, thumb_path, images.get("00_hook"))
+        except Exception as e:                          # noqa: BLE001
+            print(f"   ⚠️  縮圖製作失敗，改用 YouTube 自動縮圖：{str(e)[:200]}")
+            thumb_path = None
+
         short_path = tmp / f"hsinchan_short_{date_str}.mp4"
         short_sh = None                                 # 腳本版短片的內容，供 Reels 說明使用
         try:
@@ -2366,6 +2463,8 @@ def main():
                 Path(f"hsinchan_video_{date_str}.{lang}.srt").write_text(body, encoding="utf-8")
             if short_path:
                 shutil.copy(short_path, Path(f"hsinchan_short_{date_str}.mp4"))
+            if thumb_path:
+                shutil.copy(thumb_path, Path(f"hsinchan_thumb_{date_str}.jpg"))
             print(f"\n✅ Dry run 完成，影片儲存為：{out}")
             print(f"   字幕：{'、'.join(srt_files)}")
             if short_path:
@@ -2388,6 +2487,8 @@ def main():
         )
         # 字幕軌必須在影片上傳完成、拿到 video_id 之後才能掛上去
         upload_captions(yt_id, srt_files)
+        if yt_id and thumb_path:
+            set_youtube_thumbnail(yt_id, thumb_path)
         if yt_id and not UPLOAD_TEST:
             try:
                 add_to_show_playlist(yt_id)
