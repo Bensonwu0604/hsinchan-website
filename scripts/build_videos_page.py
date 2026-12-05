@@ -174,6 +174,9 @@ def head(title, desc, canonical, ld, og_image=f"{BASE}Logo.jpg"):
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="{e(desc)}">
   <meta name="author" content="欣晨工業有限公司">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="canonical" href="{canonical}">
 
   <meta property="og:type" content="website">
@@ -401,12 +404,12 @@ def build_episode(db, ep, header, footer, prev_ep, next_ep):
 
     <section class="section prod-detail" id="watch" aria-label="影片">
       <div class="container ep-article">
-        <div class="ep-embed" data-reveal>
+        <div class="ep-embed">
           <iframe src="https://www.youtube-nocookie.com/embed/{ep['id']}" title="{e(title)}"
                   loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
                   allowfullscreen></iframe>
         </div>
-        <p class="ep-intro" data-reveal>{e(ep.get('intro') or ep.get('summary') or '')}</p>
+        <p class="ep-intro">{e(ep.get('intro') or ep.get('summary') or '')}</p>
         <div class="ep-follow" data-reveal>
           <a href="{CHANNEL}?sub_confirmation=1" class="btn btn--accent" target="_blank" rel="noopener" data-i18n="ep_subscribe">訂閱 YouTube 頻道</a>
           <a href="{FB_PAGE}" class="btn btn--outline" target="_blank" rel="noopener" data-i18n="ep_follow_fb">追蹤 Facebook 粉專</a>
