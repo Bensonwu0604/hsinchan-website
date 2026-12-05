@@ -517,12 +517,33 @@ const cursorGlow = (() => {
 })();
 
 /* ═══════════════════════════════════════════════════════════════════════════
+   YOUTUBE FACADE — 單集頁先顯示縮圖，點擊才換成 YouTube 播放器
+   ═══════════════════════════════════════════════════════════════════════════ */
+const ytFacade = (() => {
+  function init() {
+    document.querySelectorAll('.ep-embed__facade[data-yt]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(btn.dataset.yt)}?autoplay=1&rel=0`;
+        iframe.title = btn.dataset.title || 'YouTube video';
+        iframe.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+        iframe.allowFullscreen = true;
+        btn.replaceWith(iframe);
+        iframe.focus();
+      }, { once: true });
+    });
+  }
+  return { init };
+})();
+
+/* ═══════════════════════════════════════════════════════════════════════════
    INIT — Bootstrap all modules
    ═══════════════════════════════════════════════════════════════════════════ */
 document.addEventListener('DOMContentLoaded', () => {
   i18n.init();
   nav.init();
   scrollReveal.init();
+  ytFacade.init();
 
   // 其餘模組等瀏覽器畫出第一格之後再啟動。heroCanvas 等模組一開始就讀元素尺寸，
   // 會強迫瀏覽器在第一次繪製前把整頁排版完（首頁實測約 0.23 秒、手機約 1 秒），

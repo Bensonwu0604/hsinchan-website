@@ -200,7 +200,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet" media="print" data-async-css>
   <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="style.css?v=37b649249f">
+  <link rel="stylesheet" href="style.css?v=638f40699d">
 </head>
 <body>
   <a href="#main-content" class="skip-link">跳到主要內容 / Skip to content</a>
@@ -269,9 +269,18 @@
     <section class="section prod-detail" id="watch" aria-label="影片">
       <div class="container ep-article">
         <div class="ep-embed">
-          <iframe src="https://www.youtube-nocookie.com/embed/Cgn7qaZ5iR0" title="裝了智慧電表卻沒省電？先算能耗理論下限，再決定電表裝哪裡"
+          <!-- 先放縮圖，點了才載入 YouTube 播放器：嵌入本身約 1 MB 腳本並設第三方 Cookie，
+               單集頁的載入時間大半花在這裡。Google 由 VideoObject 與影片 sitemap 認得這支影片。 -->
+          <button class="ep-embed__facade" type="button" data-yt="Cgn7qaZ5iR0" data-title="裝了智慧電表卻沒省電？先算能耗理論下限，再決定電表裝哪裡"
+                  aria-label="播放影片：裝了智慧電表卻沒省電？先算能耗理論下限，再決定電表裝哪裡">
+            <img src="https://i.ytimg.com/vi/Cgn7qaZ5iR0/hqdefault.jpg"
+                 srcset="https://i.ytimg.com/vi/Cgn7qaZ5iR0/hqdefault.jpg 480w, https://i.ytimg.com/vi/Cgn7qaZ5iR0/sddefault.jpg 640w, https://i.ytimg.com/vi/Cgn7qaZ5iR0/maxresdefault.jpg 1280w"
+                 sizes="(max-width: 960px) 100vw, 920px" alt="" width="1280" height="720" fetchpriority="high">
+            <span class="ep-embed__play" aria-hidden="true"></span>
+          </button>
+          <noscript><iframe src="https://www.youtube-nocookie.com/embed/Cgn7qaZ5iR0" title="裝了智慧電表卻沒省電？先算能耗理論下限，再決定電表裝哪裡"
                   loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
-                  allowfullscreen></iframe>
+                  allowfullscreen></iframe></noscript>
         </div>
         <p class="ep-intro">工廠裝了一整面牆的能源儀表板，電費卻幾乎沒動——問題通常不在電表，而在沒有人拿那些數字做決定。
 
@@ -640,7 +649,7 @@
     </div>
   </footer>
 
-  <script src="main.js?v=fbf55308ba"></script>
+  <script src="main.js?v=70b4ad3cd8"></script>
 </body>
 </html>
 

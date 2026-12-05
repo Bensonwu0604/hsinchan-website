@@ -4702,6 +4702,47 @@ h1, h2, h3, h4, h5, h6 {
 }
 .ep-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
+/* 點擊才載入播放器的縮圖。hqdefault 是 4:3 加黑邊，cover 剛好裁掉黑邊 */
+.ep-embed__facade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  background: #000;
+}
+.ep-embed__facade img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.ep-embed__play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 72px;
+  height: 50px;
+  margin: -25px 0 0 -36px;
+  border-radius: 14px;
+  background: rgba(23,23,23,0.82);
+  transition: background var(--t-base), transform var(--t-base);
+}
+.ep-embed__play::after {
+  content: '';
+  position: absolute;
+  left: 29px;
+  top: 15px;
+  border-style: solid;
+  border-width: 10px 0 10px 17px;
+  border-color: transparent transparent transparent #fff;
+}
+.ep-embed__facade:hover .ep-embed__play,
+.ep-embed__facade:focus-visible .ep-embed__play { background: #FF0000; transform: scale(1.08); }
+.ep-embed__facade:focus-visible { outline: 3px solid var(--c-accent); outline-offset: 3px; }
+
 .ep-intro {
   margin: 2rem 0 0;
   font-size: 1.05rem;

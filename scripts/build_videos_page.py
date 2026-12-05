@@ -405,9 +405,18 @@ def build_episode(db, ep, header, footer, prev_ep, next_ep):
     <section class="section prod-detail" id="watch" aria-label="影片">
       <div class="container ep-article">
         <div class="ep-embed">
-          <iframe src="https://www.youtube-nocookie.com/embed/{ep['id']}" title="{e(title)}"
+          <!-- 先放縮圖，點了才載入 YouTube 播放器：嵌入本身約 1 MB 腳本並設第三方 Cookie，
+               單集頁的載入時間大半花在這裡。Google 由 VideoObject 與影片 sitemap 認得這支影片。 -->
+          <button class="ep-embed__facade" type="button" data-yt="{ep['id']}" data-title="{e(title)}"
+                  aria-label="播放影片：{e(title)}">
+            <img src="https://i.ytimg.com/vi/{ep['id']}/hqdefault.jpg"
+                 srcset="https://i.ytimg.com/vi/{ep['id']}/hqdefault.jpg 480w, https://i.ytimg.com/vi/{ep['id']}/sddefault.jpg 640w, https://i.ytimg.com/vi/{ep['id']}/maxresdefault.jpg 1280w"
+                 sizes="(max-width: 960px) 100vw, 920px" alt="" width="1280" height="720" fetchpriority="high">
+            <span class="ep-embed__play" aria-hidden="true"></span>
+          </button>
+          <noscript><iframe src="https://www.youtube-nocookie.com/embed/{ep['id']}" title="{e(title)}"
                   loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
-                  allowfullscreen></iframe>
+                  allowfullscreen></iframe></noscript>
         </div>
         <p class="ep-intro">{e(ep.get('intro') or ep.get('summary') or '')}</p>
         <div class="ep-follow" data-reveal>

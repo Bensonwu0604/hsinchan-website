@@ -200,7 +200,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet" media="print" data-async-css>
   <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="style.css?v=37b649249f">
+  <link rel="stylesheet" href="style.css?v=638f40699d">
 </head>
 <body>
   <a href="#main-content" class="skip-link">跳到主要內容 / Skip to content</a>
@@ -269,9 +269,18 @@
     <section class="section prod-detail" id="watch" aria-label="影片">
       <div class="container ep-article">
         <div class="ep-embed">
-          <iframe src="https://www.youtube-nocookie.com/embed/Hf0P6wqY9HE" title="裝了 OPC UA 仍沒效益：先替每個感測點找到決策者"
+          <!-- 先放縮圖，點了才載入 YouTube 播放器：嵌入本身約 1 MB 腳本並設第三方 Cookie，
+               單集頁的載入時間大半花在這裡。Google 由 VideoObject 與影片 sitemap 認得這支影片。 -->
+          <button class="ep-embed__facade" type="button" data-yt="Hf0P6wqY9HE" data-title="裝了 OPC UA 仍沒效益：先替每個感測點找到決策者"
+                  aria-label="播放影片：裝了 OPC UA 仍沒效益：先替每個感測點找到決策者">
+            <img src="https://i.ytimg.com/vi/Hf0P6wqY9HE/hqdefault.jpg"
+                 srcset="https://i.ytimg.com/vi/Hf0P6wqY9HE/hqdefault.jpg 480w, https://i.ytimg.com/vi/Hf0P6wqY9HE/sddefault.jpg 640w, https://i.ytimg.com/vi/Hf0P6wqY9HE/maxresdefault.jpg 1280w"
+                 sizes="(max-width: 960px) 100vw, 920px" alt="" width="1280" height="720" fetchpriority="high">
+            <span class="ep-embed__play" aria-hidden="true"></span>
+          </button>
+          <noscript><iframe src="https://www.youtube-nocookie.com/embed/Hf0P6wqY9HE" title="裝了 OPC UA 仍沒效益：先替每個感測點找到決策者"
                   loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
-                  allowfullscreen></iframe>
+                  allowfullscreen></iframe></noscript>
         </div>
         <p class="ep-intro">你的設備全都支援 OPC UA，但工廠可能一點都沒有變聰明。
 
@@ -641,7 +650,7 @@
     </div>
   </footer>
 
-  <script src="main.js?v=fbf55308ba"></script>
+  <script src="main.js?v=70b4ad3cd8"></script>
 </body>
 </html>
 
