@@ -56,7 +56,8 @@ def from_sitemap():
 def changed_since(ref):
     out = subprocess.run(["git", "diff", "--name-only", ref, "HEAD"],
                          cwd=ROOT, capture_output=True, text=True, check=True).stdout
-    return [f for f in out.split() if "/" not in f]   # 只取根目錄的網站檔
+    # 只取網站檔：根目錄與英日文子目錄（scripts/ 等不是網頁）
+    return [f for f in out.split() if "/" not in f or f.split("/")[0] in ("en", "ja")]
 
 
 def wait_live(url, timeout=240):
