@@ -2112,8 +2112,22 @@ h1, h2, h3, h4, h5, h6 {
   .adv-card { border-radius: var(--radius-md); }
 }
 
+/* 手機導覽列：公司名、語言切換、社群圖示加上選單鈕原本要約 430px，
+   375–500px 的手機會把選單鈕擠出畫面外，選單完全打不開。
+   縮小 Logo 與間距；最窄時社群圖示讓位給選單鈕（頁尾與聯絡頁仍有連結）。 */
+@media (max-width: 640px) {
+  .nav__container { gap: 0.6rem; }
+  .nav__logo { gap: 0.5rem; }
+  .nav__logo-img { height: 32px; }
+  .nav__logo-zh { font-size: 1.05rem; letter-spacing: 0.03em; }
+  .nav__actions { gap: 0.4rem; }
+  .nav__toggle { flex-shrink: 0; }
+}
+
 /* ─── 21. RESPONSIVE — SMALL MOBILE (≤ 480px) ─────────────────────────── */
 @media (max-width: 480px) {
+  .nav__fb-link,
+  .nav__yt-link { display: none; }
   .hero__cta { flex-direction: column; }
   .hero__cta .btn { width: 100%; justify-content: center; }
   .hero__metrics { gap: 0.85rem; }
@@ -4735,6 +4749,53 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--c-text-muted);
 }
 .ep-nav__link--next { grid-column: 2; text-align: right; }
+
+.ep-follow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: 1.75rem;
+}
+.ep-follow__note {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  color: var(--c-text-muted);
+}
+
+.ep-transcript {
+  margin-top: 1.5rem;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-md);
+  background: var(--c-bg);
+}
+.ep-transcript summary {
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--c-text);
+  transition: color var(--t-fast);
+}
+.ep-transcript summary:hover { color: var(--c-accent); }
+.ep-transcript summary:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }
+.ep-transcript[open] summary { border-bottom: 1px solid var(--c-border); }
+.ep-transcript__chapter { margin: 1.75rem 1.25rem 0.75rem; font-size: 1.05rem; }
+.ep-transcript__chapter a {
+  display: flex;
+  gap: 1rem;
+  color: var(--c-text);
+  text-decoration: none;
+}
+.ep-transcript__chapter a:hover { color: var(--c-accent); }
+.ep-transcript__lines { padding: 0 1.25rem 0.5rem; }
+.ep-transcript__lines p {
+  margin: 0 0 0.75rem;
+  line-height: 1.9;
+  color: var(--c-text-muted);
+}
+.ep-transcript__lines b { margin-right: 0.25rem; color: var(--c-text); font-weight: 600; }
+.ep-transcript > :last-child { padding-bottom: 1.25rem; }
 
 /* ── 首頁「最新一集」 ─────────────────────────────────────────── */
 .latest-ep { background: var(--c-surface); }
