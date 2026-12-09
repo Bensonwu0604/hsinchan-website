@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="機器人交接常出錯，問題多半不在頻寬，而在「最壞會晚到多久」。
+
+手臂末端每秒走兩公尺，時間差一毫秒，位置就偏兩毫米。很多產線在兩台手臂之間擺一張緩衝台，其實是在替交接時間的不確定買保險。這一集我們從物理極限拆解TSN時間敏感網路與工業機器人的依賴關係：訊號在銅線裡跑一百公尺只要半微秒，真正吃掉時間的">
+  <meta name="author" content="欣晨工業有限公司">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="canonical" href="https://www.hsinchan.com/video-IkXRHYEPh2s.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="工業機器人該不該上TSN？用速度×時間抖動一道算式判斷｜欣晨工業">
+  <meta property="og:description" content="機器人交接常出錯，問題多半不在頻寬，而在「最壞會晚到多久」。
+
+手臂末端每秒走兩公尺，時間差一毫秒，位置就偏兩毫米。很多產線在兩台手臂之間擺一張緩衝台，其實是在替交接時間的不確定買保險。這一集我們從物理極限拆解TSN時間敏感網路與工業機器人的依賴關係：訊號在銅線裡跑一百公尺只要半微秒，真正吃掉時間的">
+  <meta property="og:url" content="https://www.hsinchan.com/video-IkXRHYEPh2s.html">
+  <meta property="og:image" content="https://i.ytimg.com/vi/IkXRHYEPh2s/maxresdefault.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="工業機器人該不該上TSN？用速度×時間抖動一道算式判斷｜欣晨工業">
+  <meta name="twitter:description" content="機器人交接常出錯，問題多半不在頻寬，而在「最壞會晚到多久」。
+
+手臂末端每秒走兩公尺，時間差一毫秒，位置就偏兩毫米。很多產線在兩台手臂之間擺一張緩衝台，其實是在替交接時間的不確定買保險。這一集我們從物理極限拆解TSN時間敏感網路與工業機器人的依賴關係：訊號在銅線裡跑一百公尺只要半微秒，真正吃掉時間的">
+
+  <title>工業機器人該不該上TSN？用速度×時間抖動一道算式判斷｜欣晨工業</title>
+  <link rel="alternate" type="application/atom+xml" title="第一性原理拆解智慧製造" href="https://www.hsinchan.com/feed.xml">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.hsinchan.com/video-IkXRHYEPh2s.html",
+        "url": "https://www.hsinchan.com/video-IkXRHYEPh2s.html",
+        "name": "工業機器人該不該上TSN？用速度×時間抖動一道算式判斷",
+        "inLanguage": "zh-TW",
+        "isPartOf": {
+          "@id": "https://www.hsinchan.com/videos.html"
+        },
+        "mainEntity": {
+          "@id": "https://www.youtube.com/watch?v=IkXRHYEPh2s"
+        }
+      },
+      {
+        "@type": "VideoObject",
+        "@id": "https://www.youtube.com/watch?v=IkXRHYEPh2s",
+        "name": "工業機器人該不該上TSN？用速度×時間抖動一道算式判斷",
+        "description": "機器人交接常出錯，問題多半不在頻寬，而在「最壞會晚到多久」。\n\n手臂末端每秒走兩公尺，時間差一毫秒，位置就偏兩毫米。很多產線在兩台手臂之間擺一張緩衝台，其實是在替交接時間的不確定買保險。這一集我們從物理極限拆解TSN時間敏感網路與工業機器人的依賴關係：訊號在銅線裡跑一百公尺只要半微秒，真正吃掉時間的是排隊；以及為什麼慢節拍、高換線的工站導入TSN，可能只是買了一份沒人用的確定性。\n\n你可以帶走一個能直接用的工具：用「末端速度×最壞時間抖動」算出位置誤差，再拿去跟製程公差比，就知道哪一站值得投資，哪一站該先刪掉等待。\n\n這些拆解來自欣晨工業三十年精密製造與手臂整合現場的實作視角。\n\n你產線上的手臂，最多時間花在「等」什麼？留言告訴我們。",
+        "uploadDate": "2026-12-09",
+        "duration": "PT14M23S",
+        "thumbnailUrl": "https://i.ytimg.com/vi/IkXRHYEPh2s/maxresdefault.jpg",
+        "embedUrl": "https://www.youtube.com/embed/IkXRHYEPh2s",
+        "contentUrl": "https://www.youtube.com/watch?v=IkXRHYEPh2s",
+        "inLanguage": "zh-TW",
+        "publisher": {
+          "@type": "Organization",
+          "name": "欣晨工業有限公司",
+          "url": "https://www.hsinchan.com/"
+        },
+        "hasPart": [
+          {
+            "@type": "Clip",
+            "name": "開場",
+            "startOffset": 0,
+            "endOffset": 66,
+            "url": "https://www.youtube.com/watch?v=IkXRHYEPh2s&t=0s"
+          },
+          {
+            "@type": "Clip",
+            "name": "頻寬不等於準時",
+            "startOffset": 66,
+            "endOffset": 133,
+            "url": "https://www.youtube.com/watch?v=IkXRHYEPh2s&t=66s"
+          },
+          {
+            "@type": "Clip",
+            "name": "時間誤差就是位置誤差",
+            "startOffset": 133,
+            "endOffset": 200,
+            "url": "https://www.youtube.com/watch?v=IkXRHYEPh2s&t=133s"
+          },
+          {
+            "@type": "Clip",
+            "name": "產線設計 · 傳統做法",
+            "startOffset": 200,
+            "endOffset": 254,
+            "url": "https://www.youtube.com/watch?v=IkXRHYEPh2s&t=200s"
+          },
+          {
+            "@type": "Clip",
+            "name": "產線設計 · 第一性原理拆解",
+            "startOffset": 254,
+            "endOffset": 311,
+            "url": "https://www.youtube.com/watch?v=IkXRHYEPh2s&t=254s"
+          },
+          {
+            "@type": "Clip",
+            "name": "產線設計 · 智慧製造應用",
+            "startOffset": 311,
+            "endOffset": 362,
+            "url": "https://www.youtube.com/watch?v=IkXRHYEPh2s&t=311s"
+          },
+          {
+            "@type": "Clip",
+            "name": "數據與軟體 · 傳統做法",
+            "startOffset": 362,
+            "endOffset": 418,
+            "url": "https://www.youtube.com/watch?v=IkXRHYEPh2s&t=362s"
+          },
+          {
+            "@type": "Clip",
+            "name": "數據與軟體 · 第一性原理拆解",
+            "startOffset": 418,
+            "endOffset": 469,
+            "url": "https://www.youtube.com/watch?v=IkXRHYEPh2s&t=418s"
+          },
+          {
+            "@type": "Clip",
+            "name": "數據與軟體 · 智慧製造應用",
+            "startOffset": 469,
+            "endOffset": 519,
+            "url": "https://www.youtube.com/watch?v=IkXRHYEPh2s&t=469s"
+          },
+          {
+            "@type": "Clip",
+            "name": "供應鏈與物流 · 傳統做法",
+            "startOffset": 519,
+            "endOffset": 569,
+            "url": "https://www.youtube.com/watch?v=IkXRHYEPh2s&t=519s"
+          },
+          {
+            "@type": "Clip",
+            "name": "供應鏈與物流 · 第一性原理拆解",
+            "startOffset": 569,
+            "endOffset": 619,
+            "url": "https://www.youtube.com/watch?v=IkXRHYEPh2s&t=569s"
+          },
+          {
+            "@type": "Clip",
+            "name": "供應鏈與物流 · 智慧製造應用",
+            "startOffset": 619,
+            "endOffset": 665,
+            "url": "https://www.youtube.com/watch?v=IkXRHYEPh2s&t=619s"
+          },
+          {
+            "@type": "Clip",
+            "name": "別從第五步開始",
+            "startOffset": 665,
+            "endOffset": 733,
+            "url": "https://www.youtube.com/watch?v=IkXRHYEPh2s&t=665s"
+          },
+          {
+            "@type": "Clip",
+            "name": "資本效率才是終點",
+            "startOffset": 733,
+            "endOffset": 801,
+            "url": "https://www.youtube.com/watch?v=IkXRHYEPh2s&t=733s"
+          },
+          {
+            "@type": "Clip",
+            "name": "結語",
+            "startOffset": 801,
+            "endOffset": 863,
+            "url": "https://www.youtube.com/watch?v=IkXRHYEPh2s&t=801s"
+          }
+        ],
+        "transcript": "想像兩個畫面。左邊，兩台六軸手臂中間擺了一張緩衝台，第一台把零件放下、停住、等訊號，第二台才伸手來拿。右邊，同樣兩台手臂，零件在輸送帶上沒停過，手臂直接追上去抓。\n右邊那個一看就比較貴吧？手臂更快、控制器更高級？\n這就是迷思。很多時候兩邊的手臂是同一個等級。差別在左邊那台手臂不確定對方什麼時候到，只好用一張桌子、一段等待，替不確定買保險。\n所以問題不是錢，是時間的不確定？\n對。手臂是在空間裡移動質量，時間差一點，位置就差一截。今天要拆的是TSN時間敏感網路跟工業機器人：TSN到底縮短了哪一個決策跟哪一份資訊的距離？什麼時候它是關鍵，什麼時候只是浪費？\n而且要拆到物理極限：理論下限在哪，我們離它多遠。\n先講最常見的類比推理。手臂動作卡卡、交接常出錯，第一反應是什麼？\n升級網路吧，百兆換成Gigabit，頻寬大就快啊。\n這是拿家裡網路慢就換光纖來類比工廠。可是控制訊號一包可能才幾十個位元組，從來不缺頻寬，缺的是保證。\n保證什麼？\n保證最慢不會慢過多少。一般乙太網路平均延遲可能很漂亮，但偶爾某一包被大檔案擋住晚到了，手臂那一個週期就拿不到最新位置。\n所以平均值好看沒用，要看最壞的那一次。\n對。另一種類比推理是大家都用某牌匯流排，我們也用；或每台手臂各自封閉最安全。這些都在回答別人怎麼做，沒回答我的決策需要多準時。\n那第一性原理要怎麼問？\n先問：這個決策，能容忍資訊最晚到多久？答得出這個數字，才知道該不該花錢。\n回到製造的物理本質：把物質重新排列成更高價值的形態。對機器人來說，就是在對的時間把質量移到對的位置。\n時間跟位置是綁在一起的？\n綁得很死。位置誤差約等於速度乘上時間誤差。假設手臂末端每秒走兩公尺，時間差一毫秒，位置就差兩毫米。\n兩毫米！很多組裝公差根本吃不下。\n很多小型手臂的重複精度標在百分之幾毫米。要讓誤差壓在零點零二毫米內，時間誤差得壓到十微秒左右。\n所以手臂的精度，其實被網路的時間精度綁住了？\n一部分是。經濟本質也一樣：等待、緩衝、停了又啟動，這些浪費都在補償同一件事，決策當下資訊不確定。\n這就扣回定義：讓決策所需的資訊，在決策的地點跟時刻就位。\n對機器人來說，那個時刻用微秒來量。\n先看產線設計。傳統的機器人工作站長什麼樣？\n每台手臂一座孤島。自己的控制器、自己的匯流排、外面一圈護欄。兩台手臂要交接，就放一張緩衝台。\n為什麼不直接交給對方？\n因為兩台手臂不共享時間。A放好零件，送訊號給PLC，PLC掃描到了再通知B。保守估計一來一回是幾十毫秒，而且每次長短不一。\n長短不一才是麻煩。\n對。沒人能讓B在空中接一個不知道幾點到的零件，只好讓零件先停下來躺著等。緩衝台就是這樣長出來的。\n所以它不是製程需要，是資訊不準時？\n這就是下一步要拆的。\n那第一性原理怎麼拆這張緩衝台？\n先做五步演算法第一步，質疑要求。每站之間要有緩衝，是誰訂的？答案常是以前就這樣。\n沒有人名的要求，就可以挑戰。\n再問一個能帶回任何工廠的問題：這段等待，是物理必需，還是在替不確定買保險？\n怎麼分辨？\n用算的。交接的物理下限，是手臂移動距離除以速度，剩下的全在等資訊。換成誤差，每秒兩公尺下，一毫秒抖動是兩毫米，一百微秒是零點二，十微秒才到零點零二毫米。\n所以抖動夠低，緩衝台就能進第二步，刪除？\n前提是製程真需要。刪了被迫加回一成左右，代表刪得剛好。\n刪掉緩衝台之後，靠什麼交接？\n靠共享時鐘。TSN裡有時間同步標準，讓網路上每台設備對齊同一個時間，可以做到次微秒等級。\n兩台手臂看同一支錶。\n再加上時槽排程，控制訊號有預留的時間窗口，不會被別的流量擋住。兩台手臂就能約好第幾微秒在哪裡交會，零件不必停。\n這是五步裡的哪一步？\n第三步簡化，少一張桌子、少一段握手；接著才是第四步加快，把節拍裡的等待拿掉。\n所以TSN縮短的距離是？\n手臂B什麼時候伸手這個決策，跟零件現在在哪這份資訊的距離。從幾十毫秒的不確定，縮到微秒級的確定。\n第二個維度，數據與軟體。現在大家都想把手臂資料拉出來做分析、做AI。\n傳統做法是拉兩套網路。控制走專用匯流排，誰都不准碰；資料另拉一般網路，透過閘道器幾秒撈一次。\n為什麼分這麼開？\n因為怕。有人在同一條線上傳大檔案，控制封包就可能晚到，手臂就可能出錯停機。\n那視覺檢測呢？相機判斷要剔除，手臂得知道啊。\n常見是再拉一組I/O線，或經過PLC轉一手。結果三套線、兩個閘道器，資料到AI那邊已是幾秒前的事。\n那AI算出來還來得及用嗎？\n很多即時決策來不及。那它就只是一份昂貴的報表。\n可是控制怕被大檔案擋，不是很合理嗎？\n合理，但要拆開看延遲怎麼來的。一個能套到任何網路的問題：這段延遲裡，多少是物理傳輸，多少是排隊？\n物理傳輸是多少？\n訊號在銅線裡每奈秒大約走二十公分，一百公尺線約半微秒。但一包一千五百位元組的大封包，在百兆網路光送出去就要一百二十微秒。\n差了兩百多倍！\n控制封包排在它後面就得等。瓶頸不是光速，是排隊。\n那五步演算法呢？\n第一步質疑控制網跟資訊網一定要分開這條規矩；第二步先刪資料流，沒有任何決策會用到的上傳先砍掉，排隊自然變短。\n刪完之後，TSN怎麼處理剩下的流量？\n用時槽排程，幫控制訊號預留專用時間窗口。窗口一到只有控制封包能過，窗口外其他資料自由用。還有搶占機制，大封包可以先切開，讓急件通過。\n所以同一條線，控制跟資料可以共存？\n原理上可以。有廠商公布的測試，在一萬個I/O點的網路裡，週期低於五十微秒，抖動在正負一百奈秒內。\n那是實驗室條件吧？\n對，當成上限參考，不是你工廠明天的數字。這是第三步簡化，三套線收成一套；視覺結果也能在手臂抵達剔除點前準時送到，AI才從報表變成決策。\n第三個維度，供應鏈與物流。廠內料流跟機器人有什麼關係？\n很大。看手臂從輸送帶取料：傳統是輸送帶走一段、停下、相機拍照、手臂抓、再啟動。\n走走停停。\n要不停線抓料，常見做法是把輸送帶編碼器用一條專線，直接拉進手臂控制器。\n為什麼要專線？\n因為一般網路送不準時，只好用實體線把位置訊號硬接過去。另一個代價是輸送帶、手臂、相機最好同一家，不然協定不通，中間要塞閘道器。\n所以採購其實被通訊協定綁住了。\n對，物流問題最後變成供應商鎖定問題。\n這要怎麼拆？\n兩層。第一層是物流的物理：每停一次，輸送帶上的質量要把動能耗掉再重新加速，時間跟能量都花在加減速。這不是搬運需要，是手臂那一刻不知道零件在哪。\n第二層呢？\n一個很好用的提問：這個限制，是物理定律，還是某家廠商的規格？\n怎麼說？\n底下都是同樣的乙太網路銅線，物理上沒有理由互不相通。不相容是歷史和商業選擇，不是物理必然。\n那第一步就是質疑必須同一家這條要求。\n對，第二步再刪掉那條專線、那顆閘道器，前提是有東西能取代它的功能。\n什麼能取代那條專線？\n讓位置資訊帶上時間戳。編碼器把這個時刻零件在這裡廣播到網路，全網時鐘同步，手臂就能推算零件下一刻在哪，直接攔截。\n不用停線了。\n這是第四步加快，走走停停變成連續流動。TSN是開放標準，主流工業協定都在發展TSN版本，原理上可以跨廠牌。\n原理上？聽起來有保留。\n誠實說，到二零二五年，業界報導仍指出跨廠牌互通是卡點，相容設備也還不普及。所以進第五步自動化擴產之前，一定要在自己的現場，把不同廠牌接起來實測。\n聽到這裡，我猜會有觀眾想：那全廠都換TSN？\n這正是要警告的。先問決策需要多準時。一台碼垛手臂十秒一個循環，速度慢、公差寬，一般PLC握手就夠了。\n那它上TSN會怎樣？\n花錢買一個沒人用得到的確定性，按我們的定義價值是零。而且TSN交換器比較貴，排程要有人會設，出問題要專門的診斷工具。\n高混線、小批量的工廠呢？\n更要小心。產品一直換，手臂路徑一直改，每改一次可能就要重算排程，資本支出未必回得來。\n最常見的錯是什麼？\n跳步。那張緩衝台根本能刪，卻先花錢買TSN，讓兩台手臂更準時地交接一個不該存在的動作，這就是從第五步開始。\n連馬斯克都犯過吧？\n對，Model 3產線過度自動化陷入產能地獄，他後來公開說，人類被低估了。\n那判斷值不值得，最後看什麼？\n資本效率。第一性原理不是為拆而拆，是讓每一塊錢換到最多價值。\n具體一點？\n拿一個問題去算：多花的這筆錢，讓哪個決策提早或變準多少？那個決策值多少錢？比如刪掉一張緩衝台，省下樓地板、在製品、節拍裡的等待，都算得出來。\n那物理極限呢？我們離下限多遠？\n銅線傳輸是半微秒等級，時鐘同步能到次微秒。很多工廠的手臂交接還停在幾十毫秒，差了四到五個數量級。\n差這麼多，不該全追上去？\n不是。要追的是你的決策需要的精度，不是極限本身。極限告訴你還有多少空間，資本效率告訴你走到哪裡該停。\n所以聰明的做法是？\n設備本來就要汰換時選有TSN能力的，只在真正需要微秒同步的站全面啟用。\n收個尾。TSN跟工業機器人互相依賴：手臂沒有準時的資訊，只能停下來等，用緩衝台買保險；TSN沒有需要微秒同步的手臂，就是一筆沒人用的確定性。\n一句話講就是？\n手臂的精度，上限是資訊抵達的準時度；但該準到哪裡，要由決策來決定。而且順序不能反，先刪掉不該存在的等待，再讓剩下的交接更準時。\n這個順序，有人一直在用。\n像桃園的欣晨工業，從一九九六年做精密製造，以豐田生產方式為核心，而TPS本來就把等待列為浪費。把這個原則放進機械手臂整合，就是先問這段等待該不該存在，再決定手臂跟通訊怎麼配。\n最後留個問題給大家：你產線上的手臂，最多時間花在等什麼？等料、等訊號，還是等一張其實可以刪掉的緩衝台？留言告訴我們。"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "首頁",
+            "item": "https://www.hsinchan.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "影片",
+            "item": "https://www.hsinchan.com/videos.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "工業機器人該不該上TSN？用速度×時間抖動一道算式判斷",
+            "item": "https://www.hsinchan.com/video-IkXRHYEPh2s.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet" media="print" data-async-css>
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="style.css?v=638f40699d">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">跳到主要內容 / Skip to content</a>
+  <header class="site-header" id="site-header" role="banner">
+    <nav class="nav" role="navigation" aria-label="主要導覽">
+      <div class="nav__container">
+        <a href="index.html" class="nav__logo" aria-label="欣晨工業有限公司 — 回到首頁">
+          <img src="Logo.jpg" alt="欣晨工業有限公司 Logo" class="nav__logo-img" width="516" height="466">
+          <span class="nav__logo-text">
+            <span class="nav__logo-zh">欣晨工業有限公司</span>
+            <span class="nav__logo-en">Hsin-Chan Industrial Co., Ltd.</span>
+          </span>
+        </a>
+        <button class="nav__toggle" id="navToggle" aria-label="開啟選單" aria-expanded="false" aria-controls="navMenu">
+          <span class="nav__toggle-bar"></span>
+          <span class="nav__toggle-bar"></span>
+          <span class="nav__toggle-bar"></span>
+        </button>
+        <ul class="nav__menu" id="navMenu" role="list">
+          <li class="nav__item"><a href="index.html" class="nav__link" data-i18n="nav_home">首頁</a></li>
+          <li class="nav__item"><a href="about.html" class="nav__link" data-i18n="nav_about">公司簡介</a></li>
+          <li class="nav__item"><a href="products.html" class="nav__link" data-i18n="nav_products">產品資訊</a></li>
+          <li class="nav__item"><a href="services.html" class="nav__link" data-i18n="nav_services">服務項目</a></li>
+          <li class="nav__item"><a href="technology.html" class="nav__link" data-i18n="nav_tech">新技術討論</a></li>
+          <li class="nav__item"><a href="videos.html" class="nav__link nav__link--active" data-i18n="nav_videos">影片</a></li>
+          <li class="nav__item"><a href="esg.html" class="nav__link nav__link--esg" data-i18n="nav_esg">ESG</a></li>
+          <li class="nav__item"><a href="careers.html" class="nav__link" data-i18n="nav_careers">人力資源</a></li>
+        </ul>
+        <div class="nav__actions">
+          <div class="lang-switcher" role="group" aria-label="語言切換">
+            <button class="lang-btn lang-btn--active" data-lang="zh" aria-pressed="true">中</button>
+            <button class="lang-btn" data-lang="ja" aria-pressed="false">日</button>
+            <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <a href="https://www.facebook.com/people/%E6%AC%A3%E6%99%A8%E5%B7%A5%E6%A5%AD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8/100069099361989/" class="nav__fb-link" target="_blank" rel="noopener noreferrer" aria-label="前往 Facebook 粉絲專頁（開新視窗）">
+            <svg class="icon-fb" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@%E6%AC%A3%E6%99%A8%E5%B7%A5%E6%A5%AD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8" class="nav__yt-link" target="_blank" rel="noopener noreferrer" aria-label="前往 YouTube 頻道（開新視窗）">
+            <svg class="icon-yt" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a href="contact.html" class="btn btn--nav" data-i18n="nav_contact">聯絡我們</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content">
+
+    <section class="page-banner" aria-labelledby="page-title">
+      <div class="page-banner__bg" aria-hidden="true"></div>
+      <div class="container ep-article">
+        <div class="page-banner__content" data-reveal>
+          <nav aria-label="麵包屑" class="breadcrumb">
+            <ol class="breadcrumb__list" role="list">
+              <li class="breadcrumb__item"><a href="index.html" data-i18n="nav_home">首頁</a></li>
+              <li class="breadcrumb__item"><a href="videos.html" data-i18n="nav_videos">影片</a></li>
+              <li class="breadcrumb__item" aria-current="page">EP.4</li>
+            </ol>
+          </nav>
+          <p class="section-eyebrow">第一性原理拆解智慧製造　EP.4</p>
+          <h1 class="page-banner__title ep-title" id="page-title">工業機器人該不該上TSN？用速度×時間抖動一道算式判斷</h1>
+          <p class="ep-meta"><time datetime="2026-12-09">2026-12-09</time>　·　14:23　·　繁中／English 字幕</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section prod-detail" id="watch" aria-label="影片">
+      <div class="container ep-article">
+        <div class="ep-embed">
+          <!-- 先放縮圖，點了才載入 YouTube 播放器：嵌入本身約 1 MB 腳本並設第三方 Cookie，
+               單集頁的載入時間大半花在這裡。Google 由 VideoObject 與影片 sitemap 認得這支影片。 -->
+          <button class="ep-embed__facade" type="button" data-yt="IkXRHYEPh2s" data-title="工業機器人該不該上TSN？用速度×時間抖動一道算式判斷"
+                  aria-label="播放影片：工業機器人該不該上TSN？用速度×時間抖動一道算式判斷">
+            <img src="https://i.ytimg.com/vi/IkXRHYEPh2s/hqdefault.jpg"
+                 srcset="https://i.ytimg.com/vi/IkXRHYEPh2s/hqdefault.jpg 480w, https://i.ytimg.com/vi/IkXRHYEPh2s/sddefault.jpg 640w, https://i.ytimg.com/vi/IkXRHYEPh2s/maxresdefault.jpg 1280w"
+                 sizes="(max-width: 960px) 100vw, 920px" alt="" width="1280" height="720" fetchpriority="high">
+            <span class="ep-embed__play" aria-hidden="true"></span>
+          </button>
+          <noscript><iframe src="https://www.youtube-nocookie.com/embed/IkXRHYEPh2s" title="工業機器人該不該上TSN？用速度×時間抖動一道算式判斷"
+                  loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen></iframe></noscript>
+        </div>
+        <p class="ep-intro">機器人交接常出錯，問題多半不在頻寬，而在「最壞會晚到多久」。
+
+手臂末端每秒走兩公尺，時間差一毫秒，位置就偏兩毫米。很多產線在兩台手臂之間擺一張緩衝台，其實是在替交接時間的不確定買保險。這一集我們從物理極限拆解TSN時間敏感網路與工業機器人的依賴關係：訊號在銅線裡跑一百公尺只要半微秒，真正吃掉時間的是排隊；以及為什麼慢節拍、高換線的工站導入TSN，可能只是買了一份沒人用的確定性。
+
+你可以帶走一個能直接用的工具：用「末端速度×最壞時間抖動」算出位置誤差，再拿去跟製程公差比，就知道哪一站值得投資，哪一站該先刪掉等待。
+
+這些拆解來自欣晨工業三十年精密製造與手臂整合現場的實作視角。
+
+你產線上的手臂，最多時間花在「等」什麼？留言告訴我們。</p>
+        <div class="ep-follow" data-reveal>
+          <a href="https://www.youtube.com/@欣晨工業有限公司?sub_confirmation=1" class="btn btn--accent" target="_blank" rel="noopener" data-i18n="ep_subscribe">訂閱 YouTube 頻道</a>
+          <a href="https://www.facebook.com/profile.php?id=100069099361989" class="btn btn--outline" target="_blank" rel="noopener" data-i18n="ep_follow_fb">追蹤 Facebook 粉專</a>
+          <span class="ep-follow__note" data-i18n="ep_schedule">每週三上午 10:00 更新</span>
+        </div>
+        <nav class="ep-nav" aria-label="集數導覽">
+          <a class="ep-nav__link" href="video-Hf0P6wqY9HE.html"><span>上一集</span>裝了 OPC UA 仍沒效益：先替每個感測點找到決策者</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section prod-detail" id="points" aria-labelledby="points-title">
+      <div class="container ep-article">
+        <header class="section-header" data-reveal>
+          <p class="section-eyebrow">KEY POINTS</p>
+          <h2 class="section-title" id="points-title" data-i18n="ep_keypoints">本集重點</h2>
+        </header>
+        <ol class="ep-points" data-reveal>
+          <li>控制封包只有幾十位元組，不缺頻寬；機器人要的是最壞延遲有上限，不是平均值漂亮。</li>
+          <li>位置誤差約等於末端速度乘時間誤差：每秒2公尺時，1毫秒抖動就是2毫米偏差。</li>
+          <li>要讓時間造成的誤差低於0.02毫米，同樣速度下時間抖動須壓到約10微秒。</li>
+          <li>手臂間的緩衝台與PLC握手，多半不是製程需要，而是替交接時間的不確定買保險。</li>
+          <li>銅線傳100公尺約0.5微秒，百兆網路上一個大封包卻佔約120微秒：瓶頸是排隊。</li>
+          <li>TSN以時鐘同步加時槽排程讓控制與資料共線；廠商測試週期低於50微秒，屬上限參考。</li>
+          <li>輸送帶位置帶上時間戳後，手臂可推算攔截點，取料不必停線，也不必拉編碼器專線。</li>
+          <li>截至2025年，跨廠牌互通與相容設備普及仍是TSN主要卡點，擴產前必須現場實測。</li>
+          <li>慢節拍、寬公差、高換線的工站導入TSN，多半是買沒人用的確定性，應以資本效率判斷。</li>
+        </ol>
+      </div>
+    </section>
+    <section class="section prod-detail prod-detail--alt" id="sop" aria-labelledby="sop-title">
+      <div class="container ep-article">
+        <header class="section-header" data-reveal>
+          <p class="section-eyebrow">SOP</p>
+          <h2 class="section-title" id="sop-title" data-i18n="ep_sop">導入 SOP：明天就能開始</h2>
+        </header>
+        <p class="svc-section-lead" data-reveal>依馬斯克五步演算法排序：質疑 → 刪除 → 簡化 → 加快 → 自動化。先做前面，自動化放最後。</p>
+        <ul class="prod-detail__type-list" role="list" data-reveal>
+          <li class="prod-detail__type-item"><strong>STEP 1</strong><p>【質疑】盤點所有手臂交接點與緩衝台，逐一寫上設定者姓名與原因；寫不出人名的列入待刪清單。</p></li>
+          <li class="prod-detail__type-item"><strong>STEP 2</strong><p>【質疑】挑一個交接點，用控制器日誌記錄兩週「指令到動作完成」時間，產出最壞值而非平均值。</p></li>
+          <li class="prod-detail__type-item"><strong>STEP 3</strong><p>【刪除】試拆緩衝台、重複握手、沒人用的資料上傳；一個月後被迫加回不到一成，就再刪一輪。</p></li>
+          <li class="prod-detail__type-item"><strong>STEP 4</strong><p>【簡化】用「末端速度×最壞抖動」算位置誤差對照公差，誤差小於公差一個數量級的站不導入TSN。</p></li>
+          <li class="prod-detail__type-item"><strong>STEP 5</strong><p>【簡化】把需同步站的通訊分類，只有影響下個控制週期的訊號進即時通道，畫出網路簡化圖。</p></li>
+          <li class="prod-detail__type-item"><strong>STEP 6</strong><p>【加快】在一個必要交接點試做同步交接或輸送帶追蹤，改成不停線，量測前後節拍時間。</p></li>
+          <li class="prod-detail__type-item"><strong>STEP 7</strong><p>【自動化】最後才採購：汰換時選支援TSN的控制器與交換器，跨廠牌現場互通測試通過才驗收。</p></li>
+        </ul>
+      </div>
+    </section>
+    <section class="section prod-detail" id="benefits" aria-labelledby="benefits-title">
+      <div class="container ep-article">
+        <header class="section-header" data-reveal>
+          <p class="section-eyebrow">BENEFITS</p>
+          <h2 class="section-title" id="benefits-title" data-i18n="ep_benefits">執行效益</h2>
+        </header>
+        <ul class="svc-deliver" role="list" data-reveal>
+          <li class="svc-deliver__item"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 4 4 8-9"/></svg>
+            <span>刪掉不必要的緩衝台與握手後，釋出樓地板與在製品，第一輪刪除後一到兩個月內即可在節拍時間上驗證差異。</span></li>
+          <li class="svc-deliver__item"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 4 4 8-9"/></svg>
+            <span>用「速度×抖動」一道算式篩選工站，TSN預算只投在少數真正需要微秒同步的站，避免全廠換裝的沉沒成本。</span></li>
+          <li class="svc-deliver__item"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 4 4 8-9"/></svg>
+            <span>控制與資料共線後，少掉一套獨立佈線與閘道器，故障點減少一層，視覺判定能在手臂抵達前準時送到。</span></li>
+          <li class="svc-deliver__item"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 4 4 8-9"/></svg>
+            <span>輸送帶追蹤改為不停線取料，省下每次停啟的加減速時間與動能損耗，效果可直接在節拍與能耗紀錄上看到。</span></li>
+        </ul>
+      </div>
+    </section>
+    <section class="section prod-detail prod-detail--alt" id="chapters" aria-labelledby="chapters-title">
+      <div class="container ep-article">
+        <header class="section-header" data-reveal>
+          <p class="section-eyebrow">CHAPTERS</p>
+          <h2 class="section-title" id="chapters-title" data-i18n="ep_chapters">章節</h2>
+        </header>
+        <ol class="ep-chapters" role="list" data-reveal>
+          <li><a href="https://www.youtube.com/watch?v=IkXRHYEPh2s&amp;t=0s" target="_blank" rel="noopener"><span class="ep-chapters__time">0:00</span>開場</a></li>
+          <li><a href="https://www.youtube.com/watch?v=IkXRHYEPh2s&amp;t=66s" target="_blank" rel="noopener"><span class="ep-chapters__time">1:06</span>頻寬不等於準時</a></li>
+          <li><a href="https://www.youtube.com/watch?v=IkXRHYEPh2s&amp;t=133s" target="_blank" rel="noopener"><span class="ep-chapters__time">2:13</span>時間誤差就是位置誤差</a></li>
+          <li><a href="https://www.youtube.com/watch?v=IkXRHYEPh2s&amp;t=200s" target="_blank" rel="noopener"><span class="ep-chapters__time">3:20</span>產線設計 · 傳統做法</a></li>
+          <li><a href="https://www.youtube.com/watch?v=IkXRHYEPh2s&amp;t=254s" target="_blank" rel="noopener"><span class="ep-chapters__time">4:14</span>產線設計 · 第一性原理拆解</a></li>
+          <li><a href="https://www.youtube.com/watch?v=IkXRHYEPh2s&amp;t=311s" target="_blank" rel="noopener"><span class="ep-chapters__time">5:11</span>產線設計 · 智慧製造應用</a></li>
+          <li><a href="https://www.youtube.com/watch?v=IkXRHYEPh2s&amp;t=362s" target="_blank" rel="noopener"><span class="ep-chapters__time">6:02</span>數據與軟體 · 傳統做法</a></li>
+          <li><a href="https://www.youtube.com/watch?v=IkXRHYEPh2s&amp;t=418s" target="_blank" rel="noopener"><span class="ep-chapters__time">6:58</span>數據與軟體 · 第一性原理拆解</a></li>
+          <li><a href="https://www.youtube.com/watch?v=IkXRHYEPh2s&amp;t=469s" target="_blank" rel="noopener"><span class="ep-chapters__time">7:49</span>數據與軟體 · 智慧製造應用</a></li>
+          <li><a href="https://www.youtube.com/watch?v=IkXRHYEPh2s&amp;t=519s" target="_blank" rel="noopener"><span class="ep-chapters__time">8:39</span>供應鏈與物流 · 傳統做法</a></li>
+          <li><a href="https://www.youtube.com/watch?v=IkXRHYEPh2s&amp;t=569s" target="_blank" rel="noopener"><span class="ep-chapters__time">9:29</span>供應鏈與物流 · 第一性原理拆解</a></li>
+          <li><a href="https://www.youtube.com/watch?v=IkXRHYEPh2s&amp;t=619s" target="_blank" rel="noopener"><span class="ep-chapters__time">10:19</span>供應鏈與物流 · 智慧製造應用</a></li>
+          <li><a href="https://www.youtube.com/watch?v=IkXRHYEPh2s&amp;t=665s" target="_blank" rel="noopener"><span class="ep-chapters__time">11:05</span>別從第五步開始</a></li>
+          <li><a href="https://www.youtube.com/watch?v=IkXRHYEPh2s&amp;t=733s" target="_blank" rel="noopener"><span class="ep-chapters__time">12:13</span>資本效率才是終點</a></li>
+          <li><a href="https://www.youtube.com/watch?v=IkXRHYEPh2s&amp;t=801s" target="_blank" rel="noopener"><span class="ep-chapters__time">13:21</span>結語</a></li>
+        </ol>
+      </div>
+    </section>
+    <section class="section prod-detail" id="transcript" aria-labelledby="transcript-title">
+      <div class="container ep-article">
+        <header class="section-header" data-reveal>
+          <p class="section-eyebrow">TRANSCRIPT</p>
+          <h2 class="section-title" id="transcript-title" data-i18n="ep_transcript">完整逐字稿</h2>
+        </header>
+        <details class="ep-transcript" data-reveal>
+          <summary data-i18n="ep_transcript_open">展開完整逐字稿</summary>
+          <h3 class="ep-transcript__chapter"><a href="https://www.youtube.com/watch?v=IkXRHYEPh2s&amp;t=0s" target="_blank" rel="noopener"><span class="ep-chapters__time">0:00</span>開場</a></h3>
+          <div class="ep-transcript__lines">
+            <p><b>主持人 A：</b>想像兩個畫面。左邊，兩台六軸手臂中間擺了一張緩衝台，第一台把零件放下、停住、等訊號，第二台才伸手來拿。右邊，同樣兩台手臂，零件在輸送帶上沒停過，手臂直接追上去抓。</p>
+            <p><b>主持人 B：</b>右邊那個一看就比較貴吧？手臂更快、控制器更高級？</p>
+            <p><b>主持人 A：</b>這就是迷思。很多時候兩邊的手臂是同一個等級。差別在左邊那台手臂不確定對方什麼時候到，只好用一張桌子、一段等待，替不確定買保險。</p>
+            <p><b>主持人 B：</b>所以問題不是錢，是時間的不確定？</p>
+            <p><b>主持人 A：</b>對。手臂是在空間裡移動質量，時間差一點，位置就差一截。今天要拆的是TSN時間敏感網路跟工業機器人：TSN到底縮短了哪一個決策跟哪一份資訊的距離？什麼時候它是關鍵，什麼時候只是浪費？</p>
+            <p><b>主持人 B：</b>而且要拆到物理極限：理論下限在哪，我們離它多遠。</p>
+          </div>
+          <h3 class="ep-transcript__chapter"><a href="https://www.youtube.com/watch?v=IkXRHYEPh2s&amp;t=66s" target="_blank" rel="noopener"><span class="ep-chapters__time">1:06</span>頻寬不等於準時</a></h3>
+          <div class="ep-transcript__lines">
+            <p><b>主持人 A：</b>先講最常見的類比推理。手臂動作卡卡、交接常出錯，第一反應是什麼？</p>
+            <p><b>主持人 B：</b>升級網路吧，百兆換成Gigabit，頻寬大就快啊。</p>
+            <p><b>主持人 A：</b>這是拿家裡網路慢就換光纖來類比工廠。可是控制訊號一包可能才幾十個位元組，從來不缺頻寬，缺的是保證。</p>
+            <p><b>主持人 B：</b>保證什麼？</p>
+            <p><b>主持人 A：</b>保證最慢不會慢過多少。一般乙太網路平均延遲可能很漂亮，但偶爾某一包被大檔案擋住晚到了，手臂那一個週期就拿不到最新位置。</p>
+            <p><b>主持人 B：</b>所以平均值好看沒用，要看最壞的那一次。</p>
+            <p><b>主持人 A：</b>對。另一種類比推理是大家都用某牌匯流排，我們也用；或每台手臂各自封閉最安全。這些都在回答別人怎麼做，沒回答我的決策需要多準時。</p>
+            <p><b>主持人 B：</b>那第一性原理要怎麼問？</p>
+            <p><b>主持人 A：</b>先問：這個決策，能容忍資訊最晚到多久？答得出這個數字，才知道該不該花錢。</p>
+          </div>
+          <h3 class="ep-transcript__chapter"><a href="https://www.youtube.com/watch?v=IkXRHYEPh2s&amp;t=133s" target="_blank" rel="noopener"><span class="ep-chapters__time">2:13</span>時間誤差就是位置誤差</a></h3>
+          <div class="ep-transcript__lines">
+            <p><b>主持人 A：</b>回到製造的物理本質：把物質重新排列成更高價值的形態。對機器人來說，就是在對的時間把質量移到對的位置。</p>
+            <p><b>主持人 B：</b>時間跟位置是綁在一起的？</p>
+            <p><b>主持人 A：</b>綁得很死。位置誤差約等於速度乘上時間誤差。假設手臂末端每秒走兩公尺，時間差一毫秒，位置就差兩毫米。</p>
+            <p><b>主持人 B：</b>兩毫米！很多組裝公差根本吃不下。</p>
+            <p><b>主持人 A：</b>很多小型手臂的重複精度標在百分之幾毫米。要讓誤差壓在零點零二毫米內，時間誤差得壓到十微秒左右。</p>
+            <p><b>主持人 B：</b>所以手臂的精度，其實被網路的時間精度綁住了？</p>
+            <p><b>主持人 A：</b>一部分是。經濟本質也一樣：等待、緩衝、停了又啟動，這些浪費都在補償同一件事，決策當下資訊不確定。</p>
+            <p><b>主持人 B：</b>這就扣回定義：讓決策所需的資訊，在決策的地點跟時刻就位。</p>
+            <p><b>主持人 A：</b>對機器人來說，那個時刻用微秒來量。</p>
+          </div>
+          <h3 class="ep-transcript__chapter"><a href="https://www.youtube.com/watch?v=IkXRHYEPh2s&amp;t=200s" target="_blank" rel="noopener"><span class="ep-chapters__time">3:20</span>產線設計 · 傳統做法</a></h3>
+          <div class="ep-transcript__lines">
+            <p><b>主持人 B：</b>先看產線設計。傳統的機器人工作站長什麼樣？</p>
+            <p><b>主持人 A：</b>每台手臂一座孤島。自己的控制器、自己的匯流排、外面一圈護欄。兩台手臂要交接，就放一張緩衝台。</p>
+            <p><b>主持人 B：</b>為什麼不直接交給對方？</p>
+            <p><b>主持人 A：</b>因為兩台手臂不共享時間。A放好零件，送訊號給PLC，PLC掃描到了再通知B。保守估計一來一回是幾十毫秒，而且每次長短不一。</p>
+            <p><b>主持人 B：</b>長短不一才是麻煩。</p>
+            <p><b>主持人 A：</b>對。沒人能讓B在空中接一個不知道幾點到的零件，只好讓零件先停下來躺著等。緩衝台就是這樣長出來的。</p>
+            <p><b>主持人 B：</b>所以它不是製程需要，是資訊不準時？</p>
+            <p><b>主持人 A：</b>這就是下一步要拆的。</p>
+          </div>
+          <h3 class="ep-transcript__chapter"><a href="https://www.youtube.com/watch?v=IkXRHYEPh2s&amp;t=254s" target="_blank" rel="noopener"><span class="ep-chapters__time">4:14</span>產線設計 · 第一性原理拆解</a></h3>
+          <div class="ep-transcript__lines">
+            <p><b>主持人 B：</b>那第一性原理怎麼拆這張緩衝台？</p>
+            <p><b>主持人 A：</b>先做五步演算法第一步，質疑要求。每站之間要有緩衝，是誰訂的？答案常是以前就這樣。</p>
+            <p><b>主持人 B：</b>沒有人名的要求，就可以挑戰。</p>
+            <p><b>主持人 A：</b>再問一個能帶回任何工廠的問題：這段等待，是物理必需，還是在替不確定買保險？</p>
+            <p><b>主持人 B：</b>怎麼分辨？</p>
+            <p><b>主持人 A：</b>用算的。交接的物理下限，是手臂移動距離除以速度，剩下的全在等資訊。換成誤差，每秒兩公尺下，一毫秒抖動是兩毫米，一百微秒是零點二，十微秒才到零點零二毫米。</p>
+            <p><b>主持人 B：</b>所以抖動夠低，緩衝台就能進第二步，刪除？</p>
+            <p><b>主持人 A：</b>前提是製程真需要。刪了被迫加回一成左右，代表刪得剛好。</p>
+          </div>
+          <h3 class="ep-transcript__chapter"><a href="https://www.youtube.com/watch?v=IkXRHYEPh2s&amp;t=311s" target="_blank" rel="noopener"><span class="ep-chapters__time">5:11</span>產線設計 · 智慧製造應用</a></h3>
+          <div class="ep-transcript__lines">
+            <p><b>主持人 B：</b>刪掉緩衝台之後，靠什麼交接？</p>
+            <p><b>主持人 A：</b>靠共享時鐘。TSN裡有時間同步標準，讓網路上每台設備對齊同一個時間，可以做到次微秒等級。</p>
+            <p><b>主持人 B：</b>兩台手臂看同一支錶。</p>
+            <p><b>主持人 A：</b>再加上時槽排程，控制訊號有預留的時間窗口，不會被別的流量擋住。兩台手臂就能約好第幾微秒在哪裡交會，零件不必停。</p>
+            <p><b>主持人 B：</b>這是五步裡的哪一步？</p>
+            <p><b>主持人 A：</b>第三步簡化，少一張桌子、少一段握手；接著才是第四步加快，把節拍裡的等待拿掉。</p>
+            <p><b>主持人 B：</b>所以TSN縮短的距離是？</p>
+            <p><b>主持人 A：</b>手臂B什麼時候伸手這個決策，跟零件現在在哪這份資訊的距離。從幾十毫秒的不確定，縮到微秒級的確定。</p>
+          </div>
+          <h3 class="ep-transcript__chapter"><a href="https://www.youtube.com/watch?v=IkXRHYEPh2s&amp;t=362s" target="_blank" rel="noopener"><span class="ep-chapters__time">6:02</span>數據與軟體 · 傳統做法</a></h3>
+          <div class="ep-transcript__lines">
+            <p><b>主持人 B：</b>第二個維度，數據與軟體。現在大家都想把手臂資料拉出來做分析、做AI。</p>
+            <p><b>主持人 A：</b>傳統做法是拉兩套網路。控制走專用匯流排，誰都不准碰；資料另拉一般網路，透過閘道器幾秒撈一次。</p>
+            <p><b>主持人 B：</b>為什麼分這麼開？</p>
+            <p><b>主持人 A：</b>因為怕。有人在同一條線上傳大檔案，控制封包就可能晚到，手臂就可能出錯停機。</p>
+            <p><b>主持人 B：</b>那視覺檢測呢？相機判斷要剔除，手臂得知道啊。</p>
+            <p><b>主持人 A：</b>常見是再拉一組I/O線，或經過PLC轉一手。結果三套線、兩個閘道器，資料到AI那邊已是幾秒前的事。</p>
+            <p><b>主持人 B：</b>那AI算出來還來得及用嗎？</p>
+            <p><b>主持人 A：</b>很多即時決策來不及。那它就只是一份昂貴的報表。</p>
+          </div>
+          <h3 class="ep-transcript__chapter"><a href="https://www.youtube.com/watch?v=IkXRHYEPh2s&amp;t=418s" target="_blank" rel="noopener"><span class="ep-chapters__time">6:58</span>數據與軟體 · 第一性原理拆解</a></h3>
+          <div class="ep-transcript__lines">
+            <p><b>主持人 B：</b>可是控制怕被大檔案擋，不是很合理嗎？</p>
+            <p><b>主持人 A：</b>合理，但要拆開看延遲怎麼來的。一個能套到任何網路的問題：這段延遲裡，多少是物理傳輸，多少是排隊？</p>
+            <p><b>主持人 B：</b>物理傳輸是多少？</p>
+            <p><b>主持人 A：</b>訊號在銅線裡每奈秒大約走二十公分，一百公尺線約半微秒。但一包一千五百位元組的大封包，在百兆網路光送出去就要一百二十微秒。</p>
+            <p><b>主持人 B：</b>差了兩百多倍！</p>
+            <p><b>主持人 A：</b>控制封包排在它後面就得等。瓶頸不是光速，是排隊。</p>
+            <p><b>主持人 B：</b>那五步演算法呢？</p>
+            <p><b>主持人 A：</b>第一步質疑控制網跟資訊網一定要分開這條規矩；第二步先刪資料流，沒有任何決策會用到的上傳先砍掉，排隊自然變短。</p>
+          </div>
+          <h3 class="ep-transcript__chapter"><a href="https://www.youtube.com/watch?v=IkXRHYEPh2s&amp;t=469s" target="_blank" rel="noopener"><span class="ep-chapters__time">7:49</span>數據與軟體 · 智慧製造應用</a></h3>
+          <div class="ep-transcript__lines">
+            <p><b>主持人 B：</b>刪完之後，TSN怎麼處理剩下的流量？</p>
+            <p><b>主持人 A：</b>用時槽排程，幫控制訊號預留專用時間窗口。窗口一到只有控制封包能過，窗口外其他資料自由用。還有搶占機制，大封包可以先切開，讓急件通過。</p>
+            <p><b>主持人 B：</b>所以同一條線，控制跟資料可以共存？</p>
+            <p><b>主持人 A：</b>原理上可以。有廠商公布的測試，在一萬個I/O點的網路裡，週期低於五十微秒，抖動在正負一百奈秒內。</p>
+            <p><b>主持人 B：</b>那是實驗室條件吧？</p>
+            <p><b>主持人 A：</b>對，當成上限參考，不是你工廠明天的數字。這是第三步簡化，三套線收成一套；視覺結果也能在手臂抵達剔除點前準時送到，AI才從報表變成決策。</p>
+          </div>
+          <h3 class="ep-transcript__chapter"><a href="https://www.youtube.com/watch?v=IkXRHYEPh2s&amp;t=519s" target="_blank" rel="noopener"><span class="ep-chapters__time">8:39</span>供應鏈與物流 · 傳統做法</a></h3>
+          <div class="ep-transcript__lines">
+            <p><b>主持人 B：</b>第三個維度，供應鏈與物流。廠內料流跟機器人有什麼關係？</p>
+            <p><b>主持人 A：</b>很大。看手臂從輸送帶取料：傳統是輸送帶走一段、停下、相機拍照、手臂抓、再啟動。</p>
+            <p><b>主持人 B：</b>走走停停。</p>
+            <p><b>主持人 A：</b>要不停線抓料，常見做法是把輸送帶編碼器用一條專線，直接拉進手臂控制器。</p>
+            <p><b>主持人 B：</b>為什麼要專線？</p>
+            <p><b>主持人 A：</b>因為一般網路送不準時，只好用實體線把位置訊號硬接過去。另一個代價是輸送帶、手臂、相機最好同一家，不然協定不通，中間要塞閘道器。</p>
+            <p><b>主持人 B：</b>所以採購其實被通訊協定綁住了。</p>
+            <p><b>主持人 A：</b>對，物流問題最後變成供應商鎖定問題。</p>
+          </div>
+          <h3 class="ep-transcript__chapter"><a href="https://www.youtube.com/watch?v=IkXRHYEPh2s&amp;t=569s" target="_blank" rel="noopener"><span class="ep-chapters__time">9:29</span>供應鏈與物流 · 第一性原理拆解</a></h3>
+          <div class="ep-transcript__lines">
+            <p><b>主持人 B：</b>這要怎麼拆？</p>
+            <p><b>主持人 A：</b>兩層。第一層是物流的物理：每停一次，輸送帶上的質量要把動能耗掉再重新加速，時間跟能量都花在加減速。這不是搬運需要，是手臂那一刻不知道零件在哪。</p>
+            <p><b>主持人 B：</b>第二層呢？</p>
+            <p><b>主持人 A：</b>一個很好用的提問：這個限制，是物理定律，還是某家廠商的規格？</p>
+            <p><b>主持人 B：</b>怎麼說？</p>
+            <p><b>主持人 A：</b>底下都是同樣的乙太網路銅線，物理上沒有理由互不相通。不相容是歷史和商業選擇，不是物理必然。</p>
+            <p><b>主持人 B：</b>那第一步就是質疑必須同一家這條要求。</p>
+            <p><b>主持人 A：</b>對，第二步再刪掉那條專線、那顆閘道器，前提是有東西能取代它的功能。</p>
+          </div>
+          <h3 class="ep-transcript__chapter"><a href="https://www.youtube.com/watch?v=IkXRHYEPh2s&amp;t=619s" target="_blank" rel="noopener"><span class="ep-chapters__time">10:19</span>供應鏈與物流 · 智慧製造應用</a></h3>
+          <div class="ep-transcript__lines">
+            <p><b>主持人 B：</b>什麼能取代那條專線？</p>
+            <p><b>主持人 A：</b>讓位置資訊帶上時間戳。編碼器把這個時刻零件在這裡廣播到網路，全網時鐘同步，手臂就能推算零件下一刻在哪，直接攔截。</p>
+            <p><b>主持人 B：</b>不用停線了。</p>
+            <p><b>主持人 A：</b>這是第四步加快，走走停停變成連續流動。TSN是開放標準，主流工業協定都在發展TSN版本，原理上可以跨廠牌。</p>
+            <p><b>主持人 B：</b>原理上？聽起來有保留。</p>
+            <p><b>主持人 A：</b>誠實說，到二零二五年，業界報導仍指出跨廠牌互通是卡點，相容設備也還不普及。所以進第五步自動化擴產之前，一定要在自己的現場，把不同廠牌接起來實測。</p>
+          </div>
+          <h3 class="ep-transcript__chapter"><a href="https://www.youtube.com/watch?v=IkXRHYEPh2s&amp;t=665s" target="_blank" rel="noopener"><span class="ep-chapters__time">11:05</span>別從第五步開始</a></h3>
+          <div class="ep-transcript__lines">
+            <p><b>主持人 B：</b>聽到這裡，我猜會有觀眾想：那全廠都換TSN？</p>
+            <p><b>主持人 A：</b>這正是要警告的。先問決策需要多準時。一台碼垛手臂十秒一個循環，速度慢、公差寬，一般PLC握手就夠了。</p>
+            <p><b>主持人 B：</b>那它上TSN會怎樣？</p>
+            <p><b>主持人 A：</b>花錢買一個沒人用得到的確定性，按我們的定義價值是零。而且TSN交換器比較貴，排程要有人會設，出問題要專門的診斷工具。</p>
+            <p><b>主持人 B：</b>高混線、小批量的工廠呢？</p>
+            <p><b>主持人 A：</b>更要小心。產品一直換，手臂路徑一直改，每改一次可能就要重算排程，資本支出未必回得來。</p>
+            <p><b>主持人 B：</b>最常見的錯是什麼？</p>
+            <p><b>主持人 A：</b>跳步。那張緩衝台根本能刪，卻先花錢買TSN，讓兩台手臂更準時地交接一個不該存在的動作，這就是從第五步開始。</p>
+            <p><b>主持人 B：</b>連馬斯克都犯過吧？</p>
+            <p><b>主持人 A：</b>對，Model 3產線過度自動化陷入產能地獄，他後來公開說，人類被低估了。</p>
+          </div>
+          <h3 class="ep-transcript__chapter"><a href="https://www.youtube.com/watch?v=IkXRHYEPh2s&amp;t=733s" target="_blank" rel="noopener"><span class="ep-chapters__time">12:13</span>資本效率才是終點</a></h3>
+          <div class="ep-transcript__lines">
+            <p><b>主持人 B：</b>那判斷值不值得，最後看什麼？</p>
+            <p><b>主持人 A：</b>資本效率。第一性原理不是為拆而拆，是讓每一塊錢換到最多價值。</p>
+            <p><b>主持人 B：</b>具體一點？</p>
+            <p><b>主持人 A：</b>拿一個問題去算：多花的這筆錢，讓哪個決策提早或變準多少？那個決策值多少錢？比如刪掉一張緩衝台，省下樓地板、在製品、節拍裡的等待，都算得出來。</p>
+            <p><b>主持人 B：</b>那物理極限呢？我們離下限多遠？</p>
+            <p><b>主持人 A：</b>銅線傳輸是半微秒等級，時鐘同步能到次微秒。很多工廠的手臂交接還停在幾十毫秒，差了四到五個數量級。</p>
+            <p><b>主持人 B：</b>差這麼多，不該全追上去？</p>
+            <p><b>主持人 A：</b>不是。要追的是你的決策需要的精度，不是極限本身。極限告訴你還有多少空間，資本效率告訴你走到哪裡該停。</p>
+            <p><b>主持人 B：</b>所以聰明的做法是？</p>
+            <p><b>主持人 A：</b>設備本來就要汰換時選有TSN能力的，只在真正需要微秒同步的站全面啟用。</p>
+          </div>
+          <h3 class="ep-transcript__chapter"><a href="https://www.youtube.com/watch?v=IkXRHYEPh2s&amp;t=801s" target="_blank" rel="noopener"><span class="ep-chapters__time">13:21</span>結語</a></h3>
+          <div class="ep-transcript__lines">
+            <p><b>主持人 A：</b>收個尾。TSN跟工業機器人互相依賴：手臂沒有準時的資訊，只能停下來等，用緩衝台買保險；TSN沒有需要微秒同步的手臂，就是一筆沒人用的確定性。</p>
+            <p><b>主持人 B：</b>一句話講就是？</p>
+            <p><b>主持人 A：</b>手臂的精度，上限是資訊抵達的準時度；但該準到哪裡，要由決策來決定。而且順序不能反，先刪掉不該存在的等待，再讓剩下的交接更準時。</p>
+            <p><b>主持人 B：</b>這個順序，有人一直在用。</p>
+            <p><b>主持人 A：</b>像桃園的欣晨工業，從一九九六年做精密製造，以豐田生產方式為核心，而TPS本來就把等待列為浪費。把這個原則放進機械手臂整合，就是先問這段等待該不該存在，再決定手臂跟通訊怎麼配。</p>
+            <p><b>主持人 B：</b>最後留個問題給大家：你產線上的手臂，最多時間花在等什麼？等料、等訊號，還是等一張其實可以刪掉的緩衝台？留言告訴我們。</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="cta-banner" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-banner__content" data-reveal>
+          <p class="section-eyebrow">GET STARTED</p>
+          <h2 class="cta-banner__title" id="cta-title">影片裡的作法，想用在您的產線上？</h2>
+          <p class="cta-banner__desc">歡迎提供您的工件、節拍與現場條件，欣晨工業技術團隊將協助評估可行方案。</p>
+          <a href="contact.html" class="btn btn--accent btn--xl" data-i18n="nav_contact">聯絡我們</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <footer class="site-footer" id="site-footer" role="contentinfo">
+    <div class="footer__main">
+      <div class="container">
+        <div class="footer__grid">
+
+          <!-- Col 1 — Brand -->
+          <div class="footer__brand">
+            <p class="footer__tagline" data-i18n="footer_tagline_1">精密驅動</p>
+          </div>
+
+          <!-- Col 2-4 — 中間欄位群 -->
+          <div class="footer__cols">
+            <!-- Col 2 — Products -->
+            <nav class="footer__nav" aria-label="產品資訊">
+              <h3 class="footer__section-title" data-i18n="nav_products">產品資訊</h3>
+              <ul class="footer__nav-list" role="list">
+                <li><a href="product-heater.html" class="footer__link" data-i18n="pp_p5_title">加熱器</a></li>
+                <li><a href="product-thermocouple.html" class="footer__link" data-i18n="pp_p6_title">熱電偶</a></li>
+                <li><a href="product-graphite-tube.html" class="footer__link" data-i18n="pp_p4_title">高濃度奈米氣泡流體模組</a></li>
+                <li class="footer__nav-more"><a href="products.html" class="footer__link footer__link--more" data-i18n="footer_view_all">查看全部 →</a></li>
+              </ul>
+            </nav>
+
+            <!-- Col 3 — About -->
+            <nav class="footer__nav" aria-label="服務項目">
+              <h3 class="footer__section-title" data-i18n="nav_services">服務項目</h3>
+              <ul class="footer__nav-list" role="list">
+                <li><a href="service-robot-integration.html" class="footer__link" data-i18n="srv_d2_title">機械手臂應用</a></li>
+                <li><a href="service-custom-automation.html" class="footer__link" data-i18n="srv_d3_title">單機自動化設計製造</a></li>
+                <li><a href="service-machine-vision.html" class="footer__link" data-i18n="srv_d4_title">視覺檢測</a></li>
+                <li class="footer__nav-more"><a href="services.html" class="footer__link footer__link--more" data-i18n="footer_view_all">查看全部 →</a></li>
+              </ul>
+            </nav>
+
+            <!-- Col 4 — Contact -->
+            <address class="footer__contact" aria-label="聯絡資訊">
+              <h3 class="footer__section-title" data-i18n="footer_contact_title">聯絡資訊</h3>
+              <ul class="footer__contact-list" role="list">
+                <li class="footer__contact-item">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2a6 6 0 0 0-6 6c0 4.5 6 10 6 10s6-5.5 6-10a6 6 0 0 0-6-6z"/><circle cx="10" cy="8" r="2"/></svg>
+                  <span data-i18n="footer_addr">桃園市大園區中正東路三段490號</span>
+                </li>
+                <li class="footer__contact-item">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4h16v12H2V4z"/><path d="M2 4l8 7 8-7"/></svg>
+                  <a href="mailto:hc3814497@gmail.com" class="footer__email-link">hc3814497@gmail.com</a>
+                </li>
+                <li class="footer__contact-item">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M17.5 14.09v2.5a1.67 1.67 0 0 1-1.82 1.67A16.5 16.5 0 0 1 3.63 6.32 1.67 1.67 0 0 1 5.29 4.5H7.8a1.67 1.67 0 0 1 1.66 1.43c.11.8.3 1.59.58 2.34a1.67 1.67 0 0 1-.37 1.76l-.76.76a13.32 13.32 0 0 0 5.15 5.15l.76-.76a1.67 1.67 0 0 1 1.76-.37c.75.28 1.54.47 2.34.58a1.67 1.67 0 0 1 1.44 1.7z"/></svg>
+                  <span data-i18n="footer_tel">Tel：03-381-4497</span>
+                </li>
+                <li class="footer__contact-item">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="4" width="16" height="12" rx="1"/><path d="M2 6h16M6 4v2M14 4v2"/></svg>
+                  <span data-i18n="footer_fax">Fax：03-381-4536</span>
+                </li>
+              </ul>
+            </address>
+          </div>
+
+          <!-- Col 5 — Tagline accent -->
+          <div class="footer__brand footer__brand--end">
+            <p class="footer__tagline footer__tagline--accent" data-i18n="footer_tagline_2">智造未來</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container">
+        <div class="footer__bottom-inner">
+          <p class="footer__copyright">&copy; <span id="footerYear"></span> 欣晨工業有限公司 Hsin-Chan Industrial Co., Ltd. All Rights Reserved.　<a href="privacy.html" class="footer__legal-link" data-i18n="footer_privacy">隱私權政策</a></p>
+          <div class="footer__bottom-right">
+            <div class="lang-switcher lang-switcher--sm" role="group" aria-label="語言切換">
+              <button class="lang-btn lang-btn--sm lang-btn--active" data-lang="zh" aria-pressed="true">中文</button>
+              <button class="lang-btn lang-btn--sm" data-lang="ja" aria-pressed="false">日本語</button>
+              <button class="lang-btn lang-btn--sm" data-lang="en" aria-pressed="false">English</button>
+            </div>
+              <a href="https://www.facebook.com/people/%E6%AC%A3%E6%99%A8%E5%B7%A5%E6%A5%AD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8/100069099361989/" class="footer__fb-link" target="_blank" rel="noopener noreferrer" aria-label="前往 Facebook 粉絲專頁（開新視窗）">
+                <svg class="icon-fb" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              </a>
+              <a href="https://www.youtube.com/@%E6%AC%A3%E6%99%A8%E5%B7%A5%E6%A5%AD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8" class="footer__fb-link" target="_blank" rel="noopener noreferrer" aria-label="前往 YouTube 頻道（開新視窗）">
+                <svg class="icon-yt" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              </a>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js?v=70b4ad3cd8"></script>
+</body>
+</html>
+

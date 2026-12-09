@@ -5,8 +5,33 @@
   <link href="https://www.hsinchan.com/videos.html"/>
   <link rel="self" href="https://www.hsinchan.com/feed.xml"/>
   <id>https://www.hsinchan.com/videos.html</id>
-  <updated>2026-12-02T10:00:00+08:00</updated>
+  <updated>2026-12-09T10:00:00+08:00</updated>
   <author><name>欣晨工業有限公司 Hsin-Chan Industrial</name><uri>https://www.hsinchan.com/</uri></author>
+  <entry>
+    <title>工業機器人該不該上TSN？用速度×時間抖動一道算式判斷</title>
+    <link href="https://www.hsinchan.com/video-IkXRHYEPh2s.html"/>
+    <id>https://www.hsinchan.com/video-IkXRHYEPh2s.html</id>
+    <published>2026-12-09T10:00:00+08:00</published>
+    <updated>2026-12-09T10:00:00+08:00</updated>
+    <summary>機器人交接常出錯，問題多半不在頻寬，而在「最壞會晚到多久」。
+
+手臂末端每秒走兩公尺，時間差一毫秒，位置就偏兩毫米。很多產線在兩台手臂之間擺一張緩衝台，其實是在替交接時間的不確定買保險。這一集我們從物理極限拆解TSN時間敏感網路與工業機器人的依賴關係：訊號在銅線裡跑一百公尺只要半微秒，真正吃掉時間的是排隊；以及為什麼慢節拍、高換線的工站導入TSN，可能只是買了一份沒人用的確定性。
+
+你可以帶走一個能直接用的工具：用「末端速度×最壞時間抖動」算出位置誤差，再拿去跟製程公差比，就知道哪一站值得投資，哪一站該先刪掉等待。
+
+這些拆解來自欣晨工業三十年精密製造與手臂整合現場的實作視角。
+
+你產線上的手</summary>
+    <content type="html">&lt;p&gt;機器人交接常出錯，問題多半不在頻寬，而在「最壞會晚到多久」。
+
+手臂末端每秒走兩公尺，時間差一毫秒，位置就偏兩毫米。很多產線在兩台手臂之間擺一張緩衝台，其實是在替交接時間的不確定買保險。這一集我們從物理極限拆解TSN時間敏感網路與工業機器人的依賴關係：訊號在銅線裡跑一百公尺只要半微秒，真正吃掉時間的是排隊；以及為什麼慢節拍、高換線的工站導入TSN，可能只是買了一份沒人用的確定性。
+
+你可以帶走一個能直接用的工具：用「末端速度×最壞時間抖動」算出位置誤差，再拿去跟製程公差比，就知道哪一站值得投資，哪一站該先刪掉等待。
+
+這些拆解來自欣晨工業三十年精密製造與手臂整合現場的實作視角。
+
+你產線上的手臂，最多時間花在「等」什麼？留言告訴我們。&lt;/p&gt;&lt;ol&gt;&lt;li&gt;控制封包只有幾十位元組，不缺頻寬；機器人要的是最壞延遲有上限，不是平均值漂亮。&lt;/li&gt;&lt;li&gt;位置誤差約等於末端速度乘時間誤差：每秒2公尺時，1毫秒抖動就是2毫米偏差。&lt;/li&gt;&lt;li&gt;要讓時間造成的誤差低於0.02毫米，同樣速度下時間抖動須壓到約10微秒。&lt;/li&gt;&lt;li&gt;手臂間的緩衝台與PLC握手，多半不是製程需要，而是替交接時間的不確定買保險。&lt;/li&gt;&lt;li&gt;銅線傳100公尺約0.5微秒，百兆網路上一個大封包卻佔約120微秒：瓶頸是排隊。&lt;/li&gt;&lt;li&gt;TSN以時鐘同步加時槽排程讓控制與資料共線；廠商測試週期低於50微秒，屬上限參考。&lt;/li&gt;&lt;li&gt;輸送帶位置帶上時間戳後，手臂可推算攔截點，取料不必停線，也不必拉編碼器專線。&lt;/li&gt;&lt;li&gt;截至2025年，跨廠牌互通與相容設備普及仍是TSN主要卡點，擴產前必須現場實測。&lt;/li&gt;&lt;li&gt;慢節拍、寬公差、高換線的工站導入TSN，多半是買沒人用的確定性，應以資本效率判斷。&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;&lt;a href=&quot;https://www.youtube.com/watch?v=IkXRHYEPh2s&quot;&gt;YouTube&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>裝了 OPC UA 仍沒效益：先替每個感測點找到決策者</title>
     <link href="https://www.hsinchan.com/video-Hf0P6wqY9HE.html"/>

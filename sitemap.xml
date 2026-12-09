@@ -611,6 +611,30 @@
   </url>
   <!-- I18N-PAGES:END -->
   <url>
+    <loc>https://www.hsinchan.com/video-IkXRHYEPh2s.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/IkXRHYEPh2s/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>工業機器人該不該上TSN？用速度×時間抖動一道算式判斷</video:title>
+      <video:description>機器人交接常出錯，問題多半不在頻寬，而在「最壞會晚到多久」。
+
+手臂末端每秒走兩公尺，時間差一毫秒，位置就偏兩毫米。很多產線在兩台手臂之間擺一張緩衝台，其實是在替交接時間的不確定買保險。這一集我們從物理極限拆解TSN時間敏感網路與工業機器人的依賴關係：訊號在銅線裡跑一百公尺只要半微秒，真正吃掉時間的是排隊；以及為什麼慢節拍、高換線的工站導入TSN，可能只是買了一份沒人用的確定性。
+
+你可以帶走一個能直接用的工具：用「末端速度×最壞時間抖動」算出位置誤差，再拿去跟製程公差比，就知道哪一站值得投資，哪一站該先刪掉等待。
+
+這些拆解來自欣晨工業三十年精密製造與手臂整合現場的實作視角。
+
+你產線上的手臂，最多時間花在「等」什麼？留言告訴我們。</video:description>
+      <video:player_loc>https://www.youtube.com/embed/IkXRHYEPh2s</video:player_loc>
+      <video:duration>863</video:duration>
+      <video:publication_date>2026-12-09T10:30:00+08:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:uploader info="https://www.youtube.com/channel/UC4AcgKzO2uL9CyxEfzv3hMQ">欣晨工業有限公司</video:uploader>
+    </video:video>
+  </url>
+  <url>
     <loc>https://www.hsinchan.com/video-Hf0P6wqY9HE.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
