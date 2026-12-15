@@ -733,14 +733,91 @@ def make_cta_slide(quote, cta_question, bold_path, reg_path, out_path):
     img.save(out_path)
 
 # ── Claude API ───────────────────────────────────────────────────────────────
+TOPIC_MODE = os.environ.get("TOPIC_MODE", "trending")   # trending／rotation
+
+
+def pick_trending_topic(date_str):
+    """搜尋近兩週製造業最熱門的話題，選一個本節目能拆解的題目
+
+    固定輪播的題目再紮實，也比不上「大家這週都在談的事」——觀眾會搜尋熱門話題，
+    YouTube 也會推薦正在被討論的內容。熱度之外仍要能落到工廠現場、能用第一性原理
+    拆解，而且不能與已播出的集數重複。任何失敗都回傳 None，改用知識圖譜輪播。
+    """
+    try:
+        past = json.loads((Path(__file__).resolve().parent.parent / "videos.json")
+                          .read_text(encoding="utf-8"))["episodes"]
+        past_titles = "\n".join(f"- {e['title']}" for e in past) or "（尚無）"
+    except Exception:                                   # noqa: BLE001
+        past_titles = "（讀取失敗）"
+    prompt = f"""你是 YouTube 節目《{SERIES_NAME_ZH}》的選題編輯。今天是 {date_str}（台灣時間）。
+節目觀眾是台灣製造業的老闆、廠長與工程師；每集用第一性原理與馬斯克五步（質疑、刪除、簡化、加速、自動化）
+拆解一個智慧製造題目，並由「點（單機）→ 線（產線）→ 面（全廠與供應鏈）」展開。
+
+請用網路搜尋，找出**最近 14 天內**台灣與全球製造業討論度最高的題目（產業新聞、政策與法規、大廠動態、
+展會發表、工廠現場正在痛的問題），再從中選出**一個**最適合本節目的題目。選題條件依序為：
+1. 熱度：近兩週有多家媒體報導或明顯的討論，不是冷門技術名詞
+2. 現場相關：能落到一個具體的工廠現場問題（某台設備、某條產線會因此損失時間、良率、能源或人力）
+3. 可拆解：有被誤解、被過度炒作或被類比推理帶偏的地方，第一性原理能拆出不同的結論
+4. 不重複：不要與下列已播出的集數主題重複
+{past_titles}
+5. 若熱度相近，優先選能連到加熱、溫度量測、高溫材料、自動化設備、機械手臂、視覺檢測的題目
+
+只輸出一個 JSON 物件，不要其他文字：
+{{"title": "題目（12-24字，具體，例：『AI 伺服器液冷 × 工廠能源管理』）",
+  "tag": "短標籤（8字內）",
+  "angle": "本集要解決的現場問題與拆解方向（60-120字）",
+  "why_hot": "為什麼是現在最熱：引用具體事件與日期（80字內）",
+  "sources": [{{"title": "報導標題", "url": "https://...", "date": "YYYY-MM-DD"}}]}}
+sources 至少 2 則，必須是搜尋到的真實報導。"""
+    try:
+        ac = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
+        with ac.messages.stream(
+            model=SCRIPT_MODEL, max_tokens=6000, output_config={"effort": "medium"},
+            tools=[{"type": "web_search_20260209", "name": "web_search", "max_uses": 5}],
+            messages=[{"role": "user", "content": prompt}],
+        ) as stream:
+            msg = stream.get_final_message()
+        u = msg.usage
+        cost = (u.input_tokens * OPUS_IN_PER_M + u.output_tokens * OPUS_OUT_PER_M) / 1e6 \
+            + (getattr(getattr(u, "server_tool_use", None), "web_search_requests", 0) or 0) * SEARCH_EACH
+        SCRIPT_COST_USD.append(cost)
+        text = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
+        data = json.loads(re.search(r"\{.*\}", text, re.S).group(0))
+        srcs = [x for x in data.get("sources", []) if str(x.get("url", "")).startswith("http")]
+        if not data.get("title") or not data.get("angle") or len(srcs) < 2:
+            raise ValueError("缺少題目、角度或至少兩則來源")
+        print(f"🔥 熱門選題：{data['title']}（≈ US${cost:.2f}）")
+        print(f"   為什麼是現在：{data.get('why_hot', '')}")
+        for x in srcs[:4]:
+            print(f"   來源：{x.get('date', '')} {x.get('title', '')[:40]} {x['url'][:90]}")
+        angle = f"{data['angle']}\n為什麼是現在：{data.get('why_hot', '')}\n" + \
+                "\n".join(f"參考報導：{x.get('date', '')} {x.get('title', '')} {x['url']}" for x in srcs[:4])
+        return data["title"].strip(), (data.get("tag") or data["title"])[:8].strip(), angle
+    except Exception as e:                              # noqa: BLE001
+        print(f"   ⚠️  熱門選題失敗，改用知識圖譜輪播：{str(e)[:150]}")
+        alert(f"熱門選題失敗，本週改用固定輪播題目：{str(e)[:150]}")
+        return None
+
+
 def get_today_topic():
-    """從 50 個智慧製造概念的知識圖譜選出本集題目
+    """選出本集題目：優先用近兩週最熱門的題目，失敗時退回知識圖譜輪播
+
+    知識圖譜的說明：
 
     每集是「主概念 × 相關概念 × 切入視角」的交會點，而不是單講一個名詞，
     所以有限的概念能持續展開成新內容（實測 10 年內 289 集不重複）。
     """
     tw_now   = datetime.now(timezone(timedelta(hours=8)))
     date_str = tw_now.strftime("%Y-%m-%d")
+
+    # 用現成腳本測試時不必選題（也不花 Anthropic 額度）
+    if TOPIC_MODE == "trending" and not os.environ.get("FIXTURE_SCRIPT"):
+        print(f"📅 日期：{date_str}")
+        picked = pick_trending_topic(date_str)
+        if picked:
+            title, tag, angle = picked
+            print(f"📌 本集題目：{title}")
+            return title, tag, angle, date_str
 
     primary, partner, lens = topics.pick_episode(tw_now.date())
     title, tag, angle = topics.describe(primary, partner, lens)
@@ -907,22 +984,36 @@ def generate_video_script(topic_title, topic_angle):
 就改用更貼切、可驗證的業界標竿案例，不要每集都硬套特斯拉——落地的主角終究要回到今日主題與欣晨工業的技術領域。
 
 ── 全片架構（總長約 12-14 分鐘，五幕，缺一不可）──
-第一幕 Hook 開場（約 60 秒）：用一個強烈對比畫面感破題（例如：傳統工廠的沉悶堆積 vs 高度自動化產線的特寫），
-  點出一個大家以為是「錢」或「資源」的問題，但其實是「思考方式」的問題，拋出全片要拆解的疑問，並說明本集主旨。
+第一幕 Hook 開場（約 60 秒）：**第一句就說出本集要解決的問題**——誰、在哪個現場、損失了什麼（時間、良率、電費、
+  人力），而且要具體到觀眾能對號入座（例：「射出機每次換模要等 40 分鐘料管升溫」，不是「工廠效率不好」）。
+  第二、三句再用對比破題：大家以為是「錢」或「設備」的問題，其實是「思考方式」的問題。
+  開場結束前，主持人要明說「看完這集你會帶走什麼」（一個可以直接用的判斷方法或步驟）。
+  problem_statement 欄位就是這個問題的一句話版本，會顯示在片頭畫面上。
 第二幕 核心觀念（約 2 分鐘，2 個 beats）：解釋「類比推理」vs「第一性原理」的差異——
   beat 1：業界迷思是什麼樣的類比推理（「大家都外包」「行業標準就是這個價」）；
   beat 2：製造的物理本質（把原物料重新排列組合成更高價值的形狀/功能）與經濟本質（減少能量損耗、時間成本、搬運無效率）。
-第三幕 三大維度案例拆解（約 7-8 分鐘，3 個維度 x 各 3 個 beats＝9 個 beats）：
-  維度依序為「產線設計」「數據與軟體」「供應鏈與物流」，每個維度都要包含恰好 3 個 beats：
+第三幕 點 → 線 → 面 案例拆解（約 7-8 分鐘，3 個維度 x 各 3 個 beats＝9 個 beats）：
+  三個維度是同一個問題由小到大的三個尺度，**必須接續同一個具體案例往外擴**，不是三個不相干的話題：
+    維度一「點：單機與工站」——從一台設備、一個量測點、一個工站切入，要有具體的設備、數字與現場畫面
+      （例：一台 300 噸射出機的料管溫度、一個熱電偶的反應時間、一次換模的分鐘數）；
+    維度二「線：整條產線」——上一個「點」的結論放到整條產線上會發生什麼：前後站的等待、在製品、
+      瓶頸轉移、一個點的改變如何沿著產線放大或被抵消；
+    維度三「面：全廠與供應鏈」——再放大到全廠與上下游：能源、排程、庫存、客戶交期、碳排與供應商，
+      說明「點」與「線」的做法在全廠層級的總效益或總代價。
+  每個維度開頭的第一句台詞，要明確交代「從上一個尺度延伸到這一個尺度」，讓觀眾感覺是一路往外推，不是換題目。
+  name 欄位固定寫成「點：…」「線：…」「面：…」，冒號後接本集的具體對象（例：「點：一台射出機的料管」）。
+  每個維度都要包含恰好 3 個 beats：
     beat A：傳統做法是什麼、為什麼大家這樣做
-    beat B：第一性原理拆解——問「為什麼非得這樣？」，拆到物理/成本/資料的根本限制
-    beat C：智慧製造應用——拆解後得出的新做法，落回今日主題。這裡仍是教學，不要提到任何公司名稱
+    beat B：第一性原理拆解——問「為什麼非得這樣？」，拆到物理/成本/資料的根本限制；
+      台詞裡要明確走過五步的前兩步：先「質疑」這個要求是誰訂的、再「刪除」不必要的部分
+    beat C：智慧製造應用——拆解後得出的新做法，落回今日主題，並明說這是五步中的哪一步（簡化、加速或自動化）；
+      要給出可以驗證的具體做法與預期效益（數字或數量級）。這裡仍是教學，不要提到任何公司名稱
 第四幕 深度反思與盲點警示（約 2 分鐘，2 個 beats）：
   beat 1：盲目套用第一性原理的風險——不是所有工廠都該追求極致自動化/一體化，高客製化、小批量的工廠反而可能資本支出回不來；
   beat 2：第一性原理的終極考量是「資本效率」，不是為拆解而拆解。
 第五幕 Outro 結語（約 60 秒，1 個 cta）：這是全片唯一可以提到欣晨工業的地方。
   結語的順序是：先用金句收束本集原理 → 再用一到兩句把這個原理連回欣晨實際在做的事
-  （例證式，不是自我介紹）→ 最後邀請觀眾留言。
+  （例證式，不是自我介紹）→ 邀請觀眾留言 → 最後一句自然地請觀眾訂閱頻道（例：「每週三我們拆一個題目，想跟著拆就訂閱」，換成原創說法，不要用『按讚分享開啟小鈴鐺』這種套話）。
   一句濃縮全片核心的金句（例如精神類似「智慧製造的終點不是買最貴的機器人，而是敢不敢把現有的行業規矩歸零重來」，但要換成貼合今日主題的原創金句）；
   再加一個邀請觀眾留言互動的 CTA 問句（例如精神類似「你所在的產業，有哪些『大家都這麼做』的潛規則？留言告訴我們」，換成貼合今日主題的原創版本）。
 
@@ -930,7 +1021,8 @@ def generate_video_script(topic_title, topic_angle):
 A/B 要交替來回（不是A講完全部再B講全部）。字數都是口語唸出的字數，不是書面字數：
 {{
   "video_title": "影片主標題（18-28字）。標題是觀眾唯一的進入點，必須讓他在三秒內知道『看完我會得到什麼』。結構＝具體主題＋可驗證的結果或代價。只有好奇心、看不出效益的標題不合格。例：『IIoT 導入順序搞錯，三年白花錢：先接一個溫度點就夠』。反例：『工業物聯網，別從網路開始』（有懸念但不知道能學到什麼）、『淺談智慧製造』（兩者皆無）。不要用驚嘆號或『震驚』『必看』這類詞。",
-  "hook_dialogue": [ {{"speaker":"A","line":"..."}}, {{"speaker":"B","line":"..."}}, ... ]  // 3-4 輪對話，總字數約230-260字（唸出約55-62秒）
+  "problem_statement": "本集要解決的問題（14-28字，具體到現場：誰、哪裡、損失什麼。例：『換模後料管升溫 40 分鐘，整條線跟著停』）",
+  "hook_dialogue": [ {{"speaker":"A","line":"..."}}, {{"speaker":"B","line":"..."}}, ... ]  // 3-4 輪對話，總字數約230-260字（唸出約55-62秒）。第一句就講出 problem_statement 的問題
   ,
   "concept_beats": [
     {{ "title": "beat標題（12字內）", "icon": "{ICON_ENUM_HINT} 其中一個", "photo": "{PHOTO_ENUM_HINT} 其中一個的代號", "image_prompt": "英文，描述這段要搭配的畫面", "diagram": {{"type":"...","labels":["...","..."]}} 或 null,
@@ -939,14 +1031,14 @@ A/B 要交替來回（不是A講完全部再B講全部）。字數都是口語�
     // 正好 2 個，對應核心觀念 beat1、beat2
   ],
   "dimensions": [
-    {{ "name": "產線設計", "icon": "{ICON_ENUM_HINT} 其中一個",
+    {{ "name": "點：本集的具體單機或工站（例：點：一台射出機的料管）", "icon": "{ICON_ENUM_HINT} 其中一個",
        "beats": [
          {{ "label": "傳統做法", "photo": "素材代號", "image_prompt": "英文畫面描述", "diagram": {{"type":"...","labels":[...]}} 或 null, "bullets": ["...","..."], "dialogue": [...] }},   // 總字數約175-205字（約41-48秒）
          {{ "label": "第一性原理拆解", "photo": "素材代號", "image_prompt": "英文畫面描述", "diagram": {{"type":"...","labels":[...]}} 或 null, "bullets": ["...","..."], "dialogue": [...] }},
          {{ "label": "智慧製造應用", "photo": "素材代號", "image_prompt": "英文畫面描述", "diagram": {{"type":"...","labels":[...]}} 或 null, "bullets": ["...","..."], "dialogue": [...] }}
        ] }},
-    {{ "name": "數據與軟體", "icon": "...", "beats": [ ... 同上 3 個 ... ] }},
-    {{ "name": "供應鏈與物流", "icon": "...", "beats": [ ... 同上 3 個 ... ] }}
+    {{ "name": "線：同一個案例放到整條產線（例：線：從料管到成型的整條射出產線）", "icon": "...", "beats": [ ... 同上 3 個 ... ] }},
+    {{ "name": "面：同一個案例放到全廠與供應鏈（例：面：全廠能源與客戶交期）", "icon": "...", "beats": [ ... 同上 3 個 ... ] }}
   ],
   "reflection_beats": [
     {{ "title": "beat標題（12字內）", "icon": "{ICON_ENUM_HINT} 其中一個", "photo": "素材代號", "image_prompt": "英文畫面描述",
@@ -1326,6 +1418,14 @@ def validate_script(script, check_length=True, check_content=True):
     # 內容檢查與片長檢查同一個目的：約束 Claude 的產出符合節目要求。
     # 用現成腳本測試流程時不適用。
     if check_content:
+        # 開場先講要解決的問題；三個維度是同一個案例由點、線到面往外擴
+        ps = str(script.get("problem_statement", "")).strip()
+        if not (8 <= len(ps) <= 40):
+            raise ValueError("problem_statement（本集要解決的問題）缺少或長度不對，需 14-28 字、具體到現場")
+        scales = [str(d.get("name", "")).strip()[:1] for d in script["dimensions"]]
+        if scales != ["點", "線", "面"]:
+            raise ValueError("三個維度的 name 必須依序以「點：」「線：」「面：」開頭，"
+                             f"同一個案例由單機、產線擴到全廠，收到：{[d.get('name') for d in script['dimensions']]}")
         _check_first_principles(script)
         _check_hsinchan_placement(script)
         _check_musk_order(script)
@@ -2121,7 +2221,11 @@ def build_description(script, chapters):
     章節時間軸由實際段落長度算出，不是請模型猜的。
     """
     NL = "\n"
-    parts = [script["fb_caption"].split("#")[0].strip()]
+    parts = []
+    # 說明欄第一行就是本集要解決的問題：YouTube 搜尋讀得到，觀眾在標題之外也一眼看懂
+    if script.get("problem_statement"):
+        parts.append(f"🎯 本集解決：{script['problem_statement']}")
+    parts.append(script["fb_caption"].split("#")[0].strip())
 
     if script.get("key_points"):
         parts.append("【本集重點】" + NL + NL.join(
@@ -2547,6 +2651,7 @@ def main():
                 # 以下供官網產生該集的文章頁。影片 Google 只看得到標題與說明，
                 # 文字內容才是搜尋與 LLM 引用真正吃得到的東西。
                 "intro": script["fb_caption"].split("#")[0].strip(),
+                "problem": script.get("problem_statement", ""),
                 "key_points": script.get("key_points", []),
                 "sop_steps": script.get("sop_steps", []),
                 "benefits": script.get("benefits", []),
