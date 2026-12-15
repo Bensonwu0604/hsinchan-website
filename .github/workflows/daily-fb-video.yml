@@ -78,6 +78,9 @@ jobs:
         run: |
           mkdir -p scripts/fonts
           curl -sfL --retry 3 --max-time 180             -o scripts/fonts/NotoSerifTC-Bold.otf             https://github.com/notofonts/noto-cjk/raw/main/Serif/SubsetOTF/TC/NotoSerifTC-Bold.otf
+          # 圖解用的圖示字型（Google Material Symbols）；抓不到時退回幾何圖示
+          curl -sfL --retry 3 --max-time 180 -o scripts/fonts/MaterialSymbolsOutlined.ttf "https://github.com/google/material-design-icons/raw/master/variablefont/MaterialSymbolsOutlined%5BFILL,GRAD,opsz,wght%5D.ttf" || true
+          curl -sfL --retry 3 --max-time 60 -o scripts/fonts/MaterialSymbolsOutlined.codepoints "https://github.com/google/material-design-icons/raw/master/variablefont/MaterialSymbolsOutlined%5BFILL,GRAD,opsz,wght%5D.codepoints" || true
           ls -lh scripts/fonts/
 
       - name: Generate video and post to FB + YouTube

@@ -93,34 +93,39 @@ def _arrow_down(draw, cx, y0, y1, color=None, width=4):
     draw.polygon([(cx, y1), (cx - head, y1 - head), (cx + head, y1 - head)], fill=color)
 
 
-def _draw_flow(draw, box, labels, font_path, icons=None):
+def _draw_flow(draw, box, labels, font_path, icons=None, reveal=None):
     x, y, w, h = box
     n = len(labels)
+    shown = n if reveal is None else reveal
     gap = 54
     bh = min((h - gap * (n - 1)) // n, 150)
     total = bh * n + gap * (n - 1)
     cy = y + (h - total) // 2
-    for i, label in enumerate(labels):
+    for i, label in enumerate(labels[:shown]):
         top = cy + i * (bh + gap)
         ic = icons[i] if icons and i < len(icons) else None
         _box(draw, x, top, w, bh, label, font_path, badge=i + 1, icon=ic)
-        if i < n - 1:
+        if i < shown - 1:
             _arrow_down(draw, x + w // 2, top + bh + 8, top + bh + gap - 8)
 
 
-def _draw_loop(draw, box, labels, font_path, icons=None):
+def _draw_loop(draw, box, labels, font_path, icons=None, reveal=None):
     """環形排列，箭頭首尾相接，最後一步回到第一步"""
     import math
     x, y, w, h = box
     cx, cy = x + w / 2, y + h / 2
     radius = min(w, h) / 2 - 95
     n = len(labels)
+    shown = n if reveal is None else reveal
     pts = []
     for i in range(n):
         ang = -math.pi / 2 + i * 2 * math.pi / n
         pts.append((cx + math.cos(ang) * radius, cy + math.sin(ang) * radius))
 
     for i in range(n):
+        # 箭頭兩端的節點都出現了才畫；回到起點的那一支等全部出現才畫
+        if (i + 1 < n and i + 1 >= shown) or (i + 1 == n and shown < n):
+            continue
         x0, y0 = pts[i]
         x1, y1 = pts[(i + 1) % n]
         dx, dy = x1 - x0, y1 - y0
@@ -137,7 +142,7 @@ def _draw_loop(draw, box, labels, font_path, icons=None):
             (ex - head * math.cos(ang + 0.5), ey - head * math.sin(ang + 0.5)),
         ], fill=ACCENT_LT)
 
-    for (px, py), label in zip(pts, labels):
+    for (px, py), label in list(zip(pts, labels))[:shown]:
         r = 72
         draw.ellipse([px - r, py - r, px + r, py + r], fill=BOX_FILL, outline=ACCENT_LT, width=3)
         f = _fit_font(draw, label, font_path, r * 1.8, 30, 18)
@@ -145,7 +150,7 @@ def _draw_loop(draw, box, labels, font_path, icons=None):
         draw.text((px - (bb[2] - bb[0]) / 2, py - (bb[3] - bb[1]) / 2 - bb[1]), label, font=f, fill=WHITE)
 
 
-def _draw_layers(draw, box, labels, font_path, icons=None):
+def _draw_layers(draw, box, labels, font_path, icons=None, reveal=None):
     """由下往上堆疊，下層較寬，表達「下層支撐上層」"""
     x, y, w, h = box
     n = len(labels)
@@ -153,26 +158,29 @@ def _draw_layers(draw, box, labels, font_path, icons=None):
     bh = min((h - gap * (n - 1)) // n, 130)
     total = bh * n + gap * (n - 1)
     top0 = y + (h - total) // 2
-    for i, label in enumerate(labels):           # labels[0] 是最底層
+    shown = n if reveal is None else reveal
+    for i, label in enumerate(labels[:shown]):   # labels[0] 是最底層
         top = top0 + (n - 1 - i) * (bh + gap)
         ic = icons[i] if icons and i < len(icons) else None
         _box(draw, x, top, w, bh, label, font_path, badge=i + 1, icon=ic)
 
 
-def _draw_compare(draw, box, labels, font_path, icons=None):
+def _draw_compare(draw, box, labels, font_path, icons=None, reveal=None):
     """上下兩塊對比，中間以「VS」分隔"""
     x, y, w, h = box
     bh = min((h - 120) // 2, 230)
     top_y = y + (h - (bh * 2 + 120)) // 2
 
     _box(draw, x, top_y, w, bh, labels[0], font_path, fill_bg=False)
+    if reveal is not None and reveal < 2:
+        return
     f = ImageFont.truetype(font_path, 40)
     bb = draw.textbbox((0, 0), "VS", font=f)
     draw.text((x + (w - (bb[2] - bb[0])) / 2, top_y + bh + 34), "VS", font=f, fill=ACCENT_LT)
     _box(draw, x, top_y + bh + 120, w, bh, labels[1], font_path)
 
 
-def _draw_bars(draw, box, items, font_path, icons=None):
+def _draw_bars(draw, box, items, font_path, icons=None, reveal=None):
     """水平長條對比，長度正比於數值，用來呈現倍率差距"""
     x, y, w, h = box
     parsed = []
@@ -193,7 +201,8 @@ def _draw_bars(draw, box, items, font_path, icons=None):
     cy = y + (h - total) // 2
     f_lab = ImageFont.truetype(font_path, 32)
     f_val = ImageFont.truetype(font_path, 30)
-    for i, ((label, value), num) in enumerate(zip(parsed, nums)):
+    shown = n if reveal is None else reveal
+    for i, ((label, value), num) in enumerate(list(zip(parsed, nums))[:shown]):
         top = cy + i * (bh + 52 + gap)
         draw.text((x, top), label, font=f_lab, fill=WHITE)
         bar_y = top + 50
@@ -213,7 +222,28 @@ _RENDERERS = {
 }
 
 
-def draw_diagram(img, spec, x0, W, H, font_path, rect=None):
+def _clean(spec):
+    """驗證並裁切標籤；不合法回傳 None"""
+    if not isinstance(spec, dict):
+        return None
+    kind = spec.get("type")
+    labels = spec.get("labels")
+    if kind not in _RENDERERS or not isinstance(labels, list):
+        return None
+    labels = [str(l).strip() for l in labels if str(l).strip()]
+    if len(labels) < 2:
+        return None
+    limit = 2 if kind == "compare" else 5 if kind == "flow" else 4
+    return kind, labels[:limit]
+
+
+def element_count(spec):
+    """圖解有幾個元素（逐步出現的動畫就有幾個狀態）；不合法回傳 0"""
+    c = _clean(spec)
+    return len(c[1]) if c else 0
+
+
+def draw_diagram(img, spec, x0, W, H, font_path, rect=None, reveal=None):
     """把圖解畫進畫面右側欄（或 rect 指定的 (x, y, w, h) 區塊）；spec 不合法回傳 False，讓呼叫端退回照片"""
     if not isinstance(spec, dict):
         return False
@@ -237,5 +267,5 @@ def draw_diagram(img, spec, x0, W, H, font_path, rect=None):
     else:
         pad_x, pad_y = 90, 150
         box = (x0 + pad_x, pad_y, W - x0 - pad_x * 2, H - pad_y * 2)
-    _RENDERERS[kind](draw, box, labels, font_path, spec.get("icons"))
+    _RENDERERS[kind](draw, box, labels, font_path, spec.get("icons"), reveal=reveal)
     return True

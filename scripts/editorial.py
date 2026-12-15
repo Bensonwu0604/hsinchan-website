@@ -155,8 +155,12 @@ def title_slide(title, tag, problem, bold, reg, serif, out_path):
 
 # ── 章節 ─────────────────────────────────────────────────────────────────
 def chapter_slide(index, total, title, bullets, bold, reg, serif, out_path,
-                  diagram=None, visual=None):
-    """visual：(圖片, 種類)，種類為 photo 或 cad；diagram 優先於 visual"""
+                  diagram=None, visual=None, reveal=None, n_states=1):
+    """visual：(圖片, 種類)，種類為 photo 或 cad；diagram 優先於 visual
+
+    reveal＝第幾個動畫狀態（1 起算，共 n_states 個）：圖解只畫前 reveal 個元素，
+    條列依比例逐條出現。None 表示完整畫面。
+    """
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
     _header(d, bold, f"CHAPTER {index:02d} / {total:02d}")
@@ -170,7 +174,7 @@ def chapter_slide(index, total, title, bullets, bold, reg, serif, out_path,
     cx, cy, cw, ch = card
     d.rectangle([cx, cy, cx + cw, cy + ch], fill=CARD)
     drawn = bool(diagram) and diagrams.draw_diagram(
-        img, diagram, cx, W, H, bold, rect=(cx + 50, cy + 60, cw - 100, ch - 120))
+        img, diagram, cx, W, H, bold, rect=(cx + 50, cy + 60, cw - 100, ch - 120), reveal=reveal)
     if not drawn and visual is not None:
         src, kind = visual
         if kind == "cad":
@@ -213,7 +217,9 @@ def chapter_slide(index, total, title, bullets, bold, reg, serif, out_path,
         need = sum(26 + len(wrap(d, b, f_b, col_w - 40)) * lh for b in bullets)
         if y + need <= bottom:
             break
-    for b in bullets:
+    # 版面高度用全部條列量過；動畫狀態只畫出到目前該出現的那幾條，位置不會跳動
+    visible = len(bullets) if reveal is None else max(1, round(len(bullets) * reveal / max(n_states, 1)))
+    for b in bullets[:visible]:
         d.line([(M, y + 12), (M + col_w, y + 12)], fill=RULE, width=1)
         y += 26
         d.rectangle([M, y + lh // 2 - 5, M + 10, y + lh // 2 + 5], fill=RED)

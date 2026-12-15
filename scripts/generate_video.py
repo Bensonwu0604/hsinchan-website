@@ -432,8 +432,43 @@ def draw_logo_watermark(draw, font_small, right_edge=None):
     """品牌浮水印：靠左對齊 80px 邊距，與左上角系列標上下呼應成一個框架"""
     draw.text((80, H - 72), "欣晨工業 HSIN-CHAN INDUSTRIAL", font=font_small, fill=DARK_GRAY)
 
+_MI_DIR = Path(__file__).resolve().parent / "fonts"
+_MI_FONT = _MI_DIR / "MaterialSymbolsOutlined.ttf"
+_MI_CODES = {}
+if (_MI_DIR / "MaterialSymbolsOutlined.codepoints").exists() and _MI_FONT.exists():
+    for _ln in (_MI_DIR / "MaterialSymbolsOutlined.codepoints").read_text(encoding="utf-8").splitlines():
+        _k, _, _v = _ln.partition(" ")
+        if _v:
+            _MI_CODES[_k] = chr(int(_v, 16))
+
+# 給編劇挑的圖示（Google Material Symbols 名稱）：依未來產業與智慧製造常見概念挑選，
+# 實際可用的以下載到的字型為準
+ICON_CHOICES = [n for n in (
+    "precision_manufacturing", "smart_toy", "engineering", "handyman", "build", "construction", "settings",
+    "conveyor_belt", "forklift", "factory", "warehouse", "inventory_2", "local_shipping",
+    "drone", "flight", "satellite_alt", "rocket_launch", "public",
+    "dns", "memory", "developer_board", "lan", "hub", "cloud", "storage", "router", "cable",
+    "electrical_services", "bolt", "power", "battery_charging_full", "electric_car", "ev_station",
+    "thermostat", "mode_heat", "heat", "local_fire_department", "ac_unit", "water_drop", "mode_fan", "airwave",
+    "energy_savings_leaf", "solar_power", "wind_power", "propane", "science", "biotech",
+    "sensors", "straighten", "speed", "query_stats", "monitoring", "analytics", "insights", "troubleshoot",
+    "visibility", "photo_camera", "center_focus_strong", "verified", "check_circle", "error", "warning",
+    "schedule", "timer", "hourglass_empty", "payments", "savings", "trending_down", "trending_up",
+    "sync", "autorenew", "route", "account_tree", "schema", "layers", "compare_arrows", "delete",
+    "content_cut", "filter_alt", "help", "lightbulb", "psychology", "school", "groups", "person",
+    "medical_services", "health_and_safety", "view_in_ar", "deployed_code", "category", "hardware",
+    "architecture", "design_services", "recycling", "eco", "data_usage", "database", "rule", "task_alt",
+) if not _MI_CODES or n in _MI_CODES]
+
+
 def draw_icon(draw, key, cx, cy, r, color=ACCENT_LT):
-    """用幾何圖形畫簡易圖示（不依賴外部圖示檔，CI 環境免安裝）"""
+    """畫圖示：有 Material Symbols 字型就用貼合內容的圖示，否則退回幾何圖形"""
+    glyph = _MI_CODES.get(str(key or ""))
+    if glyph:
+        f = ImageFont.truetype(str(_MI_FONT), max(int(r * 1.9), 12))
+        bb = draw.textbbox((0, 0), glyph, font=f)
+        draw.text((cx - (bb[0] + bb[2]) / 2, cy - (bb[1] + bb[3]) / 2), glyph, font=f, fill=color)
+        return
     lw = max(int(r * 0.09), 3)
     if key == "gear":
         draw.ellipse([cx-r*0.55, cy-r*0.55, cx+r*0.55, cy+r*0.55], outline=color, width=lw)
@@ -651,9 +686,20 @@ def _raw_visual(key, image_path):
 def make_chapter_slide(index, total, title, bullets, icon_key, asset_key, bold_path, reg_path, out_path,
                        image_path=None, diagram=None):
     if VIDEO_STYLE == "editorial":
-        return editorial.chapter_slide(index, total, title, bullets, bold_path, reg_path,
-                                       DISPLAY_FONT or bold_path, out_path, diagram=diagram,
-                                       visual=_raw_visual(asset_key, image_path))
+        visual = _raw_visual(asset_key, image_path)
+        args = (index, total, title, bullets, bold_path, reg_path, DISPLAY_FONT or bold_path)
+        n = diagrams.element_count(diagram)
+        editorial.chapter_slide(*args, out_path, diagram=diagram, visual=visual)
+        if n < 2:
+            return None
+        # 圖解逐步出現：每個元素一個畫面狀態，由 build_segment 依台詞時間切換
+        out_path = Path(out_path)
+        states = []
+        for k in range(1, n + 1):
+            sp = out_path.with_name(f"{out_path.stem}_s{k}.png")
+            editorial.chapter_slide(*args, sp, diagram=diagram, visual=visual, reveal=k, n_states=n)
+            states.append(sp)
+        return {"states": states, "transition": REVEAL_TRANSITION.get(diagram.get("type"), "fade")}
     """每個 beat 一張：左欄圖說文字，右側放圖解或照片
 
     右側優先畫「圖解」——教學型內容靠結構圖傳達關係，照片只能營造氣氛。
@@ -1097,7 +1143,7 @@ A/B 要交替來回（不是A講完全部再B講全部）。字數都是口語�
   "hook_dialogue": [ {{"speaker":"A","line":"..."}}, {{"speaker":"B","line":"..."}}, ... ]  // 3-4 輪對話，總字數約230-260字（唸出約55-62秒）。第一句就講出 problem_statement 的問題
   ,
   "concept_beats": [
-    {{ "title": "beat標題（12字內）", "icon": "{ICON_ENUM_HINT} 其中一個", "photo": "{PHOTO_ENUM_HINT} 其中一個的代號", "image_prompt": "英文，描述這段要搭配的畫面", "diagram": {{"type":"...","labels":["...","..."]}} 或 null,
+    {{ "title": "beat標題（12字內）", "icon": "{ICON_ENUM_HINT} 其中一個", "photo": "{PHOTO_ENUM_HINT} 其中一個的代號", "image_prompt": "英文，描述這段要搭配的畫面", "diagram": {{"type":"...","labels":["...","..."],"icons":["...","..."]}},
        "bullets": ["重點短句1（14-22字，要是讀得通的完整短句，不是關鍵字堆疊）","重點短句2（14-22字）"],
        "dialogue": [ {{"speaker":"A","line":"..."}}, {{"speaker":"B","line":"..."}}, ... ] }}  // 總字數約230-260字（約55-62秒）
     // 正好 2 個，對應核心觀念 beat1、beat2
@@ -1105,15 +1151,16 @@ A/B 要交替來回（不是A講完全部再B講全部）。字數都是口語�
   "dimensions": [
     {{ "name": "點：本集的具體單機或工站（例：點：一台射出機的料管）", "icon": "{ICON_ENUM_HINT} 其中一個",
        "beats": [
-         {{ "label": "傳統做法", "photo": "素材代號", "image_prompt": "英文畫面描述", "diagram": {{"type":"...","labels":[...]}} 或 null, "bullets": ["...","..."], "dialogue": [...] }},   // 總字數約175-205字（約41-48秒）
-         {{ "label": "第一性原理拆解", "photo": "素材代號", "image_prompt": "英文畫面描述", "diagram": {{"type":"...","labels":[...]}} 或 null, "bullets": ["...","..."], "dialogue": [...] }},
-         {{ "label": "智慧製造應用", "photo": "素材代號", "image_prompt": "英文畫面描述", "diagram": {{"type":"...","labels":[...]}} 或 null, "bullets": ["...","..."], "dialogue": [...] }}
+         {{ "label": "傳統做法", "photo": "素材代號", "image_prompt": "英文畫面描述", "diagram": {{"type":"...","labels":[...],"icons":[...]}}, "bullets": ["...","..."], "dialogue": [...] }},   // 總字數約175-205字（約41-48秒）
+         {{ "label": "第一性原理拆解", "photo": "素材代號", "image_prompt": "英文畫面描述", "diagram": {{"type":"...","labels":[...],"icons":[...]}}, "bullets": ["...","..."], "dialogue": [...] }},
+         {{ "label": "智慧製造應用", "photo": "素材代號", "image_prompt": "英文畫面描述", "diagram": {{"type":"...","labels":[...],"icons":[...]}}, "bullets": ["...","..."], "dialogue": [...] }}
        ] }},
     {{ "name": "線：同一個案例放到整條產線（例：線：從料管到成型的整條射出產線）", "icon": "...", "beats": [ ... 同上 3 個 ... ] }},
     {{ "name": "面：同一個案例放到全廠與供應鏈（例：面：全廠能源與客戶交期）", "icon": "...", "beats": [ ... 同上 3 個 ... ] }}
   ],
   "reflection_beats": [
     {{ "title": "beat標題（12字內）", "icon": "{ICON_ENUM_HINT} 其中一個", "photo": "素材代號", "image_prompt": "英文畫面描述",
+       "diagram": {{"type":"...","labels":[...],"icons":[...]}},
        "bullets": ["...","..."], "dialogue": [...] }}  // 總字數約230-260字（約55-62秒）
     // 正好 2 個，對應盲點警示、資本效率
   ],
@@ -1164,16 +1211,19 @@ A/B 要交替來回（不是A講完全部再B講全部）。字數都是口語�
   * 畫面中不要有任何文字、標誌、招牌
   * 例：an empty legacy factory floor with idle CNC machines and stacked work-in-process pallets
   * 每段的畫面要有差異，不要每段都是同一種機械手臂特寫
-- diagram 是這段的「圖解」，**比照片重要得多**：教學型內容靠結構圖傳達關係，照片只能營造氣氛。
-  只要這段在講「關係、流程、層次、對比、數量差距」，就一定要給 diagram；
-  真的只是在描述現場場景時才留空（填 null）。格式為
+- diagram 是這段的「圖解動畫」，**每一個 beat 都必須有**（核心觀念、三個維度、反思共 13 段，不可填 null）。
+  觀眾多半不是工程師：要讓一般人只看圖解也能懂這段在講什麼，這是本節目的教學核心。
+  畫面上圖解的元素會**依 labels 的順序逐一出現**，時間對齊台詞——所以 labels 的順序必須和台詞講到它們的順序一致，
+  台詞也要真的依序講到每一個標籤（例：先講「質疑」，再講「刪除」）。格式為
   {{"type":"類型","labels":["標籤1","標籤2",...],"icons":["圖示1","圖示2",...]}}，可用類型：
 {DIAGRAM_HINT}
-  icons 可選填，長度與 labels 相同，每個從前述 icon 清單挑一個視覺上貼切的，
-  flow 與 layers 會把它畫成方塊左側的圖示徽章；不填就改用序號，兩者都好看。
-  標籤規則：每個標籤 4-8 個字、是名詞或動作短語，不要寫整句話；
-  bars 類型的每個標籤寫成「名稱|數值」，例如 "傳統沖壓焊接|70 個零件"。
-  圖解必須和該段 bullets 講的是同一件事，不要另起爐灶。
+  依內容挑最能讓人一眼看懂的類型：講數量差距（時間、成本、零件數、良率）一定用 bars 並給具體數值；
+  講先後步驟或因果用 flow；講回饋改善用 loop；講架構用 layers；講迷思與反轉用 compare。
+  icons **必填**，長度與 labels 相同，每個從下列圖示名稱挑一個和該標籤意思最貼切的（原文照抄）：
+  {", ".join(ICON_CHOICES)}
+  標籤規則：每個標籤 4-10 個字、用一般人聽得懂的白話（避免縮寫與術語；非用不可時加上白話，例「OPC UA 共通語言」），
+  是名詞或動作短語，不要寫整句話；bars 類型的每個標籤寫成「名稱|數值」，例如 "傳統沖壓焊接|70 個零件"。
+  圖解必須和該段 bullets 與台詞講的是同一件事，不要另起爐灶。
 - key_points / sop_steps / benefits 是影片說明欄的骨幹，要能**脫離影片獨立閱讀**，
   讓沒看完影片的人光讀說明也學得到東西（說明欄會被搜尋索引，是引流的關鍵）：
   * key_points：5-10 條本集重點。每條 20-40 字，是完整的陳述句，要帶具體的量級或條件，
@@ -1494,6 +1544,13 @@ def validate_script(script, check_length=True, check_content=True):
         ps = str(script.get("problem_statement", "")).strip()
         if not (8 <= len(ps) <= 40):
             raise ValueError("problem_statement（本集要解決的問題）缺少或長度不對，需 14-28 字、具體到現場")
+        # 圖解動畫是教學核心：13 段至少 10 段要有合法圖解（少數幾段退回照片，不值得整支重寫）
+        beats = (script["concept_beats"] + [b for d in script["dimensions"] for b in d["beats"]]
+                 + script["reflection_beats"])
+        n_diag = sum(diagrams.element_count(b.get("diagram")) >= 2 for b in beats)
+        if n_diag < 10:
+            raise ValueError(f"只有 {n_diag}/{len(beats)} 段有合法的 diagram；每段都要有圖解，"
+                             "labels 2-5 個、type 為 flow/loop/layers/compare/bars")
         scales = [str(d.get("name", "")).strip()[:1] for d in script["dimensions"]]
         if scales != ["點", "線", "面"]:
             raise ValueError("三個維度的 name 必須依序以「點：」「線：」「面：」開頭，"
@@ -1672,6 +1729,59 @@ def get_audio_duration(path):
     return float(result.stdout.strip())
 
 # ── 影片生成 ─────────────────────────────────────────────────────────────────
+# 圖解逐步出現的轉場：流程由上往下長出來、層級由下往上疊、長條由左往右長
+REVEAL_TRANSITION = {"flow": "wipedown", "layers": "wipeup", "bars": "wiperight",
+                     "loop": "fade", "compare": "fade"}
+REVEAL_XF = 0.6     # 每個元素出現的轉場秒數
+
+
+def reveal_times(cue_starts, n, duration):
+    """n 個狀態的切換時間：第 k 個元素在講到它的那句台詞開頭出現
+
+    台詞句數與元素數不一定相等，按比例對應；相鄰切換至少隔 1.5 秒，
+    最後一個元素不晚於片段結束前 2.5 秒，觀眾才有時間看。
+    """
+    L = max(len(cue_starts), 1)
+    times = [0.0]
+    for k in range(1, n):
+        t = cue_starts[min(round(k * L / n), L - 1)] if cue_starts else duration * k / n
+        t = max(t, times[-1] + 1.5)
+        times.append(min(t, duration - 2.5 - (n - 1 - k) * 1.5))
+    return [max(t, 0.0) for t in times]
+
+
+def render_segment_states(states, transition, times, audio_path, duration, out_path):
+    """多張狀態畫面依時間切換（xfade 轉場）＋旁白 → 一段影片
+
+    有動畫的段落不再疊 Ken Burns 縮放：畫面已經在動，再放大只會讓圖解邊緣被裁掉。
+    """
+    n = len(states)
+    inputs, chain = [], []
+    for i, sp in enumerate(states):
+        start = times[i]
+        end = times[i + 1] + REVEAL_XF if i + 1 < n else duration
+        inputs += ["-loop", "1", "-framerate", str(VIDEO_FPS), "-t", f"{max(end - start, 0.1):.3f}", "-i", str(sp)]
+        chain.append(f"[{i}:v]format=yuv420p,setsar=1[v{i}]")
+    prev = "v0"
+    for i in range(1, n):
+        out = f"x{i}"
+        chain.append(f"[{prev}][v{i}]xfade=transition={transition}:duration={REVEAL_XF}"
+                     f":offset={times[i]:.3f}[{out}]")
+        prev = out
+    fade_out = max(duration - CLIP_FADE, 0)
+    chain.append(f"[{prev}]fade=in:st=0:d={CLIP_FADE},fade=out:st={fade_out:.2f}:d={CLIP_FADE},"
+                 f"trim=duration={duration:.3f}[vout]")
+    chain.append(f"[{n}:a]afade=in:st=0:d={CLIP_FADE},afade=out:st={fade_out:.2f}:d={CLIP_FADE}[aout]")
+    cmd = ["ffmpeg", "-y", *inputs, "-i", str(audio_path),
+           "-filter_complex", ";".join(chain), "-map", "[vout]", "-map", "[aout]",
+           "-t", f"{duration:.2f}",
+           "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", str(VIDEO_FPS),
+           "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2", str(out_path)]
+    result = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if result.returncode != 0:
+        raise RuntimeError(f"FFmpeg 動畫片段合成失敗：{result.stderr[-800:]}")
+
+
 def render_segment_clip(image_path, audio_path, duration, out_path):
     """單張靜圖 + 旁白音檔 → 一段帶 Ken Burns 緩慢放大效果的影片片段"""
     frames = max(int(duration * VIDEO_FPS), 1)
@@ -2543,9 +2653,19 @@ def main():
             subtitles.extend((seg_start + a, seg_start + b, txt) for a, b, txt in cues)
             duration = get_audio_duration(audio_path)
             image_path = tmp / f"{tag}.png"
-            draw_fn(image_path)
+            anim = draw_fn(image_path)
             clip_path = tmp / f"{tag}_clip.mp4"
-            render_segment_clip(image_path, audio_path, duration, clip_path)
+            if isinstance(anim, dict) and len(anim.get("states", [])) > 1:
+                times = reveal_times([a for a, _, _ in cues], len(anim["states"]), duration)
+                try:
+                    render_segment_states(anim["states"], anim["transition"], times,
+                                          audio_path, duration, clip_path)
+                except RuntimeError as e:
+                    # 動畫失敗不該讓整支影片失敗：退回靜態畫面
+                    print(f"   ⚠️  {tag} 動畫合成失敗，改用靜態畫面：{str(e)[-160:]}")
+                    render_segment_clip(image_path, audio_path, duration, clip_path)
+            else:
+                render_segment_clip(image_path, audio_path, duration, clip_path)
             clip_paths.append(clip_path)
             total_duration += duration
             print(f"🎬 {tag}  ⏱️  {duration:.1f}秒")
