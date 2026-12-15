@@ -1572,6 +1572,27 @@ def _check_hsinchan_placement(script):
                          f"目前只有 {len(solved)} 個")
 
 
+def _normalize_sop_order(script):
+    """sop_steps 只是排錯順序時直接依五步重排，不必花 US$1 整支重寫
+
+    每條依「最早出現的步驟關鍵詞」歸類；看不出步驟的條目跟著前一條走。
+    穩定排序，同一步內維持原本先後。2026-12-15 測試就因為「加速」排在「簡化」前面
+    整支重寫，又撞到花費上限，那一集因此沒做出來。
+    """
+    steps = [str(s) for s in (script.get("sop_steps") or [])]
+    if len(steps) < 2:
+        return
+    cats, prev = [], 0
+    for s in steps:
+        hits = [(s.find(w), idx) for idx, (_, words) in enumerate(MUSK_STEPS) for w in words if w in s]
+        prev = min(hits)[1] if hits else prev
+        cats.append(prev)
+    order = sorted(range(len(steps)), key=lambda i: (cats[i], i))
+    if order != list(range(len(steps))):
+        script["sop_steps"] = [script["sop_steps"][i] for i in order]
+        print("   ↕️  sop_steps 依五步順序重排（不必重寫腳本）")
+
+
 def _check_musk_order(script):
     """檢查 sop_steps 是否依照馬斯克五步演算法排列
 
@@ -1724,6 +1745,7 @@ def validate_script(script, check_length=True, check_content=True):
                              f"同一個案例由單機、產線擴到全廠，收到：{[d.get('name') for d in script['dimensions']]}")
         _check_first_principles(script)
         _check_hsinchan_placement(script)
+        _normalize_sop_order(script)
         _check_musk_order(script)
         # short 不在這裡擋：它不合格不值得重生整支腳本（每次約 US$2），
         # 主流程會改用開場 Hook 做短片。
