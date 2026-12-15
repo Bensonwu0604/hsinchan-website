@@ -54,27 +54,28 @@ UPLOAD_TEST = os.environ.get("UPLOAD_TEST", "false").lower() == "true"
 # 注意：Facebook 這裡用的是「公開網址的 ID」，與 API 發文用的 FB_PAGE_ID
 # 不同——同一個粉專在新版粉絲專頁體驗下有兩組 ID。
 # ── 發布時間 ──────────────────────────────────────────────────────────
-# 每週三上午 10:00（台灣時間）準時上線。
-# 不靠 GitHub 排程在那個時間點執行：實測排程會延遲 5.5–7.5 小時。
-# 改為前一天先產生並上傳，交給 YouTube（publishAt）與 Facebook
+# 每 10 天一集（使用者 2026-12-15 指定），上午 10:00（台灣時間）上線，第一集 2026-12-23。
+# 不靠 GitHub 排程在那個時間點執行：實測排程會延遲 5.5–16 小時。
+# 改為提前兩天產生並上傳，交給 YouTube（publishAt）與 Facebook
 # （scheduled_publish_time）在指定時間自行發布，時間才會準。
+# 工作流程每天跑，由 schedule_gate.py 判斷今天是不是製作日。
 TW_TZ          = timezone(timedelta(hours=8))
-PUBLISH_WEEKDAY = 2          # 週一=0，週三=2
+PUBLISH_ANCHOR = datetime(2026, 12, 23, 10, 0, tzinfo=TW_TZ)   # 週期起點
+PUBLISH_PERIOD_DAYS = int(os.environ.get("PUBLISH_PERIOD_DAYS", "10"))
+PUBLISH_LEAD_DAYS   = 2      # 發布前幾天產生
 PUBLISH_HOUR    = 10
 PUBLISH_NOW     = os.environ.get("PUBLISH_NOW", "false").lower() == "true"
 
 
 def next_publish_time(now=None):
-    """下一個週三 10:00；離現在不到 30 分鐘就順延一週
+    """下一個發布時間（從 2026-12-23 10:00 起每 10 天）；離現在不到 30 分鐘就順延一期
 
     Facebook 要求排程時間至少在 10 分鐘之後，再留些上傳與處理的餘裕。
     """
     now = now or datetime.now(TW_TZ)
-    t = now.replace(hour=PUBLISH_HOUR, minute=0, second=0, microsecond=0)
-    t += timedelta(days=(PUBLISH_WEEKDAY - now.weekday()) % 7)
-    if t - now < timedelta(minutes=30):
-        t += timedelta(days=7)
-    return t
+    period = timedelta(days=PUBLISH_PERIOD_DAYS)
+    k = max(0, math.ceil((now + timedelta(minutes=30) - PUBLISH_ANCHOR) / period))
+    return PUBLISH_ANCHOR + k * period
 
 
 SITE_URL       = "https://www.hsinchan.com"
@@ -88,7 +89,8 @@ YT_SCOPES = ["https://www.googleapis.com/auth/youtube.upload",
 WEB_SEARCH_MAX_USES = int(os.environ.get("WEB_SEARCH_MAX_USES", "4"))
 # 單次執行的 Anthropic 花費上限：腳本不合格會整支重寫（每次約 US$1.3），
 # 連續重寫最多可能燒到 US$4–5。超過上限就停止重試、開 issue 通知
-RUN_BUDGET_USD = float(os.environ.get("RUN_BUDGET_USD", "3.0"))
+# 選題約 0.5＋腳本約 1.3＋總編輯審稿約 0.8＝約 2.6；上限 4 容得下一次重寫
+RUN_BUDGET_USD = float(os.environ.get("RUN_BUDGET_USD", "4.0"))
 
 # ── 片長控制（目標 10-13 分鐘）──────────────────────────────────────────────
 TARGET_MIN_SEC = 10 * 60      # 成片下限
@@ -1063,6 +1065,72 @@ OPUS_CACHE_WRITE_PER_M, OPUS_CACHE_READ_PER_M = 5.0, 0.20   # 寫入 1.25 倍、
 SCRIPT_COST_USD = []   # 每次呼叫的估算花費，含被驗證擋下而重試的
 
 
+REVIEW_ENABLED = os.environ.get("REVIEW_ENABLED", "true").lower() == "true"
+
+
+def review_script(script, topic_title, topic_angle):
+    """總編輯審稿：照世界一流的標準逐項檢查並直接改寫，改不好就保留原稿
+
+    使用者 2026-12-15：「節目是具世界第一的水準」。第一版腳本只保證「合格」，
+    這一步讓另一個角色（不是寫稿的人）用評分表挑毛病再改，比第一稿高一個層次。
+    改寫後重新驗證；任何一項不過就用原稿，審稿不會讓這一集失敗。約 US$0.8。
+    """
+    spent = sum(SCRIPT_COST_USD)
+    if spent + 1.0 > RUN_BUDGET_USD:
+        print(f"   （已花 US${spent:.2f}，再審稿會超過上限，略過總編輯審稿）")
+        return script
+    print("🧐 總編輯審稿中...")
+    prompt = f"""你是世界頂尖的商業紀錄片總編輯（標準：NHK、BBC、Bloomberg 的產業紀錄片），
+審的是《{SERIES_NAME_ZH}》本集腳本。觀眾是台灣製造業的老闆、廠長、工程師，他們點進來是為了解決一個每年讓他們損失大錢的問題。
+
+本集題目：{topic_title}
+選題與金額依據：
+{topic_angle}
+
+請依下列評分表逐項挑毛病，然後**直接改寫**腳本，讓每一項都達到世界一流：
+1. 結論先說：開場前 15 秒內是否講出「誰、損失多少錢、一句話解法、預估可省多少」？不夠快、不夠具體就重寫開場
+2. 金額可信：每一個金額都有估算式與假設、偏保守、前後一致（problem_statement、savings_estimate、第四幕必須對得上）
+3. 第一性原理深度：是否真的拆到物理或成本的根本限制，而不是換句話說的業界常識；「質疑」要點名是誰訂的要求、「刪除」要說刪什麼
+4. 點→線→面：是否同一個案例一路往外擴；每個維度開頭是否交代從上一個尺度延伸
+5. 欣晨解法可信：只能用原稿已提到、且屬於欣晨實際提供的產品與服務；說清楚做什麼、為什麼是五步的這一步；
+   刪掉任何誇大、保證、或像是捏造的客戶與成效
+6. 數字誠實：查不到依據的精確數字改成量級或推導式；不可新增原稿沒有依據的數字
+7. 一般人聽得懂：術語第一次出現就用白話解釋；圖解 labels 用白話、順序與台詞講到它的順序一致
+8. 節奏與對話：刪掉贅字、重複與空話；每一段都要有新資訊；主持人 B 要像真人一樣追問、質疑，A 再回答
+9. 含金量：觀眾看完能帶走算式（實際算一次）、門檻數字、依五步排序的檢核清單、一個常見錯誤與代價
+
+硬性限制（違反就不能用）：
+- 輸出**完整 JSON**，結構、欄位、各陣列的段數與原稿完全相同（concept_beats 2、dimensions 3×3、reflection_beats 2）
+- 每段台詞總字數維持在原稿的 ±10% 內，整支不可變長
+- dimensions 的 name 仍依序以「點：」「線：」「面：」開頭；第二幕不提欣晨；第三幕 beat C 仍是欣晨解法
+- sop_steps 仍依質疑→刪除→簡化→加速→自動化排序
+- 另加一個頂層欄位 "review_notes"：3-6 條你改了什麼、為什麼（給製作團隊看，不會出現在影片裡）
+- 只輸出 JSON，不要其他文字
+
+原稿：
+{json.dumps(script, ensure_ascii=False)}"""
+    try:
+        ac = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
+        with ac.messages.stream(
+            model=SCRIPT_MODEL, max_tokens=32000, output_config={"effort": "medium"},
+            messages=[{"role": "user", "content": prompt}],
+        ) as stream:
+            msg = stream.get_final_message()
+        _log_script_cost(msg, "審稿")
+        if msg.stop_reason == "max_tokens":
+            raise ValueError("審稿輸出被截斷")
+        revised = json.loads(extract_script_json(msg))
+        notes = revised.pop("review_notes", [])
+        validate_script(revised)
+        for n in (notes if isinstance(notes, list) else [notes])[:6]:
+            print(f"   ✏️  {str(n)[:120]}")
+        print("   ✅ 採用審稿後的版本")
+        return revised
+    except Exception as e:                              # noqa: BLE001
+        print(f"   ⚠️  審稿版本未採用，保留原稿：{str(e)[:160]}")
+        return script
+
+
 def _log_script_cost(msg, attempt):
     """印出這次腳本生成的實際用量與估算花費
 
@@ -1077,7 +1145,8 @@ def _log_script_cost(msg, attempt):
             + c_write * OPUS_CACHE_WRITE_PER_M + c_read * OPUS_CACHE_READ_PER_M) / 1e6 \
         + searches * SEARCH_EACH
     SCRIPT_COST_USD.append(cost)
-    print(f"   💲 第 {attempt} 次腳本：輸入 {u.input_tokens:,}（快取寫入 {c_write:,}／讀取 {c_read:,}）"
+    label = f"第 {attempt} 次腳本" if isinstance(attempt, int) else attempt
+    print(f"   💲 {label}：輸入 {u.input_tokens:,}（快取寫入 {c_write:,}／讀取 {c_read:,}）"
           f"　輸出 {u.output_tokens:,} tokens　搜尋 {searches} 次　≈ US${cost:.3f}")
 
 
@@ -1228,7 +1297,7 @@ video_title 要讓目標觀眾一眼認出「這就是我的問題」，並看�
     供應鏈地位；哪一個環節的改變最大、為什麼。title 寫成「對系統的重大影響」
 第五幕 Outro 結語（約 50 秒，1 個 cta）：
   結語的順序是：用金句收束本集結論 → 請有同樣問題的觀眾聯絡欣晨做現場評估（一句，不推銷）
-  → 邀請觀眾留言 → 最後一句自然地請觀眾訂閱頻道（例：「每週三我們拆一個題目，想跟著拆就訂閱」，換成原創說法，不要用『按讚分享開啟小鈴鐺』這種套話）。
+  → 邀請觀眾留言 → 最後一句自然地請觀眾訂閱頻道（例：「每十天我們拆一個最花錢的問題，想跟著拆就訂閱」，換成原創說法，不要用『按讚分享開啟小鈴鐺』這種套話）。
   一句濃縮全片核心的金句（例如精神類似「智慧製造的終點不是買最貴的機器人，而是敢不敢把現有的行業規矩歸零重來」，但要換成貼合今日主題的原創金句）；
   再加一個邀請觀眾留言互動的 CTA 問句（例如精神類似「你所在的產業，有哪些『大家都這麼做』的潛規則？留言告訴我們」，換成貼合今日主題的原創版本）。
 
@@ -2204,7 +2273,7 @@ def upload_short_to_youtube(short_path, ep_title, full_video_id, publish_at=None
     if len(title) > 100:
         title = ep_title[:90] + "… #Shorts"
     desc = (f"完整版 👉 https://youtu.be/{full_video_id}\n\n"
-            f"《第一性原理拆解智慧製造》每週三上午 10:00 更新。\n"
+            f"《第一性原理拆解智慧製造》每 10 天更新一集。\n"
             f"🌐 {SITE_URL}\n\n#Shorts #智慧製造 #第一性原理 #欣晨工業")
     status = {"privacyStatus": "unlisted" if UPLOAD_TEST else "public",
               "selfDeclaredMadeForKids": False}
@@ -2263,7 +2332,7 @@ def add_to_show_playlist(video_id, youtube=None):
         pl_id = youtube.playlists().insert(part="snippet,status", body={
             "snippet": {"title": SHOW_PLAYLIST, "defaultLanguage": "zh-TW",
                         "description": ("用第一性原理與馬斯克五步演算法（質疑、刪除、簡化、加速、自動化）"
-                                        "拆解智慧製造。每週三上午 10:00 更新，附繁中／英文字幕。\n"
+                                        "拆解智慧製造。每 10 天更新一集，附繁中／英文字幕。\n"
                                         f"每集重點與執行 SOP：{SITE_URL}/videos.html\n"
                                         "製作：欣晨工業有限公司 Hsin-Chan Industrial")},
             "status": {"privacyStatus": "public"},
@@ -2755,6 +2824,8 @@ def main():
         print(f"📄 使用現成腳本：{fixture}（跳過 Claude，不耗用 Anthropic 額度）")
     else:
         script = generate_video_script(topic_title, topic_angle)
+        if REVIEW_ENABLED:
+            script = review_script(script, topic_title, topic_angle)
     print(f"\n📝 影片主標：{script['video_title']}")
     global SPEECH_RATE_PCT
     est = estimate_script_seconds(script)

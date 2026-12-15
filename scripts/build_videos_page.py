@@ -248,7 +248,7 @@ def build_index(db, header, footer):
         <div class="page-banner__content" data-reveal>
           <p class="section-eyebrow">FIRST PRINCIPLES OF SMART MFG</p>
           <h1 class="page-banner__title" id="page-title">{e(db['show'])}</h1>
-          <p class="page-banner__lead">每週一集，不講名詞、不賣設備。用第一性原理把智慧製造拆回物理與成本的本質，再依「質疑、刪除、簡化、加快、自動化」的順序談該怎麼做。每集附繁體中文、English 字幕。</p>
+          <p class="page-banner__lead">每 10 天一集，不講名詞、不賣設備。用第一性原理把智慧製造拆回物理與成本的本質，再依「質疑、刪除、簡化、加快、自動化」的順序談該怎麼做。每集附繁體中文、English 字幕。</p>
           <div class="page-banner__actions">
             <a href="{CHANNEL}" class="btn btn--accent" target="_blank" rel="noopener" data-i18n="ep_subscribe">訂閱 YouTube 頻道</a>
             <a href="contact.html" class="btn btn--outline" data-i18n="nav_contact">聯絡我們</a>
@@ -423,7 +423,7 @@ def build_episode(db, ep, header, footer, prev_ep, next_ep):
         <div class="ep-follow" data-reveal>
           <a href="{CHANNEL}?sub_confirmation=1" class="btn btn--accent" target="_blank" rel="noopener" data-i18n="ep_subscribe">訂閱 YouTube 頻道</a>
           <a href="{FB_PAGE}" class="btn btn--outline" target="_blank" rel="noopener" data-i18n="ep_follow_fb">追蹤 Facebook 粉專</a>
-          <span class="ep-follow__note" data-i18n="ep_schedule">每週三上午 10:00 更新</span>
+          <span class="ep-follow__note" data-i18n="ep_schedule">每 10 天更新一集（台灣時間上午 10:00）</span>
         </div>{nav_html}
       </div>
     </section>
@@ -565,7 +565,7 @@ def update_feed(db):
     feed = f"""<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-TW">
   <title>{e(db['show'])}｜欣晨工業</title>
-  <subtitle>用第一性原理與五步演算法拆解智慧製造，每週三上午 10:00 更新</subtitle>
+  <subtitle>用第一性原理與五步演算法拆解智慧製造，每 10 天更新一集</subtitle>
   <link href="{BASE}videos.html"/>
   <link rel="self" href="{BASE}feed.xml"/>
   <id>{BASE}videos.html</id>

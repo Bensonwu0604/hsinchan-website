@@ -303,7 +303,7 @@ def cta_slide(quote, cta_question, bold, reg, serif, out_path):
     d.text((M + 40, box_y + 36), "www.hsinchan.com", font=f_i, fill=INK)
     d.text((M + 40, box_y + 96), "03-381-4497　｜　hc3814497@gmail.com", font=f_s, fill=SOFT)
     d.text((M + 40, box_y + 146), "欣晨工業有限公司　台灣桃園 · 1996 年創立", font=f_s, fill=MUTED)
-    d.text((W - M - 40 - d.textlength("每週三更新", font=f_i), box_y + 36), "每週三更新", font=f_i, fill=RED)
+    d.text((W - M - 40 - d.textlength("每 10 天一集", font=f_i), box_y + 36), "每 10 天一集", font=f_i, fill=RED)
     _footer(d, reg)
     img.save(out_path)
 
