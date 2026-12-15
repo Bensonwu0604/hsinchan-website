@@ -45,6 +45,7 @@ jobs:
     # 發布後要把新的一集寫回 videos.json 並重建 videos.html
     permissions:
       contents: write
+      issues: write          # 有狀況時開 issue 通知
     timeout-minutes: 90
 
     steps:
@@ -97,6 +98,21 @@ jobs:
           FIXTURE_SCRIPT:     ${{ inputs.use_fixture == 'true' && 'fixture_script.json' || '' }}
           UPLOAD_TEST:        ${{ inputs.upload_test || 'false' }}
           PUBLISH_NOW:        ${{ inputs.publish_now || 'false' }}
+
+      # 影片照常發布、但有需要人處理的狀況（例如配音退回備援、縮圖被拒）時開 issue，
+      # GitHub 會寄信通知。2026-12-14 那集 Azure 試用到期改用 OpenAI 配音，當時沒有任何人知道。
+      - name: Open an issue if something needs attention
+        if: ${{ always() && inputs.dry_run != 'true' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -f scripts/_alerts.md ]; then
+            echo "沒有需要處理的狀況"; exit 0
+          fi
+          echo "" >> scripts/_alerts.md
+          echo "@${{ github.repository_owner }}" >> scripts/_alerts.md
+          gh issue create --title "影片管線需要處理：$(date -u -d '+8 hours' +%Y-%m-%d)" --body-file scripts/_alerts.md
 
       # 發布成功後把新的一集加進官網的影片頁。失敗不中斷：影片已經
       # 上線了，官網晚一步更新不該讓整個工作流程標記為失敗。

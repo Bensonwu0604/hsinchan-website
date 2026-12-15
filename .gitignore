@@ -43,3 +43,4 @@ scripts/fonts/
 scripts/client_secrets.json
 scripts/fb_credentials.json
 scripts/_published.json
+scripts/_alerts.md

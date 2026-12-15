@@ -613,8 +613,11 @@ def set_youtube_thumbnail(video_id, thumb_path, youtube=None):
             reason = re.search(r"'reason': '([^']+)'", msg)
             print("   ⚠️  無法設定自訂縮圖（" + (reason.group(1) if reason else "403") + "）："
                   "頻道通常需先完成電話驗證（YouTube Studio → 設定 → 頻道 → 功能使用資格）")
+            alert("YouTube 拒絕自訂縮圖：頻道需完成電話驗證（YouTube Studio → 設定 → 頻道 → "
+                  "功能使用資格 → 中階功能）。驗證後手動執行「補齊舊集數」工作流程，舊集數也會換上縮圖。")
         else:
             print(f"   ⚠️  自訂縮圖上傳失敗：{msg[:200]}")
+            alert(f"自訂縮圖上傳失敗：{msg[:200]}")
         return False
 
 
@@ -1396,6 +1399,14 @@ def _tts_openai(text, voice, out_path):
 # 中途改用備援的句子，收工時一併回報，方便判斷 edge-tts 是否該整個換掉
 TTS_FALLBACK_LINES = []
 
+# 需要人處理的狀況。工作流程結束時若有內容，會開一張 GitHub issue，GitHub 會寄信通知。
+# 只放「影片照常發布、但品質或觸及打了折扣」的事：整支失敗時工作流程本身會失敗並寄信。
+ALERTS = []
+
+
+def alert(msg):
+    ALERTS.append(msg)
+
 
 def synthesize_line(text, voice, out_path, retries=TTS_RETRIES):
     """生成單句語音
@@ -2089,6 +2100,10 @@ def preflight_check():
 
     ACTIVE_TTS["provider"] = chosen
     HOST_VOICES.update(VOICES[chosen])
+    if chosen != "azure" and AZURE_SPEECH_KEY:
+        alert(f"配音改用備援（{LABEL[chosen]}）：Azure 語音服務無法使用。"
+              "多半是 Azure 免費試用到期，需在 Azure 入口網站升級為「隨用隨付」（F0 方案仍免費），"
+              "或金鑰重新產生後沒有更新 GitHub secret AZURE_SPEECH_KEY。")
     print(f"🎙️  配音來源：{LABEL[chosen]}\n")
 
 def _hms(seconds):
@@ -2438,6 +2453,7 @@ def main():
             make_thumbnail(script["video_title"], bold_path, thumb_path, images.get("00_hook"))
         except Exception as e:                          # noqa: BLE001
             print(f"   ⚠️  縮圖製作失敗，改用 YouTube 自動縮圖：{str(e)[:200]}")
+            alert(f"縮圖製作失敗：{str(e)[:200]}")
             thumb_path = None
 
         short_path = tmp / f"hsinchan_short_{date_str}.mp4"
@@ -2454,6 +2470,7 @@ def main():
                            script["video_title"], short_path, bold_path, reg_path, tmp)
         except Exception as e:                          # noqa: BLE001
             print(f"   ⚠️  Shorts 製作失敗，本週略過：{str(e)[:200]}")
+            alert(f"Shorts 製作失敗，本週沒有短片：{str(e)[:200]}")
             short_path = None
 
         if dry_run:
@@ -2495,6 +2512,7 @@ def main():
                 add_to_show_playlist(yt_id)
             except Exception as e:                      # noqa: BLE001
                 print(f"   ⚠️  加入播放清單失敗（影片不受影響）：{str(e)[:200]}")
+                alert(f"加入 YouTube 播放清單失敗：{str(e)[:200]}")
 
         # Shorts 排在週五中午：同一集在週中再推一次，而且此時完整版已公開，
         # 短片說明欄的連結點得進去。立即發布模式則跟著立即上傳。
@@ -2506,10 +2524,12 @@ def main():
                 upload_short_to_youtube(short_path, script["video_title"], yt_id, short_at)
             except Exception as e:                      # noqa: BLE001
                 print(f"   ⚠️  Shorts 上傳失敗（長片不受影響）：{str(e)[:200]}")
+                alert(f"YouTube Shorts 上傳失敗：{str(e)[:200]}")
             try:
                 upload_reel_to_facebook(short_path, short_sh, script["video_title"], yt_id, short_at)
             except Exception as e:                      # noqa: BLE001
                 print(f"   ⚠️  Facebook Reels 上傳失敗（長片不受影響）：{str(e)[:200]}")
+                alert(f"Facebook Reels 上傳失敗：{str(e)[:200]}")
 
         # 把這一集寫下來，交由工作流程更新官網的影片頁。
         # 不在這裡直接改 HTML：產生頁面與產生影片是兩件事，
@@ -2550,6 +2570,15 @@ def main():
             print(f"\n⚠️  有 {len(TTS_FALLBACK_LINES)} 句改用 OpenAI 備援配音，"
                   "該段聲線與其餘不同。")
             print("   若持續發生，建議把預設配音來源改為 OpenAI。")
+            alert(f"有 {len(TTS_FALLBACK_LINES)} 句改用 OpenAI 備援配音，該段聲線與其餘不同。")
+
+        # 交給工作流程開 issue 通知（上傳測試不通知）
+        if ALERTS and not UPLOAD_TEST:
+            lines = [f"- {a}" for a in dict.fromkeys(ALERTS)]
+            body = ["本週影片已排程發布，但有以下狀況需要處理：", "", *lines]
+            if yt_id:
+                body += ["", f"YouTube：https://youtu.be/{yt_id}"]
+            Path("_alerts.md").write_text("\n".join(body) + "\n", encoding="utf-8")
 
         print(f"\n🎉 完成！" + (f"影片將於 {publish_at:%m/%d %H:%M} 自動發布" if publish_at
                                else f"{date_str} 影片已發布"))

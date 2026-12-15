@@ -1,6 +1,5 @@
 {
   "version": 2,
-
   "headers": [
     {
       "source": "/(.*)",
@@ -63,7 +62,6 @@
       ]
     }
   ],
-
   "redirects": [
     {
       "source": "/index.html",
@@ -77,7 +75,7 @@
     },
     {
       "source": "/%E6%89%8B%E8%87%82%E7%AC%AC%E4%B8%83%E8%BB%B8",
-      "destination": "/services.html#robot-integration",
+      "destination": "/service-robot-integration.html",
       "permanent": true
     },
     {
@@ -89,10 +87,208 @@
       "source": "/laser-cutting",
       "destination": "/services.html",
       "permanent": true
+    },
+    {
+      "source": "/home-page",
+      "destination": "/en",
+      "permanent": true
+    },
+    {
+      "source": "/about-us",
+      "destination": "/en/about.html",
+      "permanent": true
+    },
+    {
+      "source": "/management-ideals",
+      "destination": "/en/about.html",
+      "permanent": true
+    },
+    {
+      "source": "/management-team",
+      "destination": "/en/about.html",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/en/contact.html",
+      "permanent": true
+    },
+    {
+      "source": "/new-tech-discussion",
+      "destination": "/en/technology.html",
+      "permanent": true
+    },
+    {
+      "source": "/new-tech-discussion-",
+      "destination": "/en/technology.html",
+      "permanent": true
+    },
+    {
+      "source": "/product-cgiv",
+      "destination": "/en/products.html",
+      "permanent": true
+    },
+    {
+      "source": "/service-cmxa",
+      "destination": "/en/services.html",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html",
+      "permanent": true
+    },
+    {
+      "source": "/new",
+      "destination": "/technology.html",
+      "permanent": true
+    },
+    {
+      "source": "/product-c4nz",
+      "destination": "/products.html",
+      "permanent": true
+    },
+    {
+      "source": "/service-ch6q",
+      "destination": "/services.html",
+      "permanent": true
+    },
+    {
+      "source": "/untitled-c1ppe",
+      "destination": "/about.html",
+      "permanent": true
+    },
+    {
+      "source": "/untitled-c1lvs",
+      "destination": "/about.html",
+      "permanent": true
+    },
+    {
+      "source": "/untitled-c1fnj",
+      "destination": "/careers.html",
+      "permanent": true
+    },
+    {
+      "source": "/untitled-c1ozy",
+      "destination": "/careers.html",
+      "permanent": true
+    },
+    {
+      "source": "/untitled-cz5o",
+      "destination": "/careers.html",
+      "permanent": true
+    },
+    {
+      "source": "/untitled-c1y7b",
+      "destination": "/product-thermocouple.html",
+      "permanent": true
+    },
+    {
+      "source": "/untitled-cbib",
+      "destination": "/product-heater.html",
+      "permanent": true
+    },
+    {
+      "source": "/untitled-cky1",
+      "destination": "/product-refractory.html",
+      "permanent": true
+    },
+    {
+      "source": "/untitled-c1nhc",
+      "destination": "/products.html",
+      "permanent": true
+    },
+    {
+      "source": "/blank",
+      "destination": "/services.html",
+      "permanent": true
+    },
+    {
+      "source": "/blank-2",
+      "destination": "/service-custom-automation.html",
+      "permanent": true
+    },
+    {
+      "source": "/blank-3",
+      "destination": "/service-fixture-design.html",
+      "permanent": true
+    },
+    {
+      "source": "/edm",
+      "destination": "/services.html",
+      "permanent": true
+    },
+    {
+      "source": "/laser-welding",
+      "destination": "/services.html",
+      "permanent": true
+    },
+    {
+      "source": "/pneumatic",
+      "destination": "/services.html",
+      "permanent": true
+    },
+    {
+      "source": "/r2r",
+      "destination": "/services.html",
+      "permanent": true
+    },
+    {
+      "source": "/tft-lcd",
+      "destination": "/services.html",
+      "permanent": true
+    },
+    {
+      "source": "/touch-panel",
+      "destination": "/services.html",
+      "permanent": true
+    },
+    {
+      "source": "/3d-printing-e",
+      "destination": "/en/services.html",
+      "permanent": true
+    },
+    {
+      "source": "/edm-e",
+      "destination": "/en/services.html",
+      "permanent": true
+    },
+    {
+      "source": "/laser-cutting-e",
+      "destination": "/en/services.html",
+      "permanent": true
+    },
+    {
+      "source": "/laser-welding-e",
+      "destination": "/en/services.html",
+      "permanent": true
+    },
+    {
+      "source": "/pneumatic-e",
+      "destination": "/en/services.html",
+      "permanent": true
+    },
+    {
+      "source": "/r2r-e",
+      "destination": "/en/services.html",
+      "permanent": true
+    },
+    {
+      "source": "/tft-lcd-e",
+      "destination": "/en/services.html",
+      "permanent": true
+    },
+    {
+      "source": "/touch-panel-e",
+      "destination": "/en/services.html",
+      "permanent": true
+    },
+    {
+      "source": "/%E5%89%AF%E6%9C%AC-%E6%89%8B%E8%87%82%E7%AC%AC%E4%B8%83%E8%BB%B8",
+      "destination": "/service-robot-integration.html",
+      "permanent": true
     }
   ],
-
   "trailingSlash": false,
-
   "cleanUrls": false
 }
