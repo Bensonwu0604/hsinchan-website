@@ -4565,6 +4565,19 @@ h1, h2, h3, h4, h5, h6 {
 }
 .prod-detail__table td { color: var(--c-text); }
 
+/* 多欄比較表（選型指南）：表頭是一列而不是左側標籤欄，30% 的欄寬只適合兩欄規格表 */
+.prod-detail__table--compare { min-width: 760px; }
+.prod-detail__table--compare th { width: auto; }
+.prod-detail__table--compare thead th {
+  border-right: none;
+  border-bottom: 1px solid var(--c-border);
+  white-space: nowrap;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+}
+.prod-detail__table--compare tbody th { white-space: nowrap; color: var(--c-text); }
+.prod-detail__table--compare td:last-child { min-width: 16em; }
+
 @media (max-width: 560px) {
   .prod-detail__table { min-width: 440px; font-size: 0.86rem; }
   .prod-detail__table th,

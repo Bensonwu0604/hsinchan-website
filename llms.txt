@@ -72,7 +72,7 @@ Every product and service page is also published as static English and Japanese 
 |------|------|
 | 公司全名 | 欣晨工業有限公司 |
 | 英文名稱 | Hsin-Chan Industrial Co., Ltd. |
-| 別稱 | 欣晨工業、Hsin-Chan Industrial、HC Industrial、Xin Chen Industrial |
+| 別稱 | 欣晨工業、Hsin-Chan Industrial、Hsin-Chan Industry Ltd.（舊網站使用的英文名）、Hsinchan、HC Industrial、Xin Chen Industrial |
 | 統一編號 | （詳洽公司） |
 | 創立年份 | 1996年（民國85年）|
 | 經驗年數 | 30年以上（截至2026年）|
@@ -123,6 +123,11 @@ Every product and service page is also published as static English and Japanese 
 - 雙金屬合金料管（高耐磨）、氮化合金料管
 - 可配套提供螺桿、料嘴、加熱圈完整組合
 - 應用設備：壓鑄機（宇部/東芝/芝浦）、射出成型機
+
+### [熱電偶與保護管選型指南 Thermocouple & Protection Tube Selection Guide](https://www.hsinchan.com/guide-thermocouple.html)
+- 依溫度選型號（K、J、T、E、R/S、B 比較表）、依接觸介質選保護管（不鏽鋼、碳化矽、氧化鋁陶瓷、石英比較表）
+- 選型前的五個問題、依應用的建議組合（射出成型、鋁熔湯、熱處理爐、半導體擴散爐、食品冷凍）、常見問題
+- 英文版 https://www.hsinchan.com/en/guide-thermocouple.html ／日文版 https://www.hsinchan.com/ja/guide-thermocouple.html
 
 ### [碳化矽保護管 Silicon Carbide (SiC) Protection Tubes](https://www.hsinchan.com/product-sic-tube.html)
 - 分類：高溫保護管 High-Temperature Protection Tubes
