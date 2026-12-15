@@ -115,16 +115,17 @@ SPEECH_RATE_PCT = 0           # 本集實際採用的加速百分比，由 main 
 # 放進 HTTP 標頭會直接被拒絕
 AZURE_SPEECH_KEY    = os.environ.get("AZURE_SPEECH_KEY", "").strip()
 AZURE_SPEECH_REGION = os.environ.get("AZURE_SPEECH_REGION", "").strip()
-TTS_PROVIDER = os.environ.get("TTS_PROVIDER",
-                              "azure" if AZURE_SPEECH_KEY and AZURE_SPEECH_REGION else "edge")
-TTS_MODEL = os.environ.get("TTS_MODEL", "tts-1-hd")   # 僅 OpenAI 備援時使用
+# 2026-12-15 起主要配音改為 OpenAI gpt-4o-mini-tts（使用者試聽後選定男聲 cedar、女聲 marin），
+# 以語氣指示要求台灣口音、低沉有磁性；Azure 與 edge-tts 改為備援
+TTS_PROVIDER = os.environ.get("TTS_PROVIDER", "openai")
+TTS_MODEL = os.environ.get("TTS_MODEL", "gpt-4o-mini-tts")
 TTS_SPEED = float(os.environ.get("TTS_SPEED", "1.0"))
 _TW_VOICES = {"A": os.environ.get("HOST_A_VOICE", "zh-TW-YunJheNeural"),
               "B": os.environ.get("HOST_B_VOICE", "zh-TW-HsiaoChenNeural")}
 VOICES = {
     "azure":  dict(_TW_VOICES),
     "edge":   dict(_TW_VOICES),
-    "openai": {"A": "onyx", "B": "nova"},
+    "openai": {"A": os.environ.get("OPENAI_VOICE_A", "cedar"), "B": os.environ.get("OPENAI_VOICE_B", "marin")},
 }
 HOST_VOICES = dict(VOICES[TTS_PROVIDER if TTS_PROVIDER in VOICES else "edge"])
 # preflight 探測後填入，整支影片共用同一個來源
@@ -1615,13 +1616,25 @@ def _tts_azure(text, voice, out_path):
     Path(out_path).write_bytes(resp.content)
 
 
+# gpt-4o-mini-tts 可以用文字指示語氣；兩位主持人各自一段
+TTS_STYLE = {
+    "A": ("用台灣口音的華語說話。聲音低沉、溫暖、有磁性，像資深紀錄片旁白，"
+          "語速穩定、咬字清楚，句尾自然收住，不要播音腔，也不要誇張的情緒。"),
+    "B": ("用台灣口音的華語說話。聲音溫暖、清亮、有質感，像專業的節目共同主持人在追問，"
+          "語氣好奇但不浮誇，咬字清楚。"),
+}
+
+
 def _tts_openai(text, voice, out_path):
-    """OpenAI TTS：端點穩定但聲線是英語母語，唸中文有外國腔，僅作備援"""
+    """OpenAI TTS：gpt-4o-mini-tts 依語氣指示配音；舊型號 tts-1 系列不支援指示，改用語速參數"""
     from openai import OpenAI
-    resp = OpenAI(api_key=os.environ["OPENAI_API_KEY"]).audio.speech.create(
-        model=TTS_MODEL, voice=voice, input=text,
-        response_format="mp3", speed=TTS_SPEED,
-    )
+    kwargs = dict(model=TTS_MODEL, voice=voice, input=text, response_format="mp3")
+    if TTS_MODEL.startswith("tts-1"):
+        kwargs["speed"] = TTS_SPEED
+    else:
+        host = "B" if voice == VOICES["openai"]["B"] else "A"
+        kwargs["instructions"] = TTS_STYLE[host]
+    resp = OpenAI(api_key=os.environ["OPENAI_API_KEY"]).audio.speech.create(**kwargs)
     Path(out_path).write_bytes(resp.read())
 
 
@@ -2352,21 +2365,19 @@ def preflight_check():
     PROBES = ["第一性原理的作法是，先問這條規格是誰訂的、為什麼，再決定要不要刪掉它。",
               "很多工廠花了三年做智慧製造，問他們哪裡變聰明了，卻答不出來。",
               "先找出一個每天都在做的決策，再決定要量哪一個點。"]
-    LABEL = {"azure": "Azure 語音服務（台灣中文原生語音）",
-             "edge": "edge-tts（台灣中文原生語音，非官方端點）",
-             "openai": "OpenAI TTS（備援，中文腔調較不自然）"}
-    order = ["azure", "edge", "openai"]
+    LABEL = {"openai": f"OpenAI {TTS_MODEL}（{VOICES['openai']['A']}／{VOICES['openai']['B']}，台灣口音、低沉有磁性）",
+             "azure": "Azure 語音服務（備援，台灣中文原生語音）",
+             "edge": "edge-tts（備援，台灣中文原生語音，非官方端點）"}
+    order = ["openai", "azure", "edge"]
     order = order[order.index(ACTIVE_TTS["provider"]):] if ACTIVE_TTS["provider"] in order else order
     if not (AZURE_SPEECH_KEY and AZURE_SPEECH_REGION) and "azure" in order:
         order.remove("azure")
         print("   （未設定 AZURE_SPEECH_KEY，略過 Azure 語音服務）")
 
     probe = Path(tempfile.gettempdir()) / "_tts_probe.mp3"
+    chosen = None
     for name in order:
-        if name == "openai":
-            chosen = "openai"
-            break
-        fn = _tts_azure if name == "azure" else _tts_edge
+        fn = {"openai": _tts_openai, "azure": _tts_azure, "edge": _tts_edge}[name]
         try:
             for sentence in (PROBES if name == "edge" else PROBES[:1]):
                 probe.unlink(missing_ok=True)
@@ -2380,12 +2391,13 @@ def preflight_check():
         finally:
             probe.unlink(missing_ok=True)
 
+    if not chosen:
+        raise RuntimeError("沒有可用的配音來源（OpenAI、Azure、edge-tts 都失敗）")
     ACTIVE_TTS["provider"] = chosen
     HOST_VOICES.update(VOICES[chosen])
-    if chosen != "azure" and AZURE_SPEECH_KEY:
-        alert(f"配音改用備援（{LABEL[chosen]}）：Azure 語音服務無法使用。"
-              "多半是 Azure 免費試用到期，需在 Azure 入口網站升級為「隨用隨付」（F0 方案仍免費），"
-              "或金鑰重新產生後沒有更新 GitHub secret AZURE_SPEECH_KEY。")
+    if chosen != TTS_PROVIDER:
+        alert(f"配音改用備援（{LABEL[chosen]}）：主要配音 {LABEL.get(TTS_PROVIDER, TTS_PROVIDER)} 無法使用，"
+              "聲線與平常不同。請檢查 OPENAI_API_KEY 與 OpenAI 帳戶額度。")
     print(f"🎙️  配音來源：{LABEL[chosen]}\n")
 
 def _hms(seconds):
