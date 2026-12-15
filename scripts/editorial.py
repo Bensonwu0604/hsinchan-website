@@ -127,7 +127,9 @@ def _paste_contain(img, src_rgba, box):
 
 
 # ── 片頭 ─────────────────────────────────────────────────────────────────
-def title_slide(title, tag, problem, bold, reg, serif, out_path):
+def title_slide(title, tag, problem, bold, reg, serif, out_path, conclusion=None, savings=None):
+    if problem and (conclusion or savings):
+        return _conclusion_first(title, tag, problem, conclusion, savings, bold, reg, serif, out_path)
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
     _header(d, bold, f"#{tag}" if tag else "")
@@ -149,6 +151,39 @@ def title_slide(title, tag, problem, bold, reg, serif, out_path):
     if sub:
         d.line([(M, y + 24), (M + 220, y + 24)], fill=RED, width=5)
         text_block(d, (M, y + 50), sub, f_sub, SOFT, W - 2 * M - 120, 62)
+    _footer(d, reg)
+    img.save(out_path)
+
+
+def _conclusion_first(title, tag, problem, conclusion, savings, bold, reg, serif, out_path):
+    """結論先說的片頭：問題（多少錢）→ 一句話解法 → 預估可省多少"""
+    img = Image.new("RGB", (W, H), PAPER)
+    d = ImageDraw.Draw(img)
+    _header(d, bold, f"#{tag}" if tag else "")
+    width = W - 2 * M
+    f_p = fit(d, problem, serif, width, 2, 92, 60)
+    lh_p = int(f_p.size * 1.28)
+    f_c = fit(d, conclusion or "", bold, width - 160, 2, 46, 34)
+    lh_c = int(f_c.size * 1.4)
+    f_s = ImageFont.truetype(bold, 40)
+    f_lab = ImageFont.truetype(bold, 32)
+    n_p = len(wrap(d, problem, f_p, width))
+    n_c = len(wrap(d, conclusion, f_c, width - 160)) if conclusion else 0
+    h = 52 + n_p * lh_p + (50 + n_c * lh_c if n_c else 0) + (110 if savings else 0)
+    y = 140 + max(0, (H - 100 - 140 - h) // 2)
+
+    d.text((M, y), "本集解決", font=f_lab, fill=RED)
+    y = text_block(d, (M, y + 52), problem, f_p, INK, width, lh_p)
+    if conclusion:
+        y += 30
+        d.text((M, y + 6), "結論", font=f_lab, fill=RED)
+        y = text_block(d, (M + 160, y), conclusion, f_c, INK, width - 160, lh_c)
+    if savings:
+        y += 34
+        txt = f"預估可省　{savings}"
+        bw = d.textlength(txt, font=f_s) + 64
+        d.rectangle([M, y, M + bw, y + 76], fill=RED)
+        d.text((M + 32, y + 14), txt, font=f_s, fill=WHITE)
     _footer(d, reg)
     img.save(out_path)
 
@@ -208,7 +243,14 @@ def chapter_slide(index, total, title, bullets, bold, reg, serif, out_path,
     f_head = fit(d, headline, serif, col_w, 3, 64, 46)
     y = text_block(d, (M, y), headline, f_head, INK, col_w, int(f_head.size * 1.3)) + 14
 
-    show_steps = "第一性原理" in kicker
+    # 五步列：拆解頁亮「質疑、刪除」，欣晨解法頁亮「簡化、加速、自動化」
+    if "第一性原理" in kicker:
+        active_steps = ("質疑", "刪除")
+    elif "解法" in kicker or "簡化" in kicker:
+        active_steps = ("簡化", "加速", "自動化")
+    else:
+        active_steps = ()
+    show_steps = bool(active_steps)
     bottom = H - 100 - (110 if show_steps else 40)
     # 條列字級依剩餘高度縮放，確保不壓到五步列或頁尾
     for size in range(42, 27, -2):
@@ -229,7 +271,7 @@ def chapter_slide(index, total, title, bullets, bold, reg, serif, out_path,
         f_st = ImageFont.truetype(bold, 30)
         x = M
         for s in STEPS:
-            on = s in ("質疑", "刪除")
+            on = s in active_steps
             d.text((x, H - 100 - 70), s, font=f_st, fill=RED if on else MUTED)
             if on:
                 d.line([(x, H - 100 - 26), (x + d.textlength(s, font=f_st), H - 100 - 26)], fill=RED, width=3)

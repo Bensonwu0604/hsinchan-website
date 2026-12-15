@@ -556,10 +556,11 @@ if VIDEO_STYLE == "editorial":
     editorial.theme_diagrams()
 
 def make_title_slide(topic_title, topic_tag, bold_path, reg_path, out_path, asset_key="ev_line", image_path=None,
-                     problem=None):
+                     problem=None, conclusion=None, savings=None):
     if VIDEO_STYLE == "editorial":
         return editorial.title_slide(topic_title, topic_tag, problem, bold_path, reg_path,
-                                     DISPLAY_FONT or bold_path, out_path)
+                                     DISPLAY_FONT or bold_path, out_path,
+                                     conclusion=conclusion, savings=savings)
     img  = Image.new("RGB", (W, H))
     draw = ImageDraw.Draw(img)
     draw_bg_gradient(img)
@@ -1150,21 +1151,22 @@ def generate_video_script(topic_title, topic_angle):
   （例如：「這個成本裡，有多少是物理必然，有多少只是歷史習慣？」）。
   觀眾應該能在自己的工作現場複述這個問題。寧可把一個觀念講透，也不要蜻蜓點水講五個。
 
-【行銷目標】看完後，觀眾對欣晨工業應該產生的印象是：
-  「這是一家真正懂製造本質、而且能把原理落地成實體設備的公司」——而不是「這家公司很會打廣告」。
-  達成方式是**展現思考深度**，不是增加曝光次數。因此：
-  - **正片完全不要提到欣晨**。開場、核心觀念、三大維度、反思這四幕都是純粹的教學內容，
-    一次都不要出現公司名稱或產品。觀眾在學東西的時候不該被廣告打斷。
-  - **只有第五幕結語可以帶出欣晨**，而且只用一到兩句話，做法是：
-    把本集拆解出的原理，連回欣晨實際在做的事，讓它成為「這個原理有人真的做出來了」的例證，
-    而不是「順便介紹一下我們公司」。
-  - 可動用的可信度資產：1996 年創立、30 年精密製造經驗、以 TPS 為核心哲學、
-    1200°C 工業加熱器、熱電偶、一體式料管、碳化矽保護管、機械手臂整合、AOI 視覺檢測
-    （挑與本集主題最相關的一項，不要列清單）
-  - 前面十分鐘的內容夠強，片尾這一句才有說服力。順序不能顛倒。
+【行銷目標】這支影片就是**欣晨工業的智慧製造解決方案**（使用者 2026-12-15 指定）。看完後觀眾要認定：
+  「這個每年讓我損失上千萬的問題，欣晨知道為什麼會發生、知道怎麼解、而且有設備與服務能做到。」
+  - 第二幕（為什麼會發生）是純粹的第一性原理拆解，**不提欣晨**——原理站得住，解法才可信
+  - 第三幕每個尺度的 beat C 就是「欣晨的解法」：說明欣晨會用哪一項**實際提供的**產品或服務、
+    在這個尺度做什麼、為什麼這樣做符合五步的順序。產品與服務只能從下列清單挑，不可另創：
+    產品：工業加熱器（最高 1200°C）、熱電偶（K/J/T/E/R/S/B）、一體式料管、碳化矽保護管、耐火材料、
+          高濃度奈米氣泡流體模組
+    服務：數位雙生自動化設計規劃、機械手臂應用整合、單機自動化設計製造、視覺檢測 AOI、夾治具設計製造、
+          設備智能化（PLC／HMI／IoT 改造、遠端監控、預知保養）、高濃度奈米氣泡流體產業應用
+    導入方式：現場評估（工程師到廠確認條件）→ 小範圍驗證 → 擴大導入
+  - **絕對不可捏造**欣晨的客戶名稱、案例、成效數字或認證；金額與效益是「依本集估算式的預估」，
+    台詞要講清楚是預估，並說明依據
+  - 語氣是工程師講解決方案，不是業務推銷：不用「最好」「第一」「保證」這類字眼
 
-欣晨工業是台灣桃園1996年創立的精密自動化設備製造商，以豐田生產方式（TPS）為核心哲學。
-主要業務：工業加熱器（1200°C）、熱電偶、一體式料管、碳化矽保護管、機械手臂整合、AOI視覺檢測。
+欣晨工業是台灣桃園1996年創立的精密自動化設備製造商，以豐田生產方式（TPS）為核心哲學，
+30 年精密製造經驗，工程師 1-2 個工作日內回覆詢問。
 
 今日主題：{topic_title}
 角度提示：{topic_angle}
@@ -1193,15 +1195,17 @@ video_title 要讓目標觀眾一眼認出「這就是我的問題」，並看�
 就改用更貼切、可驗證的業界標竿案例，不要每集都硬套特斯拉——落地的主角終究要回到今日主題與欣晨工業的技術領域。
 
 ── 全片架構（總長約 11-13 分鐘，五幕，缺一不可）──
-第一幕 Hook 開場（約 60 秒）：**第一句就說出本集要解決的問題**——誰、在哪個現場、損失了什麼（時間、良率、電費、
-  人力），而且要具體到觀眾能對號入座（例：「射出機每次換模要等 40 分鐘料管升溫」，不是「工廠效率不好」）。
-  第二、三句再用對比破題：大家以為是「錢」或「設備」的問題，其實是「思考方式」的問題。
-  開場結束前，主持人要明說「看完這集你會帶走什麼」（一個可以直接用的判斷方法或步驟）。
-  problem_statement 欄位就是這個問題的一句話版本，會顯示在片頭畫面上。
-第二幕 核心觀念（約 2 分鐘，2 個 beats）：解釋「類比推理」vs「第一性原理」的差異——
-  beat 1：業界迷思是什麼樣的類比推理（「大家都外包」「行業標準就是這個價」）；
-  beat 2：製造的物理本質（把原物料重新排列組合成更高價值的形狀/功能）與經濟本質（減少能量損耗、時間成本、搬運無效率）。
-第三幕 點 → 線 → 面 案例拆解（約 7-8 分鐘，3 個維度 x 各 3 個 beats＝9 個 beats）：
+第一幕 結論先說（約 60-70 秒）：觀眾前一分鐘就要拿到全部結論，後面才是證明與做法。依序講：
+  1. 問題與金額：誰、在哪個現場、每年大約損失多少錢（problem_statement）
+  2. 結論：一句話講解法（conclusion，例：「先把測漏站從壓降法改成依漏率選方法，再談自動化」）
+  3. 預估能省多少：每家每年大約省多少錢、多久回本（savings_estimate）
+  4. 對系統的影響：解決這個關鍵問題，會連帶改變哪些環節（一句話）
+  然後告訴觀眾：接下來用第一性原理與五步，從點、線、面三個尺度說明怎麼做到。
+  片頭畫面會顯示 problem_statement、conclusion 與 savings_estimate。
+第二幕 為什麼會發生（約 2 分鐘，2 個 beats，不提欣晨）：
+  beat 1：業界怎麼看這個問題、是哪一種類比推理讓它一直存在（「大家都這樣測」「規格就是這樣訂的」）；
+  beat 2：第一性原理拆到底——物理與成本上真正的限制是什麼、損失的錢從哪裡來。
+第三幕 解決方案：點 → 線 → 面（約 7 分鐘，3 個維度 x 各 3 個 beats＝9 個 beats）：
   三個維度是同一個問題由小到大的三個尺度，**必須接續同一個具體案例往外擴**，不是三個不相干的話題：
     維度一「點：關鍵設備、零組件或工站」——從一台設備、一個關鍵零組件或一個工站切入，要有具體的設備、數字與現場畫面
       （例：一台 300 噸射出機的料管溫度、一個熱電偶的反應時間、一次換模的分鐘數）；
@@ -1211,18 +1215,20 @@ video_title 要讓目標觀眾一眼認出「這就是我的問題」，並看�
       說明「點」與「線」的做法在全廠層級的總效益或總代價。
   每個維度開頭的第一句台詞，要明確交代「從上一個尺度延伸到這一個尺度」，讓觀眾感覺是一路往外推，不是換題目。
   name 欄位固定寫成「點：…」「線：…」「面：…」，冒號後接本集的具體對象（例：「點：一台射出機的料管」）。
-  每個維度都要包含恰好 3 個 beats：
-    beat A：傳統做法是什麼、為什麼大家這樣做
-    beat B：第一性原理拆解——問「為什麼非得這樣？」，拆到物理/成本/資料的根本限制；
-      台詞裡要明確走過五步的前兩步：先「質疑」這個要求是誰訂的、再「刪除」不必要的部分
-    beat C：智慧製造應用——拆解後得出的新做法，落回今日主題，並明說這是五步中的哪一步（簡化、加速或自動化）；
-      要給出可以驗證的具體做法與預期效益（數字或數量級）。這裡仍是教學，不要提到任何公司名稱
-第四幕 深度反思與盲點警示（約 2 分鐘，2 個 beats）：
-  beat 1：盲目套用第一性原理的風險——不是所有工廠都該追求極致自動化/一體化，高客製化、小批量的工廠反而可能資本支出回不來；
-  beat 2：第一性原理的終極考量是「資本效率」，不是為拆解而拆解。
-第五幕 Outro 結語（約 60 秒，1 個 cta）：這是全片唯一可以提到欣晨工業的地方。
-  結語的順序是：先用金句收束本集原理 → 再用一到兩句把這個原理連回欣晨實際在做的事
-  （例證式，不是自我介紹）→ 邀請觀眾留言 → 最後一句自然地請觀眾訂閱頻道（例：「每週三我們拆一個題目，想跟著拆就訂閱」，換成原創說法，不要用『按讚分享開啟小鈴鐺』這種套話）。
+  每個維度都要包含恰好 3 個 beats（label 照寫）：
+    beat A「現況與代價」：這個尺度上問題長什麼樣、每年大約損失多少錢（給估算式）
+    beat B「第一性原理：質疑與刪除」：問「為什麼非得這樣？」拆到物理／成本／資料的根本限制；
+      台詞要明確走過五步的前兩步：先「質疑」這個要求是誰訂的、再「刪除」不必要的部分
+    beat C「欣晨解法：簡化・加速・自動化」：欣晨在這個尺度用哪一項產品或服務、做什麼，
+      明說屬於五步的哪一步（簡化、加速或自動化，且只在前兩步做完之後），並給出這個尺度能省多少的預估
+第四幕 金額預估與系統影響（約 2 分鐘，2 個 beats）：
+  beat 1「解決金額預估」：把點、線、面的效益加總成一個區間（每家每年省多少、導入成本量級、多久回本），
+    寫出估算式與假設；並說清楚什麼條件下不划算、不該做（門檻數字）。title 寫成「解決金額預估」
+  beat 2「對系統的重大影響」：解決這個關鍵問題後，系統怎麼連鎖改變——良率、交期、產能、庫存、客戶信任、
+    供應鏈地位；哪一個環節的改變最大、為什麼。title 寫成「對系統的重大影響」
+第五幕 Outro 結語（約 50 秒，1 個 cta）：
+  結語的順序是：用金句收束本集結論 → 請有同樣問題的觀眾聯絡欣晨做現場評估（一句，不推銷）
+  → 邀請觀眾留言 → 最後一句自然地請觀眾訂閱頻道（例：「每週三我們拆一個題目，想跟著拆就訂閱」，換成原創說法，不要用『按讚分享開啟小鈴鐺』這種套話）。
   一句濃縮全片核心的金句（例如精神類似「智慧製造的終點不是買最貴的機器人，而是敢不敢把現有的行業規矩歸零重來」，但要換成貼合今日主題的原創金句）；
   再加一個邀請觀眾留言互動的 CTA 問句（例如精神類似「你所在的產業，有哪些『大家都這麼做』的潛規則？留言告訴我們」，換成貼合今日主題的原創版本）。
 
@@ -1231,6 +1237,9 @@ A/B 要交替來回（不是A講完全部再B講全部）。字數都是口語�
 {{
   "video_title": "影片主標題（18-28字）。標題是觀眾唯一的進入點，必須讓他在三秒內知道『看完我會得到什麼』。結構＝具體主題＋可驗證的結果或代價。只有好奇心、看不出效益的標題不合格。例：『IIoT 導入順序搞錯，三年白花錢：先接一個溫度點就夠』。反例：『工業物聯網，別從網路開始』（有懸念但不知道能學到什麼）、『淺談智慧製造』（兩者皆無）。不要用驚嘆號或『震驚』『必看』這類詞。",
   "problem_statement": "本集要解決的問題（14-28字，具體到現場：誰、哪裡、損失什麼。例：『換模後料管升溫 40 分鐘，整條線跟著停』）",
+  "conclusion": "一句話結論：本集的解法（20-36字，例：『測漏方法依漏率決定，先質疑規格、刪掉無效保壓，最後才自動化』）",
+  "savings_estimate": "預估可省的金額（30字以內，例：『每家每年約省 NT$800–1,500 萬，約 8 個月回本』），必須與第四幕的估算一致",
+  "system_impact": "解決這個關鍵問題對整個系統的重大影響（30-50字）",
   "hook_dialogue": [ {{"speaker":"A","line":"..."}}, {{"speaker":"B","line":"..."}}, ... ]  // 3-4 輪對話，總字數約200-230字（唸出約50-56秒）。第一句就講出 problem_statement 的問題
   ,
   "concept_beats": [
@@ -1242,9 +1251,9 @@ A/B 要交替來回（不是A講完全部再B講全部）。字數都是口語�
   "dimensions": [
     {{ "name": "點：本集的具體單機或工站（例：點：一台射出機的料管）", "icon": "{ICON_ENUM_HINT} 其中一個",
        "beats": [
-         {{ "label": "傳統做法", "photo": "素材代號", "image_prompt": "英文畫面描述", "diagram": {{"type":"...","labels":[...],"icons":[...]}}, "bullets": ["...","..."], "dialogue": [...] }},   // 總字數約155-180字（約38-44秒）
-         {{ "label": "第一性原理拆解", "photo": "素材代號", "image_prompt": "英文畫面描述", "diagram": {{"type":"...","labels":[...],"icons":[...]}}, "bullets": ["...","..."], "dialogue": [...] }},
-         {{ "label": "智慧製造應用", "photo": "素材代號", "image_prompt": "英文畫面描述", "diagram": {{"type":"...","labels":[...],"icons":[...]}}, "bullets": ["...","..."], "dialogue": [...] }}
+         {{ "label": "現況與代價", "photo": "素材代號", "image_prompt": "英文畫面描述", "diagram": {{"type":"...","labels":[...],"icons":[...]}}, "bullets": ["...","..."], "dialogue": [...] }},   // 總字數約155-180字（約38-44秒）
+         {{ "label": "第一性原理：質疑與刪除", "photo": "素材代號", "image_prompt": "英文畫面描述", "diagram": {{"type":"...","labels":[...],"icons":[...]}}, "bullets": ["...","..."], "dialogue": [...] }},
+         {{ "label": "欣晨解法：簡化・加速・自動化", "photo": "素材代號", "image_prompt": "英文畫面描述", "diagram": {{"type":"...","labels":[...],"icons":[...]}}, "bullets": ["...","..."], "dialogue": [...] }}
        ] }},
     {{ "name": "線：同一個案例放到整條產線（例：線：從料管到成型的整條射出產線）", "icon": "...", "beats": [ ... 同上 3 個 ... ] }},
     {{ "name": "面：同一個案例放到全廠與供應鏈（例：面：全廠能源與客戶交期）", "icon": "...", "beats": [ ... 同上 3 個 ... ] }}
@@ -1253,22 +1262,16 @@ A/B 要交替來回（不是A講完全部再B講全部）。字數都是口語�
     {{ "title": "beat標題（12字內）", "icon": "{ICON_ENUM_HINT} 其中一個", "photo": "素材代號", "image_prompt": "英文畫面描述",
        "diagram": {{"type":"...","labels":[...],"icons":[...]}},
        "bullets": ["...","..."], "dialogue": [...] }}  // 總字數約200-230字（約50-56秒）
-    // 正好 2 個，對應盲點警示、資本效率
+    // 正好 2 個：title 依序為「解決金額預估」「對系統的重大影響」
   ],
   "outro_image_prompt": "英文畫面描述，給結語用的收束畫面",
   "outro_quote": "結尾金句（30字以內，原創、貼合今日主題，不是書面摘要而是一句可以被記住的話）",
   "outro_cta_question": "邀請觀眾留言互動的問句（30字以內，貼合今日主題）",
-  "outro_dialogue": [ {{"speaker":"A","line":"..."}}, {{"speaker":"B","line":"..."}}, ... ]  // 3-4 輪，總字數約200-230字（約50-56秒），口語版的結語。順序：收束原理 → 用一兩句把原理連回欣晨實際做的事（全片唯一一次提到公司）→ 邀請留言。不用唸出電話或網址，畫面會顯示聯絡資訊
+  "outro_dialogue": [ {{"speaker":"A","line":"..."}}, {{"speaker":"B","line":"..."}}, ... ]  // 3-4 輪，總字數約200-230字（約50-56秒），口語版的結語。順序：金句收束結論 → 請有同樣問題的觀眾聯絡欣晨做現場評估（一句）→ 邀請留言 → 邀請訂閱。不用唸出電話或網址，畫面會顯示聯絡資訊
   ,
   "key_points": ["本集重點1", "本集重點2", "..."],
   "sop_steps": ["步驟1", "步驟2", "..."],
   "benefits": ["效益1", "效益2", "..."],
-  "short": {{
-    "problem": "一句話點出問題",
-    "benefit": "一句話講效益",
-    "steps": [ {{"tag":"質疑","text":"..."}}, {{"tag":"刪除","text":"..."}}, {{"tag":"簡化","text":"..."}} ],
-    "dialogue": [ {{"speaker":"A","line":"...","part":"problem"}}, {{"speaker":"B","line":"...","part":"benefit"}}, ... ]
-  }},
   "fb_caption": "Facebook 貼文說明（300-400字）。這是觀眾滑過動態牆時唯一會先看到的文字，要能獨立成立。結構：第一行用一句反直覺的鉤子讓人停下來（不要寫「本集介紹…」這種開頭）；中段用 2-3 句說明這集拆解了什麼、觀眾會學到哪個可複用的思考工具；接著一句不推銷的可信度陳述（欣晨 30 年精密製造的實作視角）；最後用影片的互動問句邀請留言。專業、不說教、不用驚嘆號堆疊。\\n\\n#hashtag1 #hashtag2 #hashtag3 #hashtag4 #hashtag5"
 }}
 
@@ -1325,15 +1328,7 @@ A/B 要交替來回（不是A講完全部再B講全部）。字數都是口語�
     不要寫成抽象原則，要寫成一個廠務主管看得懂、能排進行程的動作。
   * benefits：3-5 條執行後的實際效益。要講清楚「省到什麼、省多少量級、多久看得到」，
     無法量化時就講可驗證的狀態改變，不要寫「提升競爭力」這種無法檢驗的話。
-- short 是 YouTube Shorts 直式短片的腳本，約 45-56 秒，必須獨立成立（沒看過長片也看得懂）。
-  **順序固定：問題 → 效益 → 執行步驟**。先讓觀眾知道為什麼值得看完，再講怎麼做。
-  * problem：一句話點出本集要解決的問題，帶具體數字或場景，30 字以內，會以大字顯示在畫面上
-  * benefit：一句話講做對之後的效益，要有量級或看得到成果的時間，30 字以內
-  * steps：**恰好 3 個**，從 sop_steps 中挑最關鍵的，維持五步演算法的先後（質疑→刪除→簡化→加快→自動化；不必五步都有，但順序不能倒，也不能從自動化開始）。
-    tag 只能是「質疑／刪除／簡化／加快／自動化」之一；text 22 字以內
-  * dialogue：雙主持人台詞，每句標 part（problem／benefit／step1／step2／step3），依此順序排列，
-    總字數 190-240 字；第一句就要抓住人；最後一句導向完整版長片；**不要提欣晨**
-- 欣晨工業的置入規則見前述【行銷目標】：正片四幕完全不提，只有第五幕結語可以帶出，一到兩句、必須自然銜接
+- 欣晨工業的置入規則見前述【行銷目標】：第二幕不提；第三幕每個 beat C 是欣晨的解法；只能用清單上的產品與服務，不可捏造客戶、案例或成效數字
 - 只輸出JSON，不要前言說明"""
 
     last_err = None
@@ -1490,20 +1485,22 @@ def _check_first_principles(script):
 
 
 def _check_hsinchan_placement(script):
-    """欣晨的內容只能出現在結尾
+    """欣晨的解決方案要出現在第三幕的解法裡，但第二幕的原理拆解不能提
 
-    這是節目的信任基礎：前面十幾分鐘純粹講方法，不推銷。
-    中途出現公司名，整支片就變成業配，教育性蕩然無存。
+    2026-12-15 使用者指定：影片就是欣晨的智慧製造解決方案。第三幕每個尺度的
+    beat C 是欣晨的解法；第二幕「為什麼會發生」維持純粹的第一性原理，
+    原理站得住，後面的解法才可信。
     """
-    bad = [(tag, text) for tag, text in _all_dialogue(script, include_outro=False)
-           if "欣晨" in text]
-    # 最後一個反思 beat 作為收束，提及一次是可以接受的銜接
-    bad = [(tag, text) for tag, text in bad if not tag.startswith("reflect2")]
+    lines = _all_dialogue(script)
+    bad = [tag for tag, text in lines if tag.startswith("concept") and "欣晨" in text]
     if bad:
-        where = "、".join(tag for tag, _ in bad[:3])
-        raise ValueError(
-            f"欣晨工業在影片中段就出現了（{where}）。"
-            "依節目設定，欣晨的相關內容只能放在結尾，前面必須純粹講方法。")
+        raise ValueError(f"第二幕（{'、'.join(bad[:3])}）提到了欣晨；「為什麼會發生」要純粹講原理，"
+                         "欣晨的解法放在第三幕每個維度的 beat C")
+    solved = {tag.split(".")[0] for tag, text in lines
+              if tag.startswith("dim") and tag.endswith(".3") and "欣晨" in text}
+    if len(solved) < 2:
+        raise ValueError("第三幕的 beat C（欣晨解法）至少要有兩個尺度明確說出欣晨用哪一項產品或服務解決，"
+                         f"目前只有 {len(solved)} 個")
 
 
 def _check_musk_order(script):
@@ -1641,6 +1638,10 @@ def validate_script(script, check_length=True, check_content=True):
         ps = str(script.get("problem_statement", "")).strip()
         if not (8 <= len(ps) <= 40):
             raise ValueError("problem_statement（本集要解決的問題）缺少或長度不對，需 14-28 字、具體到現場")
+        # 結論先說：開場要拿得出一句話解法與預估金額
+        for key, name in (("conclusion", "一句話結論"), ("savings_estimate", "預估可省金額")):
+            if len(str(script.get(key, "")).strip()) < 8:
+                raise ValueError(f"缺少 {key}（{name}）；開場要先講結論與能省多少錢")
         # 圖解動畫是教學核心：13 段至少 10 段要有合法圖解（少數幾段退回照片，不值得整支重寫）
         beats = (script["concept_beats"] + [b for d in script["dimensions"] for b in d["beats"]]
                  + script["reflection_beats"])
@@ -1980,6 +1981,14 @@ def concat_clips(clip_paths, out_path):
 # ── Shorts：把每集開場做成直式短片 ──────────────────────────────────────
 # 長片主要觸及已訂閱的人；Shorts 是 YouTube 主動推給新觀眾的格式。
 # 每集的 Hook 本來就是設計來抓注意力的一分鐘，直接拿來用。
+# 週五短片（YouTube Shorts＋Facebook Reels）：2026-12-15 使用者取消，SHORTS_ENABLED=true 可恢復
+SHORTS_ENABLED = os.environ.get("SHORTS_ENABLED", "false").lower() == "true"
+
+
+class _SkipShort(Exception):
+    pass
+
+
 SHORT_W, SHORT_H = 1080, 1920
 SHORT_MAX_SEC    = 58.5      # Shorts 建議 60 秒內，留一點餘裕
 SHORT_VIDEO_Y    = 640       # 16:9 畫面在直式畫布中的位置
@@ -2542,6 +2551,23 @@ def _hms(seconds):
     return f"{h}:{m:02d}:{sec:02d}" if h else f"{m}:{sec:02d}"
 
 
+# 欣晨的產品與服務：名稱、台詞裡可能的說法、官網頁面
+SOLUTION_PAGES = [
+    ("數位雙生自動化設計規劃", ("數位雙生", "數位孿生"), "service-digital-twin.html"),
+    ("機械手臂應用整合", ("機械手臂",), "service-robot-integration.html"),
+    ("單機自動化設計製造", ("單機自動化", "自動化設備設計"), "service-custom-automation.html"),
+    ("視覺檢測 AOI", ("視覺檢測", "AOI"), "service-machine-vision.html"),
+    ("夾治具設計製造", ("夾治具", "治具"), "service-fixture-design.html"),
+    ("設備智能化（PLC／HMI／IoT、預知保養）", ("設備智能化", "預知保養", "遠端監控"), "service-smart-upgrade.html"),
+    ("高濃度奈米氣泡流體產業應用", ("奈米氣泡",), "service-nano-bubble.html"),
+    ("工業加熱器", ("加熱器", "加熱圈"), "product-heater.html"),
+    ("熱電偶", ("熱電偶",), "product-thermocouple.html"),
+    ("一體式料管", ("料管",), "product-integrated-barrel.html"),
+    ("碳化矽保護管", ("碳化矽", "保護管"), "product-sic-tube.html"),
+    ("耐火材料", ("耐火",), "product-refractory.html"),
+]
+
+
 def build_description(script, chapters):
     """組出說明欄：重點、SOP、效益、章節
 
@@ -2552,8 +2578,23 @@ def build_description(script, chapters):
     NL = "\n"
     parts = []
     # 說明欄第一行就是本集要解決的問題：YouTube 搜尋讀得到，觀眾在標題之外也一眼看懂
-    if script.get("problem_statement"):
-        parts.append(f"🎯 本集解決：{script['problem_statement']}")
+    # 結論先說：問題、解法、預估金額、系統影響放在說明欄最前面
+    head = []
+    for key, label in (("problem_statement", "🎯 本集解決"), ("conclusion", "✅ 結論"),
+                       ("savings_estimate", "💰 預估可省"), ("system_impact", "🔗 對系統的影響")):
+        if script.get(key):
+            head.append(f"{label}：{script[key]}")
+    if head:
+        parts.append(NL.join(head))
+
+    # 欣晨解決方案：第三幕解法段落提到的產品與服務，連到官網對應頁
+    sol_text = " ".join(str(t.get("line", "")) + " " + " ".join(map(str, b.get("bullets", [])))
+                        for dim in script.get("dimensions", []) for b in dim.get("beats", [])[2:3]
+                        for t in b.get("dialogue", []))
+    links = [f"・{name}　{SITE_URL}/{page}" for name, keys, page in SOLUTION_PAGES
+             if any(k in sol_text for k in keys)]
+    if links:
+        parts.append("【🔧 欣晨解決方案】" + NL + NL.join(links))
     parts.append(script["fb_caption"].split("#")[0].strip())
 
     if script.get("key_points"):
@@ -2825,7 +2866,9 @@ def main():
             "00_hook",
             lambda p: make_title_slide(script["video_title"], topic_tag, bold_path, reg_path, p,
                                        image_path=images.get("00_hook"),
-                                       problem=script.get("problem_statement")),
+                                       problem=script.get("problem_statement"),
+                                       conclusion=script.get("conclusion"),
+                                       savings=script.get("savings_estimate")),
             script["hook_dialogue"], label="開場",
         )
 
@@ -2906,6 +2949,9 @@ def main():
         short_path = tmp / f"hsinchan_short_{date_str}.mp4"
         short_sh = None                                 # 腳本版短片的內容，供 Reels 說明使用
         try:
+            if not SHORTS_ENABLED:
+                # 2026-12-15 使用者取消週五短片：不產生、不上傳 Shorts 與 Facebook Reels
+                raise _SkipShort()
             try:
                 _check_short(script)
                 make_short_from_script(script["short"], short_path, bold_path, reg_path, tmp)
@@ -2915,6 +2961,8 @@ def main():
                 hook_end = chapters[1][1] if len(chapters) > 1 else total_duration
                 make_short(clip_paths[0], [c for c in subtitles if c[0] < hook_end],
                            script["video_title"], short_path, bold_path, reg_path, tmp)
+        except _SkipShort:
+            short_path = None
         except Exception as e:                          # noqa: BLE001
             print(f"   ⚠️  Shorts 製作失敗，本週略過：{str(e)[:200]}")
             alert(f"Shorts 製作失敗，本週沒有短片：{str(e)[:200]}")
@@ -2995,6 +3043,9 @@ def main():
                 # 文字內容才是搜尋與 LLM 引用真正吃得到的東西。
                 "intro": script["fb_caption"].split("#")[0].strip(),
                 "problem": script.get("problem_statement", ""),
+                "conclusion": script.get("conclusion", ""),
+                "savings": script.get("savings_estimate", ""),
+                "impact": script.get("system_impact", ""),
                 "key_points": script.get("key_points", []),
                 "sop_steps": script.get("sop_steps", []),
                 "benefits": script.get("benefits", []),
