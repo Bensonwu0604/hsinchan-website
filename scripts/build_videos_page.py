@@ -278,13 +278,13 @@ def build_index(db, header, footer):
         <p class="svc-section-lead" data-reveal>自動化的失敗，多半不是技術不夠好，而是順序做反了——先買設備，才想清楚要解決什麼。我們做了三十年精密製造，看過太多從第五步開始的案子。</p>
         <ul class="svc-deliver" role="list" data-reveal>
           <li class="svc-deliver__item">{CHECK_SVG}
-            <span><b>可複用的思考工具</b>　每集示範一個能套用到任何產業的提問句，不是單一案例的答案。</span></li>
+            <span><b>先講結論與金額</b>　每集挑 20 個未來產業中損失最大的問題，開場就說清楚每年損失多少、怎麼解、預估能省多少。</span></li>
           <li class="svc-deliver__item">{CHECK_SVG}
             <span><b>明天就能開始的 SOP</b>　每集附執行步驟與預期效益，依五步演算法排序。</span></li>
           <li class="svc-deliver__item">{CHECK_SVG}
             <span><b>中英字幕</b>　繁體中文與 English，方便跨國供應鏈的夥伴一起看。</span></li>
           <li class="svc-deliver__item">{CHECK_SVG}
-            <span><b>不推銷</b>　欣晨的內容只出現在結尾，而且只在與主題真的相關時。</span></li>
+            <span><b>點、線、面的解決方案</b>　從關鍵設備、整條產線到全廠與供應鏈，說明欣晨實際用哪些設備與服務解決，不誇大、不編造案例。</span></li>
         </ul>
       </div>
     </section>
