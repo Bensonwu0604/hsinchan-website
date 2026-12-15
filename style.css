@@ -4942,3 +4942,21 @@ main > section ~ section,
   content-visibility: auto;
   contain-intrinsic-size: auto 900px;
 }
+
+/* 單集頁：本集要解決的問題（2026-12 起的集數才有） */
+.ep-problem {
+  margin: 1.25rem 0 0;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  line-height: 1.7;
+  color: var(--c-text-on-dark, #F0F4F8);
+}
+.ep-problem span {
+  display: inline-block;
+  margin-right: 0.75rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: var(--radius-sm);
+  background: var(--c-accent);
+  color: #fff;
+  font-size: 0.85em;
+  font-weight: 700;
+}

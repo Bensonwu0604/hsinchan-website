@@ -1,0 +1,283 @@
+"""影片版面：雜誌白（2026-12-15 使用者從三種樣式中選定 C）
+
+米白紙色底、襯線大標、單一紅色強調、右側資訊卡。與多數頻道的深色畫面
+區隔最明顯，手機上小尺寸也讀得清楚。
+
+所有函式只負責畫圖，素材載入與字型路徑由 generate_video 傳入，
+這樣兩種樣式可以共用同一條管線，切換只看 VIDEO_STYLE。
+"""
+import re
+
+from PIL import Image, ImageDraw, ImageFont, ImageEnhance
+
+import diagrams
+
+W, H = 1920, 1080
+PAPER = (245, 241, 233)
+CARD = (233, 227, 216)
+INK = (22, 24, 28)
+SOFT = (70, 66, 60)
+MUTED = (110, 104, 96)
+RULE = (210, 202, 190)
+RED = (200, 16, 46)
+BAR_GREY = (150, 140, 128)
+WHITE = (255, 255, 255)
+
+SHOW = "第一性原理拆解智慧製造"
+BRAND = "欣晨工業 Hsin-Chan Industrial"
+STEPS = ["質疑", "刪除", "簡化", "加速", "自動化"]
+# 影片每段會緩慢放大到 104%（置中裁切），左右各被吃掉約 38px；邊距留 110 才不會貼邊
+M = 110
+
+# Shorts 用的配色（generate_video 的直式短片沿用）
+SHORT_COLORS = {"bg": PAPER, "text": INK, "muted": MUTED, "accent": RED,
+                "dot_off": RULE, "bar": RED}
+
+
+def theme_diagrams():
+    """圖解改成紙色卡片上的配色"""
+    diagrams.BG = PAPER
+    diagrams.ACCENT = RED
+    diagrams.ACCENT_LT = RED
+    diagrams.WHITE = INK
+    diagrams.GRAY = MUTED
+    diagrams.DARK_GRAY = RULE
+    diagrams.BOX_FILL = (250, 247, 241)
+    diagrams.BADGE_FILL = PAPER
+    diagrams.TRACK = (222, 214, 201)
+    diagrams.BAR_TEXT = WHITE
+
+
+# ── 排字 ─────────────────────────────────────────────────────────────────
+_TOKEN = re.compile(r"[A-Za-z0-9][A-Za-z0-9.\-+/%°×]*|\s+|.")
+_NO_LINE_START = set("，。、；：？！）」』…—,.;:?!)%")
+
+
+def wrap(draw, text, font, max_w):
+    """中英混排換行：英數字詞不拆開，標點不落在行首"""
+    lines, cur = [], ""
+    for tok in _TOKEN.findall(str(text)):
+        if draw.textlength(cur + tok, font=font) <= max_w or not cur.strip():
+            cur += tok
+            continue
+        if tok in _NO_LINE_START:
+            cur += tok
+            lines.append(cur.rstrip())
+            cur = ""
+            continue
+        lines.append(cur.rstrip())
+        cur = tok.lstrip()
+    if cur.strip():
+        lines.append(cur.rstrip())
+    return lines
+
+
+def text_block(draw, xy, text, font, fill, max_w, lh, dry=False):
+    x, y = xy
+    for line in wrap(draw, text, font, max_w):
+        if not dry:
+            draw.text((x, y), line, font=font, fill=fill)
+        y += lh
+    return y
+
+
+def fit(draw, text, path, max_w, max_lines, start, stop):
+    """由大到小試字級，回傳能在 max_lines 行內排下的字型"""
+    for size in range(start, stop - 1, -2):
+        f = ImageFont.truetype(path, size)
+        lines = wrap(draw, text, f, max_w)
+        # 最後一行只剩一兩個字很難看（「…卡在／哪」），再縮一號讓斷行平均
+        orphan = len(lines) > 1 and len(lines[-1].strip()) <= 2
+        if len(lines) <= max_lines and not orphan:
+            return f
+    return ImageFont.truetype(path, stop)
+
+
+def _header(d, bold, right=""):
+    d.text((M, 64), SHOW, font=ImageFont.truetype(bold, 28), fill=INK)
+    if right:
+        f = ImageFont.truetype(bold, 28)
+        d.text((W - M - d.textlength(right, font=f), 64), right, font=f, fill=RED)
+    d.line([(M, 118), (W - M, 118)], fill=INK, width=2)
+
+
+def _footer(d, reg, progress=None):
+    y = H - 100
+    d.line([(M, y), (W - M, y)], fill=RULE, width=2)
+    if progress is not None:
+        d.line([(M, y), (M + int((W - 2 * M) * progress), y)], fill=RED, width=4)
+    d.text((M, y + 18), BRAND, font=ImageFont.truetype(reg, 24), fill=MUTED)
+
+
+def _paste_cover(img, src, box):
+    """照片鋪滿卡片（置中裁切），保留自然色，只略降飽和度與紙色協調"""
+    x, y, w, h = box
+    src = ImageEnhance.Color(src.convert("RGB")).enhance(0.85)
+    s = max(w / src.width, h / src.height)
+    r = src.resize((max(int(src.width * s), w), max(int(src.height * s), h)), Image.LANCZOS)
+    l, t = (r.width - w) // 2, (r.height - h) // 2
+    img.paste(r.crop((l, t, l + w, t + h)), (x, y))
+
+
+def _paste_contain(img, src_rgba, box):
+    x, y, w, h = box
+    s = src_rgba.copy()
+    s.thumbnail((int(w * 0.8), int(h * 0.7)), Image.LANCZOS)
+    img.paste(s, (x + (w - s.width) // 2, y + (h - s.height) // 2), s)
+
+
+# ── 片頭 ─────────────────────────────────────────────────────────────────
+def title_slide(title, tag, problem, bold, reg, serif, out_path):
+    img = Image.new("RGB", (W, H), PAPER)
+    d = ImageDraw.Draw(img)
+    _header(d, bold, f"#{tag}" if tag else "")
+
+    big_text = problem or title
+    f_big = fit(d, big_text, serif, W - 2 * M, 3, 108, 72)
+    lh_big = int(f_big.size * 1.28)
+    f_sub = ImageFont.truetype(reg, 44)
+    sub = title if problem else ""
+
+    # 整塊垂直置中在頁首與頁尾之間
+    h = 60 + len(wrap(d, big_text, f_big, W - 2 * M)) * lh_big
+    if sub:
+        h += 40 + len(wrap(d, sub, f_sub, W - 2 * M - 120)) * 62
+    y = 140 + max(0, (H - 100 - 140 - h) // 2)
+
+    d.text((M, y), "本集解決" if problem else "本集主題", font=ImageFont.truetype(bold, 36), fill=RED)
+    y = text_block(d, (M, y + 60), big_text, f_big, INK, W - 2 * M, lh_big)
+    if sub:
+        d.line([(M, y + 24), (M + 220, y + 24)], fill=RED, width=5)
+        text_block(d, (M, y + 50), sub, f_sub, SOFT, W - 2 * M - 120, 62)
+    _footer(d, reg)
+    img.save(out_path)
+
+
+# ── 章節 ─────────────────────────────────────────────────────────────────
+def chapter_slide(index, total, title, bullets, bold, reg, serif, out_path,
+                  diagram=None, visual=None):
+    """visual：(圖片, 種類)，種類為 photo 或 cad；diagram 優先於 visual"""
+    img = Image.new("RGB", (W, H), PAPER)
+    d = ImageDraw.Draw(img)
+    _header(d, bold, f"CHAPTER {index:02d} / {total:02d}")
+
+    head, _, kicker = str(title).partition(" · ")
+    scale = head[0] if head[:2] in ("點：", "線：", "面：") else None
+    headline = head[2:].strip() if scale else head
+
+    # 右側資訊卡
+    card = (1100, 160, W - M - 1100, H - 100 - 40 - 160)
+    cx, cy, cw, ch = card
+    d.rectangle([cx, cy, cx + cw, cy + ch], fill=CARD)
+    drawn = bool(diagram) and diagrams.draw_diagram(
+        img, diagram, cx, W, H, bold, rect=(cx + 50, cy + 60, cw - 100, ch - 120))
+    if not drawn and visual is not None:
+        src, kind = visual
+        if kind == "cad":
+            _paste_contain(img, src, card)
+        else:
+            _paste_cover(img, src, card)
+    d = ImageDraw.Draw(img)
+
+    # 左欄：章節號 → 尺度 → 小標 → 大標 → 條列
+    col_w = cx - M - 90
+    f_num = ImageFont.truetype(bold, 150)
+    d.text((M - 6, 140), f"{index:02d}", font=f_num, fill=RED)
+    num_w = d.textlength(f"{index:02d}", font=f_num)
+    if scale:
+        f_scale = ImageFont.truetype(serif, 92)
+        sx = M + num_w + 40
+        d.text((sx, 168), scale, font=f_scale, fill=INK)
+        tx = sx + d.textlength(scale, font=f_scale) + 26
+        f_seq = ImageFont.truetype(bold, 30)
+        for i, s in enumerate("點線面"):
+            if i:
+                d.text((tx, 214), "→", font=f_seq, fill=RULE)
+                tx += d.textlength("→ ", font=f_seq)
+            d.text((tx, 214), s, font=f_seq, fill=INK if s == scale else MUTED)
+            tx += d.textlength(s + " ", font=f_seq)
+
+    y = 350
+    if kicker:
+        d.text((M, y), kicker, font=ImageFont.truetype(bold, 34), fill=RED)
+        y += 64
+    f_head = fit(d, headline, serif, col_w, 3, 64, 46)
+    y = text_block(d, (M, y), headline, f_head, INK, col_w, int(f_head.size * 1.3)) + 14
+
+    show_steps = "第一性原理" in kicker
+    bottom = H - 100 - (110 if show_steps else 40)
+    # 條列字級依剩餘高度縮放，確保不壓到五步列或頁尾
+    for size in range(42, 27, -2):
+        f_b = ImageFont.truetype(reg, size)
+        lh = int(size * 1.5)
+        need = sum(26 + len(wrap(d, b, f_b, col_w - 40)) * lh for b in bullets)
+        if y + need <= bottom:
+            break
+    for b in bullets:
+        d.line([(M, y + 12), (M + col_w, y + 12)], fill=RULE, width=1)
+        y += 26
+        d.rectangle([M, y + lh // 2 - 5, M + 10, y + lh // 2 + 5], fill=RED)
+        y = text_block(d, (M + 34, y), b, f_b, INK, col_w - 40, lh)
+
+    if show_steps:
+        f_st = ImageFont.truetype(bold, 30)
+        x = M
+        for s in STEPS:
+            on = s in ("質疑", "刪除")
+            d.text((x, H - 100 - 70), s, font=f_st, fill=RED if on else MUTED)
+            if on:
+                d.line([(x, H - 100 - 26), (x + d.textlength(s, font=f_st), H - 100 - 26)], fill=RED, width=3)
+            x += d.textlength(s, font=f_st) + 34
+
+    _footer(d, reg, progress=index / max(total, 1))
+    img.save(out_path)
+
+
+# ── 結語 ─────────────────────────────────────────────────────────────────
+def cta_slide(quote, cta_question, bold, reg, serif, out_path):
+    img = Image.new("RGB", (W, H), PAPER)
+    d = ImageDraw.Draw(img)
+    _header(d, bold, "THANK YOU")
+
+    q = f"「{quote}」"
+    f_q = fit(d, q, serif, 1500, 3, 70, 50)
+    lh_q = int(f_q.size * 1.32)
+    f_cta = ImageFont.truetype(reg, 38)
+    y = 190
+    d.text((M, y), "本集一句話", font=ImageFont.truetype(bold, 34), fill=RED)
+    y = text_block(d, (M, y + 62), q, f_q, INK, 1500, lh_q) + 20
+    y = text_block(d, (M, y), cta_question, f_cta, SOFT, 1500, 56)
+
+    box_y = max(y + 50, H - 100 - 40 - 200)
+    d.rectangle([M, box_y, W - M, box_y + 200], fill=CARD)
+    f_i = ImageFont.truetype(bold, 36)
+    f_s = ImageFont.truetype(reg, 30)
+    d.text((M + 40, box_y + 36), "www.hsinchan.com", font=f_i, fill=INK)
+    d.text((M + 40, box_y + 96), "03-381-4497　｜　hc3814497@gmail.com", font=f_s, fill=SOFT)
+    d.text((M + 40, box_y + 146), "欣晨工業有限公司　台灣桃園 · 1996 年創立", font=f_s, fill=MUTED)
+    d.text((W - M - 40 - d.textlength("每週三更新", font=f_i), box_y + 36), "每週三更新", font=f_i, fill=RED)
+    _footer(d, reg)
+    img.save(out_path)
+
+
+# ── YouTube 縮圖 ─────────────────────────────────────────────────────────
+def thumbnail(title, bold, serif, out_path):
+    """1280×720：鉤子用襯線大字、解方放紅底白字色塊，與片頭同一套語彙"""
+    m = re.match(r"(.+?[：？?])\s*(.+)", title)
+    hook, answer = (m.group(1).rstrip("："), m.group(2)) if m else (title, "")
+    img = Image.new("RGB", (W, H), PAPER)
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, W, 18], fill=RED)
+    d.text((M, 70), SHOW, font=ImageFont.truetype(bold, 50), fill=INK)
+    f_h = fit(d, hook, serif, W - 2 * M, 3, 176, 104)
+    y = text_block(d, (M, 170), hook, f_h, INK, W - 2 * M, int(f_h.size * 1.16))
+    if answer:
+        f_a = fit(d, answer, bold, W - 2 * M - 60, 2, 70, 48)
+        lines = wrap(d, answer, f_a, W - 2 * M - 60)
+        lh = int(f_a.size * 1.32)
+        bw = max(d.textlength(l, font=f_a) for l in lines) + 60
+        d.rectangle([M, y + 30, M + bw, y + 30 + lh * len(lines) + 34], fill=RED)
+        for k, line in enumerate(lines):
+            d.text((M + 30, y + 46 + k * lh), line, font=f_a, fill=WHITE)
+    d.text((M, H - 110), BRAND, font=ImageFont.truetype(bold, 40), fill=MUTED)
+    img.resize((1280, 720), Image.LANCZOS).save(out_path, "JPEG", quality=90)

@@ -22,6 +22,11 @@ ACCENT_LT = (59, 130, 246)
 WHITE = (240, 244, 248)
 GRAY = (138, 155, 174)
 DARK_GRAY = (55, 70, 90)
+# 方塊底色、徽章底色、長條底軌、長條上的數值字色：深色與雜誌白版面各自設定
+BOX_FILL = (18, 28, 54)
+BADGE_FILL = (26, 44, 86)
+TRACK = (18, 24, 40)
+BAR_TEXT = BG
 
 # 圖解類型與它適合表達的關係（這份說明會餵給編劇，讓它挑對類型）
 DIAGRAM_TYPES = {
@@ -51,7 +56,7 @@ def _box(draw, x, y, w, h, label, font_path, fill_bg=True, badge=None, icon=None
     文字左對齊並與徽章對齊基準線，閱讀動線從左到右一致。
     """
     r = 16
-    body = (18, 28, 54) if fill_bg else None
+    body = BOX_FILL if fill_bg else None
     draw.rounded_rectangle([x, y, x + w, y + h], radius=r, fill=body,
                            outline=ACCENT_LT if fill_bg else DARK_GRAY, width=2)
 
@@ -65,7 +70,7 @@ def _box(draw, x, y, w, h, label, font_path, fill_bg=True, badge=None, icon=None
         br = min(int(h * 0.30), 34)
         bx = x + 36 + br
         draw.ellipse([bx - br, cy - br, bx + br, cy + br],
-                     fill=(26, 44, 86), outline=ACCENT_LT, width=2)
+                     fill=BADGE_FILL, outline=ACCENT_LT, width=2)
         if icon is not None and _ICON_FN is not None:
             _ICON_FN(draw, icon, bx, cy, br * 0.62, ACCENT_LT)
         else:
@@ -80,7 +85,9 @@ def _box(draw, x, y, w, h, label, font_path, fill_bg=True, badge=None, icon=None
     draw.text((text_x, cy - (bb[3] - bb[1]) / 2 - bb[1]), label, font=f, fill=WHITE)
 
 
-def _arrow_down(draw, cx, y0, y1, color=ACCENT_LT, width=4):
+def _arrow_down(draw, cx, y0, y1, color=None, width=4):
+    # 預設色在呼叫時才取：版面主題會在執行期換掉 ACCENT_LT
+    color = color or ACCENT_LT
     draw.line([cx, y0, cx, y1], fill=color, width=width)
     head = 13
     draw.polygon([(cx, y1), (cx - head, y1 - head), (cx + head, y1 - head)], fill=color)
@@ -132,7 +139,7 @@ def _draw_loop(draw, box, labels, font_path, icons=None):
 
     for (px, py), label in zip(pts, labels):
         r = 72
-        draw.ellipse([px - r, py - r, px + r, py + r], fill=(18, 28, 54), outline=ACCENT_LT, width=3)
+        draw.ellipse([px - r, py - r, px + r, py + r], fill=BOX_FILL, outline=ACCENT_LT, width=3)
         f = _fit_font(draw, label, font_path, r * 1.8, 30, 18)
         bb = draw.textbbox((0, 0), label, font=f)
         draw.text((px - (bb[2] - bb[0]) / 2, py - (bb[3] - bb[1]) / 2 - bb[1]), label, font=f, fill=WHITE)
@@ -190,11 +197,11 @@ def _draw_bars(draw, box, items, font_path, icons=None):
         top = cy + i * (bh + 52 + gap)
         draw.text((x, top), label, font=f_lab, fill=WHITE)
         bar_y = top + 50
-        draw.rounded_rectangle([x, bar_y, x + w, bar_y + bh], radius=8, fill=(18, 24, 40))
+        draw.rounded_rectangle([x, bar_y, x + w, bar_y + bh], radius=8, fill=TRACK)
         bw = max(int(w * num / peak), 12)
         draw.rounded_rectangle([x, bar_y, x + bw, bar_y + bh], radius=8, fill=ACCENT_LT)
         if value:
-            draw.text((x + 18, bar_y + (bh - 38) / 2), value, font=f_val, fill=BG if bw > 140 else WHITE)
+            draw.text((x + 18, bar_y + (bh - 38) / 2), value, font=f_val, fill=BAR_TEXT if bw > 140 else WHITE)
 
 
 _RENDERERS = {
@@ -206,8 +213,8 @@ _RENDERERS = {
 }
 
 
-def draw_diagram(img, spec, x0, W, H, font_path):
-    """把圖解畫進畫面右側欄；spec 不合法回傳 False，讓呼叫端退回照片"""
+def draw_diagram(img, spec, x0, W, H, font_path, rect=None):
+    """把圖解畫進畫面右側欄（或 rect 指定的 (x, y, w, h) 區塊）；spec 不合法回傳 False，讓呼叫端退回照片"""
     if not isinstance(spec, dict):
         return False
     kind = spec.get("type")
@@ -225,7 +232,10 @@ def draw_diagram(img, spec, x0, W, H, font_path):
         labels = labels[:4]
 
     draw = ImageDraw.Draw(img)
-    pad_x, pad_y = 90, 150
-    box = (x0 + pad_x, pad_y, W - x0 - pad_x * 2, H - pad_y * 2)
+    if rect:
+        box = rect
+    else:
+        pad_x, pad_y = 90, 150
+        box = (x0 + pad_x, pad_y, W - x0 - pad_x * 2, H - pad_y * 2)
     _RENDERERS[kind](draw, box, labels, font_path, spec.get("icons"))
     return True

@@ -11,6 +11,7 @@ from pathlib import Path
 
 import topics
 import diagrams
+import editorial
 
 import anthropic
 import requests
@@ -174,6 +175,12 @@ _asset_cache = {}
 
 SERIES_NAME_ZH = "第一性原理拆解智慧製造"
 SERIES_NAME_EN = "FIRST PRINCIPLES OF SMART MFG"
+
+# 影片版面：editorial＝雜誌白（2026-12-15 使用者選定）；dark＝原本的深色版面
+VIDEO_STYLE = os.environ.get("VIDEO_STYLE", "editorial")
+# 直式短片的配色，隨版面切換
+SC = (editorial.SHORT_COLORS if VIDEO_STYLE == "editorial" else
+      {"bg": BG, "text": WHITE, "muted": GRAY, "accent": ACCENT_LT, "dot_off": DARK_GRAY, "bar": ACCENT})
 
 # ── 字型 ────────────────────────────────────────────────────────────────────
 def load_fonts():
@@ -501,8 +508,14 @@ def draw_icon(draw, key, cx, cy, r, color=ACCENT_LT):
         draw.ellipse([cx-r*0.6, cy-r*0.6, cx+r*0.6, cy+r*0.6], outline=color, width=lw)
 
 diagrams._ICON_FN = draw_icon   # 圖示繪製注入，必須在 draw_icon 定義之後
+if VIDEO_STYLE == "editorial":
+    editorial.theme_diagrams()
 
-def make_title_slide(topic_title, topic_tag, bold_path, reg_path, out_path, asset_key="ev_line", image_path=None):
+def make_title_slide(topic_title, topic_tag, bold_path, reg_path, out_path, asset_key="ev_line", image_path=None,
+                     problem=None):
+    if VIDEO_STYLE == "editorial":
+        return editorial.title_slide(topic_title, topic_tag, problem, bold_path, reg_path,
+                                     DISPLAY_FONT or bold_path, out_path)
     img  = Image.new("RGB", (W, H))
     draw = ImageDraw.Draw(img)
     draw_bg_gradient(img)
@@ -551,6 +564,8 @@ def _fit_lines(draw, text, font_path, max_w, max_lines, start, stop):
 
 
 def make_thumbnail(title, bold_path, out_path, image_path=None):
+    if VIDEO_STYLE == "editorial":
+        return editorial.thumbnail(title, bold_path, DISPLAY_FONT or bold_path, out_path)
     """YouTube 自訂縮圖（1280×720 JPEG）
 
     YouTube 自動挑的影格常是說明投影片中段，手機上縮成一張郵票大小時
@@ -621,8 +636,24 @@ def set_youtube_thumbnail(video_id, thumb_path, youtube=None):
         return False
 
 
+def _raw_visual(key, image_path):
+    """雜誌白版面用的素材：保留自然色（深色版面才需要壓暗偏藍）"""
+    if image_path and Path(image_path).exists():
+        return Image.open(image_path).convert("RGB"), "photo"
+    meta = ASSETS.get(key) or ASSETS[ASSET_KEYS[0]]
+    src = Image.open(PHOTO_DIR / meta["file"]).convert("RGB")
+    if meta["kind"] == "cad":
+        out = Image.merge("RGBA", (*src.split(), _chroma_key_alpha(src)))
+        return out.crop(out.getbbox()), "cad"
+    return src, "photo"
+
+
 def make_chapter_slide(index, total, title, bullets, icon_key, asset_key, bold_path, reg_path, out_path,
                        image_path=None, diagram=None):
+    if VIDEO_STYLE == "editorial":
+        return editorial.chapter_slide(index, total, title, bullets, bold_path, reg_path,
+                                       DISPLAY_FONT or bold_path, out_path, diagram=diagram,
+                                       visual=_raw_visual(asset_key, image_path))
     """每個 beat 一張：左欄圖說文字，右側放圖解或照片
 
     右側優先畫「圖解」——教學型內容靠結構圖傳達關係，照片只能營造氣氛。
@@ -690,6 +721,8 @@ def make_chapter_slide(index, total, title, bullets, icon_key, asset_key, bold_p
     img.save(out_path)
 
 def make_cta_slide(quote, cta_question, bold_path, reg_path, out_path):
+    if VIDEO_STYLE == "editorial":
+        return editorial.cta_slide(quote, cta_question, bold_path, reg_path, DISPLAY_FONT or bold_path, out_path)
     img  = Image.new("RGB", (W, H))
     draw = ImageDraw.Draw(img)
     draw_bg_gradient(img)
@@ -1717,14 +1750,14 @@ def _wrap_cjk(draw, text, font, max_width):
 
 def _short_canvas(bold_path, reg_path):
     """所有短片共用的直式底圖：頂端色條與底部導流到完整版"""
-    bg = Image.new("RGB", (SHORT_W, SHORT_H), BG)
+    bg = Image.new("RGB", (SHORT_W, SHORT_H), SC["bg"])
     d = ImageDraw.Draw(bg)
-    d.rectangle([0, 0, SHORT_W, 10], fill=ACCENT)
-    d.line([60, 1700, SHORT_W - 60, 1700], fill=DARK_GRAY, width=2)
+    d.rectangle([0, 0, SHORT_W, 10], fill=SC["bar"])
+    d.line([60, 1700, SHORT_W - 60, 1700], fill=SC["dot_off"], width=2)
     d.text((60, 1730), "完整版請到 YouTube 搜尋「第一性原理拆解智慧製造」",
-           font=ImageFont.truetype(reg_path, 36), fill=GRAY)
+           font=ImageFont.truetype(reg_path, 36), fill=SC["muted"])
     d.text((60, 1800), "欣晨工業 Hsin-Chan Industrial",
-           font=ImageFont.truetype(bold_path, 38), fill=ACCENT_LT)
+           font=ImageFont.truetype(bold_path, 38), fill=SC["accent"])
     return bg, d
 
 
@@ -1804,10 +1837,10 @@ def make_short(hook_clip, cues, ep_title, out_path, bold_path, reg_path, tmp):
     lines = _wrap_cjk(d, ep_title, f_title, SHORT_W - 120)[:4]
     # 節目名＋片名整組在上方區域（約 60–600）垂直置中，避免下方留一大塊空白
     y = 60 + (540 - (80 + 90 * len(lines))) // 2
-    d.text((60, y), "第一性原理拆解智慧製造", font=f_eyebrow, fill=ACCENT_LT)
+    d.text((60, y), "第一性原理拆解智慧製造", font=f_eyebrow, fill=SC["accent"])
     y += 80
     for line in lines:
-        d.text((60, y), line, font=f_title, fill=WHITE)
+        d.text((60, y), line, font=f_title, fill=SC["text"])
         y += 90
     frame = tmp / "short_bg.png"
     bg.save(frame)
@@ -1837,29 +1870,29 @@ def make_short_from_script(sh, out_path, bold_path, reg_path, tmp):
         duration = get_audio_duration(audio) + 0.25
 
         if part in SHORT_LABELS:
-            label, text, color = SHORT_LABELS[part], sh[part], ACCENT_LT
+            label, text, color = SHORT_LABELS[part], sh[part], SC["accent"]
         else:
             i = int(part[-1]) - 1
             tag = str(steps[i].get("tag", ""))
-            label, text, color = f"STEP {i + 1}｜{tag}", str(steps[i].get("text", "")), WHITE
+            label, text, color = f"STEP {i + 1}｜{tag}", str(steps[i].get("text", "")), SC["text"]
 
         bg, d = _short_canvas(bold_path, reg_path)
         d.text((60, 150), "第一性原理拆解智慧製造",
-               font=ImageFont.truetype(bold_path, 38), fill=GRAY)
+               font=ImageFont.truetype(bold_path, 38), fill=SC["muted"])
         # 進度點：觀眾知道還剩幾段，比較願意看完
         for k in range(len(SHORT_PARTS)):
             cx = 60 + k * 44
-            d.ellipse([cx, 225, cx + 22, 247], fill=ACCENT if k <= n else DARK_GRAY)
+            d.ellipse([cx, 225, cx + 22, 247], fill=SC["bar"] if k <= n else SC["dot_off"])
         f_main = ImageFont.truetype(DISPLAY_FONT or bold_path, 84)
         main_lines = _wrap_cjk(d, text, f_main, SHORT_W - 120)[:6]
         # 標籤＋重點整組在 300–1260 之間垂直置中：重點只有一兩行時，
         # 不會在字幕上方留下一大片空白
         y = 300 + (960 - (124 + 116 * len(main_lines))) // 2
         d.text((60, y), label, font=ImageFont.truetype(bold_path, 64),
-               fill=color if part in SHORT_LABELS else ACCENT_LT)
+               fill=color if part in SHORT_LABELS else SC["accent"])
         y += 124
         for line in main_lines:
-            d.text((60, y), line, font=f_main, fill=WHITE)
+            d.text((60, y), line, font=f_main, fill=SC["text"])
             y += 116
         frame = tmp / f"short_{part}.png"
         bg.save(frame)
@@ -2521,7 +2554,8 @@ def main():
         build_segment(
             "00_hook",
             lambda p: make_title_slide(script["video_title"], topic_tag, bold_path, reg_path, p,
-                                       image_path=images.get("00_hook")),
+                                       image_path=images.get("00_hook"),
+                                       problem=script.get("problem_statement")),
             script["hook_dialogue"], label="開場",
         )
 

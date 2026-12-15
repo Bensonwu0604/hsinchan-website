@@ -397,7 +397,8 @@ def build_episode(db, ep, header, footer, prev_ep, next_ep):
           </nav>
           <p class="section-eyebrow">{e(db['show'])}　EP.{ep['no']}</p>
           <h1 class="page-banner__title ep-title" id="page-title">{e(title)}</h1>
-          <p class="ep-meta"><time datetime="{ep['published']}">{ep['published']}</time>　·　{mmss(ep['seconds'])}　·　繁中／English 字幕</p>
+          <p class="ep-meta"><time datetime="{ep['published']}">{ep['published']}</time>　·　{mmss(ep['seconds'])}　·　繁中／English 字幕</p>{f'''
+          <p class="ep-problem"><span>本集解決</span>{e(ep['problem'])}</p>''' if ep.get('problem') else ''}
         </div>
       </div>
     </section>
