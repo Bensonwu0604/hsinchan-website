@@ -91,7 +91,10 @@ TARGET_MAX_SEC = 15 * 60      # 成片上限
 TARGET_MID_SEC = 12.5 * 60    # 微調時瞄準的中心值
 # 腳本階段的粗估語速（字/秒）。只用來決定「要不要請 Claude 重寫」，
 # 真正的片長微調是依據配音後量到的實際秒數，所以這個常數不準也不會失準。
-CHARS_PER_SEC  = 4.3   # 依 edge-tts 實測校正：同腳本比 OpenAI 慢約 6%
+CHARS_PER_SEC  = 4.3   # Azure／edge-tts 實測
+# 各配音來源的實測語速（字/秒）。2026-12-15 gpt-4o-mini-tts cedar/marin 實測 4.08，
+# 用 Azure 的 4.3 粗估會少算約 5%，那次成片 15.5 分鐘超出上限。
+CHARS_PER_SEC_BY = {"openai": 4.08, "azure": 4.3, "edge": 4.3}
 SCRIPT_EST_MIN = 9.5 * 60     # 粗估低於此值就請 Claude 加長
 SCRIPT_EST_MAX = 15.5 * 60    # 粗估高於此值才重寫。估算誤差約 ±10%，
                               # 卡太緊會讓邊界值白白重跑一次最貴的呼叫
@@ -700,7 +703,8 @@ def make_chapter_slide(index, total, title, bullets, icon_key, asset_key, bold_p
             sp = out_path.with_name(f"{out_path.stem}_s{k}.png")
             editorial.chapter_slide(*args, sp, diagram=diagram, visual=visual, reveal=k, n_states=n)
             states.append(sp)
-        return {"states": states, "transition": REVEAL_TRANSITION.get(diagram.get("type"), "fade")}
+        return {"states": states, "transition": REVEAL_TRANSITION.get(diagram.get("type"), "fade"),
+                "labels": [str(l) for l in diagram.get("labels", [])][:n]}
     """每個 beat 一張：左欄圖說文字，右側放圖解或照片
 
     右側優先畫「圖解」——教學型內容靠結構圖傳達關係，照片只能營造氣氛。
@@ -1003,7 +1007,7 @@ def _log_script_cost(msg, attempt):
 
 
 def generate_video_script(topic_title, topic_angle):
-    print(f"🤖 呼叫 {SCRIPT_MODEL} 生成 12-14 分鐘長片腳本...")
+    print(f"🤖 呼叫 {SCRIPT_MODEL} 生成約 12 分鐘長片腳本...")
     ac = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
     prompt = f"""你是《{SERIES_NAME_ZH}》（{SERIES_NAME_EN}）節目的編劇，這是一個雙主持人對談節目：
 主持人 A 是男性，理性冷靜，擅長拆解數據與物理/成本根本原理；
@@ -1102,7 +1106,7 @@ def generate_video_script(topic_title, topic_angle):
 可以引用特斯拉 Giga Factory、一體化壓鑄（Giga Press）等公開案例作為示範性佐證；但如果今日主題離汽車製造較遠，
 就改用更貼切、可驗證的業界標竿案例，不要每集都硬套特斯拉——落地的主角終究要回到今日主題與欣晨工業的技術領域。
 
-── 全片架構（總長約 12-14 分鐘，五幕，缺一不可）──
+── 全片架構（總長約 11-13 分鐘，五幕，缺一不可）──
 第一幕 Hook 開場（約 60 秒）：**第一句就說出本集要解決的問題**——誰、在哪個現場、損失了什麼（時間、良率、電費、
   人力），而且要具體到觀眾能對號入座（例：「射出機每次換模要等 40 分鐘料管升溫」，不是「工廠效率不好」）。
   第二、三句再用對比破題：大家以為是「錢」或「設備」的問題，其實是「思考方式」的問題。
@@ -1141,18 +1145,18 @@ A/B 要交替來回（不是A講完全部再B講全部）。字數都是口語�
 {{
   "video_title": "影片主標題（18-28字）。標題是觀眾唯一的進入點，必須讓他在三秒內知道『看完我會得到什麼』。結構＝具體主題＋可驗證的結果或代價。只有好奇心、看不出效益的標題不合格。例：『IIoT 導入順序搞錯，三年白花錢：先接一個溫度點就夠』。反例：『工業物聯網，別從網路開始』（有懸念但不知道能學到什麼）、『淺談智慧製造』（兩者皆無）。不要用驚嘆號或『震驚』『必看』這類詞。",
   "problem_statement": "本集要解決的問題（14-28字，具體到現場：誰、哪裡、損失什麼。例：『換模後料管升溫 40 分鐘，整條線跟著停』）",
-  "hook_dialogue": [ {{"speaker":"A","line":"..."}}, {{"speaker":"B","line":"..."}}, ... ]  // 3-4 輪對話，總字數約230-260字（唸出約55-62秒）。第一句就講出 problem_statement 的問題
+  "hook_dialogue": [ {{"speaker":"A","line":"..."}}, {{"speaker":"B","line":"..."}}, ... ]  // 3-4 輪對話，總字數約200-230字（唸出約50-56秒）。第一句就講出 problem_statement 的問題
   ,
   "concept_beats": [
     {{ "title": "beat標題（12字內）", "icon": "{ICON_ENUM_HINT} 其中一個", "photo": "{PHOTO_ENUM_HINT} 其中一個的代號", "image_prompt": "英文，描述這段要搭配的畫面", "diagram": {{"type":"...","labels":["...","..."],"icons":["...","..."]}},
        "bullets": ["重點短句1（14-22字，要是讀得通的完整短句，不是關鍵字堆疊）","重點短句2（14-22字）"],
-       "dialogue": [ {{"speaker":"A","line":"..."}}, {{"speaker":"B","line":"..."}}, ... ] }}  // 總字數約230-260字（約55-62秒）
+       "dialogue": [ {{"speaker":"A","line":"..."}}, {{"speaker":"B","line":"..."}}, ... ] }}  // 總字數約200-230字（約50-56秒）
     // 正好 2 個，對應核心觀念 beat1、beat2
   ],
   "dimensions": [
     {{ "name": "點：本集的具體單機或工站（例：點：一台射出機的料管）", "icon": "{ICON_ENUM_HINT} 其中一個",
        "beats": [
-         {{ "label": "傳統做法", "photo": "素材代號", "image_prompt": "英文畫面描述", "diagram": {{"type":"...","labels":[...],"icons":[...]}}, "bullets": ["...","..."], "dialogue": [...] }},   // 總字數約175-205字（約41-48秒）
+         {{ "label": "傳統做法", "photo": "素材代號", "image_prompt": "英文畫面描述", "diagram": {{"type":"...","labels":[...],"icons":[...]}}, "bullets": ["...","..."], "dialogue": [...] }},   // 總字數約155-180字（約38-44秒）
          {{ "label": "第一性原理拆解", "photo": "素材代號", "image_prompt": "英文畫面描述", "diagram": {{"type":"...","labels":[...],"icons":[...]}}, "bullets": ["...","..."], "dialogue": [...] }},
          {{ "label": "智慧製造應用", "photo": "素材代號", "image_prompt": "英文畫面描述", "diagram": {{"type":"...","labels":[...],"icons":[...]}}, "bullets": ["...","..."], "dialogue": [...] }}
        ] }},
@@ -1162,13 +1166,13 @@ A/B 要交替來回（不是A講完全部再B講全部）。字數都是口語�
   "reflection_beats": [
     {{ "title": "beat標題（12字內）", "icon": "{ICON_ENUM_HINT} 其中一個", "photo": "素材代號", "image_prompt": "英文畫面描述",
        "diagram": {{"type":"...","labels":[...],"icons":[...]}},
-       "bullets": ["...","..."], "dialogue": [...] }}  // 總字數約230-260字（約55-62秒）
+       "bullets": ["...","..."], "dialogue": [...] }}  // 總字數約200-230字（約50-56秒）
     // 正好 2 個，對應盲點警示、資本效率
   ],
   "outro_image_prompt": "英文畫面描述，給結語用的收束畫面",
   "outro_quote": "結尾金句（30字以內，原創、貼合今日主題，不是書面摘要而是一句可以被記住的話）",
   "outro_cta_question": "邀請觀眾留言互動的問句（30字以內，貼合今日主題）",
-  "outro_dialogue": [ {{"speaker":"A","line":"..."}}, {{"speaker":"B","line":"..."}}, ... ]  // 3-4 輪，總字數約230-260字（約55-62秒），口語版的結語。順序：收束原理 → 用一兩句把原理連回欣晨實際做的事（全片唯一一次提到公司）→ 邀請留言。不用唸出電話或網址，畫面會顯示聯絡資訊
+  "outro_dialogue": [ {{"speaker":"A","line":"..."}}, {{"speaker":"B","line":"..."}}, ... ]  // 3-4 輪，總字數約200-230字（約50-56秒），口語版的結語。順序：收束原理 → 用一兩句把原理連回欣晨實際做的事（全片唯一一次提到公司）→ 邀請留言。不用唸出電話或網址，畫面會顯示聯絡資訊
   ,
   "key_points": ["本集重點1", "本集重點2", "..."],
   "sop_steps": ["步驟1", "步驟2", "..."],
@@ -1306,7 +1310,8 @@ def estimate_script_seconds(script):
     total = 0.0
     for dialogue in iter_dialogues(script):
         chars = sum(len(str(t["line"]).strip()) for t in dialogue)
-        total += chars / CHARS_PER_SEC + DIALOGUE_GAP * max(len(dialogue) - 1, 0)
+        rate = CHARS_PER_SEC_BY.get(ACTIVE_TTS["provider"], CHARS_PER_SEC)
+        total += chars / rate + DIALOGUE_GAP * max(len(dialogue) - 1, 0)
     return total
 
 def _check_dialogue(dialogue, where):
@@ -1565,8 +1570,9 @@ def validate_script(script, check_length=True, check_content=True):
     # 片長檢查的目的是約束 Claude 的產出；用現成腳本測試流程時不適用
     est = estimate_script_seconds(script)
     # Azure 可以用語速吸收略長的腳本，上限放寬到加速後仍落在 15 分鐘內
+    # 其他來源的粗估已依實測語速校正，上限貼近 15 分鐘（留 12 秒誤差）
     est_max = (TARGET_MAX_SEC * (1 + MAX_SPEEDUP_PCT / 100)
-               if ACTIVE_TTS["provider"] == "azure" else SCRIPT_EST_MAX)
+               if ACTIVE_TTS["provider"] == "azure" else TARGET_MAX_SEC + 12)
     if check_length and not (SCRIPT_EST_MIN <= est <= est_max):
         raise ValueError(
             f"腳本粗估片長 {est/60:.1f} 分鐘，超出可接受範圍 "
@@ -1761,6 +1767,44 @@ def reveal_times(cue_starts, n, duration):
         t = max(t, times[-1] + 1.5)
         times.append(min(t, duration - 2.5 - (n - 1 - k) * 1.5))
     return [max(t, 0.0) for t in times]
+
+
+def mention_times(labels, cues, duration):
+    """每個圖解元素在台詞「講到它」的那一刻出現
+
+    逐行切換太慢：一句台詞常有 10-15 秒，圖解第一格會空著很久。這裡在台詞裡找
+    每個標籤的關鍵詞（「質疑：40 分鐘…」取冒號前的「質疑」；長條圖取「|」前的名稱），
+    依它在那一句裡的字元位置換算成時間。找不到的元素按比例補上，最後再保證遞增與間隔。
+    """
+    n = len(labels)
+    found = []
+    line_i, char_i = 0, 0
+    for lab in labels:
+        name = str(lab).split("|")[0]
+        key = re.split(r"[：:，,（(]", name)[0].strip() or name.strip()
+        keys = [k for k in (key, key[:4], key[:2]) if len(k) >= 2]
+        t = None
+        for li in range(line_i, len(cues)):
+            a, b, text = cues[li]
+            start = char_i if li == line_i else 0
+            pos = next((p for p in (text.find(k, start) for k in keys) if p >= 0), -1)
+            if pos >= 0:
+                t = a + (b - a) * pos / max(len(text), 1)
+                line_i, char_i = li, pos + 1
+                break
+        found.append(t)
+    times = []
+    for k, t in enumerate(found):
+        if k == 0:
+            t = 0.0                                   # 第一個元素跟著畫面一起出現
+        elif t is None:
+            t = duration * 0.75 * k / max(n - 1, 1)   # 找不到就在前四分之三平均分配
+        times.append(t)
+    out = [0.0]
+    for k in range(1, n):
+        t = max(times[k], out[-1] + 1.2)
+        out.append(min(t, duration - 2.5 - (n - 1 - k) * 1.2))
+    return [max(t, 0.0) for t in out]
 
 
 def render_segment_states(states, transition, times, audio_path, duration, out_path):
@@ -2668,7 +2712,8 @@ def main():
             anim = draw_fn(image_path)
             clip_path = tmp / f"{tag}_clip.mp4"
             if isinstance(anim, dict) and len(anim.get("states", [])) > 1:
-                times = reveal_times([a for a, _, _ in cues], len(anim["states"]), duration)
+                times = (mention_times(anim["labels"], cues, duration) if anim.get("labels")
+                         else reveal_times([a for a, _, _ in cues], len(anim["states"]), duration))
                 try:
                     render_segment_states(anim["states"], anim["transition"], times,
                                           audio_path, duration, clip_path)
