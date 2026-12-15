@@ -1104,6 +1104,8 @@ def review_script(script, topic_title, topic_angle):
 - 每段台詞總字數維持在原稿的 ±10% 內，整支不可變長
 - dimensions 的 name 仍依序以「點：」「線：」「面：」開頭；第二幕不提欣晨；第三幕 beat C 仍是欣晨解法
 - sop_steps 仍依質疑→刪除→簡化→加速→自動化排序
+- 欄位長度：problem_statement 14-28 字、conclusion 20-36 字、savings_estimate 30 字以內、
+  system_impact 30-50 字、video_title 18-28 字（這幾個欄位會上片頭畫面，太長放不下）
 - 另加一個頂層欄位 "review_notes"：3-6 條你改了什麼、為什麼（給製作團隊看，不會出現在影片裡）
 - 只輸出 JSON，不要其他文字
 
@@ -1121,6 +1123,13 @@ def review_script(script, topic_title, topic_angle):
             raise ValueError("審稿輸出被截斷")
         revised = json.loads(extract_script_json(msg))
         notes = revised.pop("review_notes", [])
+        # 片頭短欄位逐欄把關：審稿改得太長或漏掉，就沿用原稿那一欄，不必整份放棄
+        for key, lo, hi in (("problem_statement", 8, 40), ("conclusion", 8, 48),
+                            ("savings_estimate", 8, 40), ("system_impact", 8, 70), ("video_title", 10, 36)):
+            v = str(revised.get(key, "")).strip()
+            if not (lo <= len(v) <= hi) and script.get(key):
+                print(f"   ↩️  審稿的 {key} 長度 {len(v)} 不合格，沿用原稿")
+                revised[key] = script[key]
         validate_script(revised)
         for n in (notes if isinstance(notes, list) else [notes])[:6]:
             print(f"   ✏️  {str(n)[:120]}")
