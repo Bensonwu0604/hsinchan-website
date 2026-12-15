@@ -83,7 +83,12 @@ YT_CHANNEL_URL = "https://www.youtube.com/@欣晨工業有限公司"
 # captions.insert 需要 force-ssl，比單純上傳影片的權限更大
 YT_SCOPES = ["https://www.googleapis.com/auth/youtube.upload",
              "https://www.googleapis.com/auth/youtube.force-ssl"]
-WEB_SEARCH_MAX_USES = int(os.environ.get("WEB_SEARCH_MAX_USES", "6"))
+# 選題步驟已經查過近兩週的新聞並把來源傳進腳本提示，腳本階段只需補查細節。
+# 每次搜尋結果都會被寫入快取並在之後每一步重讀，6 → 4 次約省 US$0.1／集
+WEB_SEARCH_MAX_USES = int(os.environ.get("WEB_SEARCH_MAX_USES", "4"))
+# 單次執行的 Anthropic 花費上限：腳本不合格會整支重寫（每次約 US$1.3），
+# 連續重寫最多可能燒到 US$4–5。超過上限就停止重試、開 issue 通知
+RUN_BUDGET_USD = float(os.environ.get("RUN_BUDGET_USD", "3.0"))
 
 # ── 片長控制（目標 10-13 分鐘）──────────────────────────────────────────────
 TARGET_MIN_SEC = 10 * 60      # 成片下限
@@ -818,6 +823,9 @@ def make_cta_slide(quote, cta_question, bold_path, reg_path, out_path):
 
 # ── Claude API ───────────────────────────────────────────────────────────────
 TOPIC_MODE = os.environ.get("TOPIC_MODE", "trending")   # trending／rotation
+# 選題只需要搜尋新聞、依規則挑一個，不需要旗艦模型：Haiku 約為 Opus 成本的 1/40
+TOPIC_MODEL = os.environ.get("TOPIC_MODEL", "claude-haiku-5-5")
+TOPIC_PRICE = {"in": 0.10, "out": 0.50} if "haiku" in TOPIC_MODEL else {"in": 4.0, "out": 20.0}
 
 # 選題範圍：欣晨是做設備開發的，節目聚焦最具未來性、而且需要大量新設備與新製程的產業。
 # 每週在這些主題裡挑最熱門的新聞，近四集用過的主題先避開。前九項由使用者指定（2026-12-15）。
@@ -882,14 +890,18 @@ def pick_trending_topic(date_str):
 sources 至少 2 則，必須是搜尋到的真實報導。"""
     try:
         ac = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
+        haiku = "haiku" in TOPIC_MODEL
+        extra = {} if haiku else {"output_config": {"effort": "medium"}}
+        # 新版 web_search（動態篩選）只支援 Opus／Sonnet；Haiku 用基本版
+        tool = "web_search_20250305" if haiku else "web_search_20260209"
         with ac.messages.stream(
-            model=SCRIPT_MODEL, max_tokens=6000, output_config={"effort": "medium"},
-            tools=[{"type": "web_search_20260209", "name": "web_search", "max_uses": 5}],
+            model=TOPIC_MODEL, max_tokens=6000, **extra,
+            tools=[{"type": tool, "name": "web_search", "max_uses": 5}],
             messages=[{"role": "user", "content": prompt}],
         ) as stream:
             msg = stream.get_final_message()
         u = msg.usage
-        cost = (u.input_tokens * OPUS_IN_PER_M + u.output_tokens * OPUS_OUT_PER_M) / 1e6 \
+        cost = (u.input_tokens * TOPIC_PRICE["in"] + u.output_tokens * TOPIC_PRICE["out"]) / 1e6 \
             + (getattr(getattr(u, "server_tool_use", None), "web_search_requests", 0) or 0) * SEARCH_EACH
         SCRIPT_COST_USD.append(cost)
         text = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
@@ -1253,6 +1265,11 @@ A/B 要交替來回（不是A講完全部再B講全部）。字數都是口語�
     last_err = None
     feedback = ""
     for attempt in range(1, SCRIPT_RETRIES + 1):
+        spent = sum(SCRIPT_COST_USD)
+        if attempt > 1 and spent + 1.3 > RUN_BUDGET_USD:
+            alert(f"腳本重寫已花 US${spent:.2f}，再試一次會超過單次上限 US${RUN_BUDGET_USD:.2f}，本週停止。"
+                  f"最後一次不合格的原因：{str(last_err)[:150]}")
+            raise RuntimeError(f"已達單次花費上限（US${spent:.2f}），停止重試：{last_err}")
         # 腳本決定整支影片的教育價值與行銷品質，是最值得投資的一環。
         # 相對於生圖成本（約 $0.47/支），換上最強模型每支只多約 $0.12。
         # Opus 5.5 思考永遠開啟，effort 預設是 medium，這裡明確拉到 high；
@@ -2668,7 +2685,9 @@ def main():
             def _needs_image(beat):
                 return not isinstance(beat.get("diagram"), dict)
 
-            jobs = [("00_hook", script.get("hero_image_prompt") or script["concept_beats"][0].get("image_prompt"), "16:9")]
+            # 雜誌白版面的片頭是純文字（本集解決的問題），生了也不會出現在畫面上
+            jobs = ([] if VIDEO_STYLE == "editorial" else
+                    [("00_hook", script.get("hero_image_prompt") or script["concept_beats"][0].get("image_prompt"), "16:9")])
             for j, beat in enumerate(script["concept_beats"], 1):
                 if _needs_image(beat):
                     jobs.append((f"01_concept_{j}", beat.get("image_prompt"), "4:5"))
