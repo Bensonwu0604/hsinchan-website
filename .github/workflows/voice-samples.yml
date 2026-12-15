@@ -1,0 +1,33 @@
+name: 配音試聽樣本
+
+# 手動執行。同一段台詞用幾種聲音各唸一次，打包成 artifact 讓人試聽挑選。
+on:
+  workflow_dispatch:
+
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Generate samples
+        run: pip install -q requests && python voice_samples.py
+        working-directory: scripts
+        env:
+          OPENAI_API_KEY:      ${{ secrets.OPENAI_API_KEY }}
+          AZURE_SPEECH_KEY:    ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+
+      - name: Upload samples
+        uses: actions/upload-artifact@v4
+        with:
+          name: voice-samples
+          path: scripts/voice_samples/*.mp3
+          retention-days: 7
