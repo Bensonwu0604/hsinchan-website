@@ -1,0 +1,17 @@
+# 自動檢查相依套件的安全更新：工作流程用的 GitHub Actions（已釘在 commit SHA）
+# 與影片管線的 Python 套件。有更新時開 PR，審過再合併。
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: pip
+    directory: /scripts
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5

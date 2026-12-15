@@ -1,0 +1,6 @@
+# 欣晨工業有限公司 Hsin-Chan Industrial Co., Ltd. — 資安通報窗口（RFC 9116）
+# 發現本網站的安全問題，請來信說明；我們會在 5 個工作日內回覆。
+Contact: mailto:hc3814497@gmail.com
+Expires: 2027-12-15T00:00:00.000Z
+Preferred-Languages: zh-TW, en, ja
+Canonical: https://www.hsinchan.com/.well-known/security.txt

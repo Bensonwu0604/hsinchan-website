@@ -11,6 +11,10 @@ on:
         type: choice
         options: ['false', 'true']
 
+# 只需要讀取 repo；需要推送的工作流程才另外開 contents: write
+permissions:
+  contents: read
+
 jobs:
   post:
     name: 產生並發佈智慧製造貼文
@@ -19,10 +23,9 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
-
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '20'
           cache: 'npm'

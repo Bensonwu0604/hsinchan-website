@@ -50,8 +50,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
-
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Install system dependencies
         run: |
           sudo apt-get update -qq
@@ -61,7 +60,7 @@ jobs:
            
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
           cache: 'pip'
@@ -109,12 +108,13 @@ jobs:
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
         run: |
           if [ ! -f scripts/_alerts.md ]; then
             echo "沒有需要處理的狀況"; exit 0
           fi
           echo "" >> scripts/_alerts.md
-          echo "@${{ github.repository_owner }}" >> scripts/_alerts.md
+          echo "@$OWNER" >> scripts/_alerts.md
           gh issue create --title "影片管線需要處理：$(date -u -d '+8 hours' +%Y-%m-%d)" --body-file scripts/_alerts.md
 
       # 發布成功後把新的一集加進官網的影片頁。失敗不中斷：影片已經
@@ -145,7 +145,7 @@ jobs:
 
       - name: Upload video artifact (dry run only)
         if: ${{ inputs.dry_run == 'true' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: preview-video
           path: |
