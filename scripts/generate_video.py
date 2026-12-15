@@ -845,6 +845,16 @@ SMART_MFG_ELEMENTS = [
 ]
 
 
+def twd(n):
+    """新台幣金額寫成「1.8 億」「350 萬」"""
+    n = float(n or 0)
+    if n >= 1e8:
+        return f"NT${n / 1e8:.1f} 億"
+    if n >= 1e4:
+        return f"NT${n / 1e4:,.0f} 萬"
+    return f"NT${n:,.0f}"
+
+
 def pick_trending_topic(date_str):
     """先找大家真的需要解決的問題，再決定題目
 
@@ -879,20 +889,29 @@ def pick_trending_topic(date_str):
   - 這一集能給出可以照做的答案：判斷方法、計算式、門檻數字、檢核清單，而不是「趨勢很重要」
 
 請用網路搜尋（產業新聞、技術論壇與社群的提問、產業協會與研究機構的調查、大廠的量產瓶頸報導），
-在上列 20 個主題內找出**最近 14 天**最多人正在面對的具體問題：
+在上列 20 個主題內找出**最近 14 天**正在發生、而且**損失金額最高**的具體問題：
 1. 先列出 5 個候選問題，每個都要寫清楚「誰、在哪個現場、損失什麼」，並附需求證據
-2. 每個候選依下列五項各給 1-5 分：
-   需求廣度（多少人有這個問題）、代價大小（損失多少）、迫切性（為什麼是現在，近兩週的事件）、
+2. 每個候選估算新台幣金額（這是選題的主要依據）：
+   - loss_per_plant：一家典型受影響工廠「每年」損失多少（報廢、停線、重工、賠償、能源、人力、丟單）
+   - plants：台灣大約有多少家工廠有這個問題
+   - loss_total：loss_per_plant × plants
+   - basis：估算式與依據（例：「每週 3 次漏液退貨 × 每次賠一櫃 120 萬 × 50 週 ≈ 1.8 億／年」）。
+     數字要來自搜尋到的資料或可推導的物理與成本關係；不確定就用保守的量級，絕對不要編造精確值
+3. 另依下列四項各給 1-5 分：需求廣度、迫切性（近兩週的事件）、
    可解性（這一集能不能給出照做就有效的答案）、設備開發視角（欣晨這種設備開發商最有資格回答）
-3. 選總分最高的一個；同分時選需求廣度高的
-4. 不要與下列已播出的集數重複；最近四集已用過的產業主題先避開
+4. **在可解性 ≥ 3 的候選中，選 loss_total 最高的一個**；金額相近（差距 20% 內）時選可解性高的
+5. 不要與下列已播出的集數重複；最近四集已用過的產業主題先避開
 {past_titles}
 
 只輸出一個 JSON 物件，不要其他文字：
-{{"candidates": [{{"problem": "候選問題（誰、哪裡、損失什麼）", "scores": {{"需求廣度": 1, "代價大小": 1, "迫切性": 1, "可解性": 1, "設備開發視角": 1}}}}],
+{{"candidates": [{{"problem": "候選問題（誰、哪裡、損失什麼）",
+                  "loss_per_plant": 0, "plants": 0, "loss_total": 0, "basis": "估算式與依據",
+                  "scores": {{"需求廣度": 1, "迫切性": 1, "可解性": 1, "設備開發視角": 1}}}}],
+  "chosen_index": 0,
+  "loss_per_plant": 0, "plants": 0, "loss_total": 0, "basis": "選定問題的估算式與依據",
   "theme": "所屬主題（上列 20 個之一，原文照抄）",
   "element": "智慧製造元素（上列之一，原文照抄）",
-  "problem": "選定的問題（20-40字，具體到誰、哪裡、損失什麼，例：『中小型 CNC 廠夜班缺人，上下料停機每晚少做三成』）",
+  "problem": "選定的問題（20-40字，具體到誰、哪裡、損失多少錢，例：『液冷冷板廠測漏站漏判，一次退貨賠整櫃伺服器上百萬』）",
   "who": "最需要這集的觀眾是誰（例：月產千件以下的精密加工廠廠長）",
   "takeaway": "看完能帶走的具體東西：一個判斷方法或計算式＋門檻數字＋檢核清單（40-80字）",
   "title": "題目（12-24字，含產業與智慧製造元素）",
@@ -931,16 +950,33 @@ sources 至少 2 則、必須是搜尋到的真實內容，其中至少一則是
         if not element:
             raise ValueError(f"缺少智慧製造元素或不在清單內：{data.get('element')}")
         print(f"🔥 熱門選題：［{theme} × {element}］{data['title']}（≈ US${cost:.2f}）")
-        for c in data.get("candidates", [])[:5]:
-            sc = c.get("scores") or {}
-            print(f"   候選 {sum(v for v in sc.values() if isinstance(v, (int, float))):>2} 分：{str(c.get('problem', ''))[:60]}")
+        def _num(v):
+            try:
+                return float(str(v).replace(",", ""))
+            except ValueError:
+                return 0.0
+
+        cands = data.get("candidates", [])[:5]
+        for c in sorted(cands, key=lambda c: -_num(c.get("loss_total"))):
+            solv = (c.get("scores") or {}).get("可解性", "?")
+            print(f"   候選 {twd(_num(c.get('loss_total'))):>10}／年（可解性 {solv}）：{str(c.get('problem', ''))[:56]}")
+        # 規則是「可解性 ≥ 3 的候選中選金額最高」；模型沒照做就留下紀錄
+        ok = [c for c in cands if _num((c.get("scores") or {}).get("可解性", 0)) >= 3]
+        if ok and _num(data.get("loss_total")) < 0.8 * max(_num(c.get("loss_total")) for c in ok):
+            alert(f"選題沒有選到金額最高的問題（選定 {twd(_num(data.get('loss_total')))}，"
+                  f"最高 {twd(max(_num(c.get('loss_total')) for c in ok))}）")
         print(f"   ✅ 選定問題：{data['problem']}")
+        print(f"   💰 損失金額：每家每年約 {twd(_num(data.get('loss_per_plant')))} × 約 {int(_num(data.get('plants')))} 家"
+              f" ≈ {twd(_num(data.get('loss_total')))}／年（{str(data.get('basis', ''))[:80]}）")
         print(f"   觀眾：{data.get('who', '')}")
         print(f"   帶走：{data['takeaway']}")
         print(f"   為什麼是現在：{data.get('why_hot', '')}")
         for x in srcs[:4]:
             print(f"   來源：{x.get('date', '')} {x.get('title', '')[:40]} {x['url'][:90]}")
-        angle = (f"本集要解決的問題（已依需求證據選定，problem_statement 與開場必須以它為準）：{data['problem']}\n"
+        angle = (f"本集要解決的問題（已依損失金額選定，problem_statement 與開場必須以它為準）：{data['problem']}\n"
+                 f"損失金額：每家每年約 {twd(_num(data.get('loss_per_plant')))}，台灣約 {int(_num(data.get('plants')))} 家，"
+                 f"合計約 {twd(_num(data.get('loss_total')))}／年（估算依據：{data.get('basis', '')}）。"
+                 f"開場第一句就要講出這個金額量級，讓觀眾知道這個問題值多少錢；金額是估算，台詞要說「大約」「量級」\n"
                  f"最需要這集的觀眾：{data.get('who', '')}\n"
                  f"觀眾看完必須能帶走：{data['takeaway']}\n"
                  f"所屬產業：{theme}\n智慧製造元素：{element}（本集要說清楚它在這個產業縮短了哪一個決策的資訊距離）\n"
