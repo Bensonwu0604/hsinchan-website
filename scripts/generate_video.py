@@ -823,8 +823,9 @@ def make_cta_slide(quote, cta_question, bold_path, reg_path, out_path):
 
 # ── Claude API ───────────────────────────────────────────────────────────────
 TOPIC_MODE = os.environ.get("TOPIC_MODE", "trending")   # trending／rotation
-# 選題只需要搜尋新聞、依規則挑一個，不需要旗艦模型：Haiku 約為 Opus 成本的 1/40
-TOPIC_MODEL = os.environ.get("TOPIC_MODEL", "claude-haiku-5-5")
+# 選題決定這集有沒有人要看（使用者 2026-12-15：「重點是解決的問題是否是大家所需要的」），
+# 要判斷需求廣度與代價，用 Opus（約 US$0.35／集）；TOPIC_MODEL=claude-haiku-5-5 可省到約 US$0.05
+TOPIC_MODEL = os.environ.get("TOPIC_MODEL", SCRIPT_MODEL)
 TOPIC_PRICE = {"in": 0.10, "out": 0.50} if "haiku" in TOPIC_MODEL else {"in": 4.0, "out": 20.0}
 
 # 選題範圍：欣晨是做設備開發的，節目聚焦最具未來性、而且需要大量新設備與新製程的產業。
@@ -845,11 +846,11 @@ SMART_MFG_ELEMENTS = [
 
 
 def pick_trending_topic(date_str):
-    """搜尋近兩週製造業最熱門的話題，選一個本節目能拆解的題目
+    """先找大家真的需要解決的問題，再決定題目
 
-    固定輪播的題目再紮實，也比不上「大家這週都在談的事」——觀眾會搜尋熱門話題，
-    YouTube 也會推薦正在被討論的內容。熱度之外仍要能落到工廠現場、能用第一性原理
-    拆解，而且不能與已播出的集數重複。任何失敗都回傳 None，改用知識圖譜輪播。
+    觀眾會點進來、會看完，只因為這集解決了他正在痛的問題；熱門新聞只是「為什麼是現在」
+    的佐證。這一步列出 5 個候選問題，依需求廣度、代價、迫切性、可解性、設備開發視角評分，
+    選最高分的一個，並附需求證據。任何失敗都回傳 None，改用知識圖譜輪播。
     """
     try:
         past = json.loads((Path(__file__).resolve().parent.parent / "videos.json")
@@ -869,25 +870,37 @@ def pick_trending_topic(date_str):
 這個元素要回答：該產業要量產時，它讓哪一個決策所需的資訊及時就位（例：「人形機器人 × 數位孿生產線」、
 「SMR × 預知保養」、「先進封裝 × AI 視覺檢測」）。
 
-請用網路搜尋，找出這些主題在**最近 14 天內**討論度最高的新聞（大廠量產或擴廠、新設備與新製程發表、
-政策與補助、展會、良率或產能瓶頸），再從中選出**一個**最適合本節目的題目。選題條件依序為：
-1. 只能在上列 20 個主題之內
-2. 熱度：近兩週有多家媒體報導或明顯的討論，不是冷門技術名詞
-3. 設備開發視角：能拆成「要量產這個東西，需要什麼設備、製程與關鍵零組件，瓶頸卡在哪」——
-   這是設備開發商最有資格講、觀眾也最想知道的角度
-4. 可拆解：有被誤解、被過度炒作或被類比推理帶偏的地方，第一性原理能拆出不同的結論
-5. 不重複：不要與下列已播出的集數重複；最近四集已用過的主題先避開
+── 選題的核心：先找「大家真的需要解決的問題」，再談題目 ──
+觀眾會點進來、會看完，只因為這集解決了他正在痛的問題。熱門新聞只是「為什麼是現在」的佐證，
+不是選題的起點。好題目的問題要同時具備：
+  - 很多人有：不是單一廠的特例，而是一整類工廠、工程師或設備買家都會遇到
+  - 代價很具體：每天、每批、每台在損失時間、良率、能源、人力或訂單，說得出量級
+  - 他們正在找答案：論壇提問、技術社群討論、產業報導的瓶頸、徵才需求、客戶詢問都在出現
+  - 這一集能給出可以照做的答案：判斷方法、計算式、門檻數字、檢核清單，而不是「趨勢很重要」
+
+請用網路搜尋（產業新聞、技術論壇與社群的提問、產業協會與研究機構的調查、大廠的量產瓶頸報導），
+在上列 20 個主題內找出**最近 14 天**最多人正在面對的具體問題：
+1. 先列出 5 個候選問題，每個都要寫清楚「誰、在哪個現場、損失什麼」，並附需求證據
+2. 每個候選依下列五項各給 1-5 分：
+   需求廣度（多少人有這個問題）、代價大小（損失多少）、迫切性（為什麼是現在，近兩週的事件）、
+   可解性（這一集能不能給出照做就有效的答案）、設備開發視角（欣晨這種設備開發商最有資格回答）
+3. 選總分最高的一個；同分時選需求廣度高的
+4. 不要與下列已播出的集數重複；最近四集已用過的產業主題先避開
 {past_titles}
 
 只輸出一個 JSON 物件，不要其他文字：
-{{"theme": "所屬主題（上列 20 個之一，原文照抄）",
+{{"candidates": [{{"problem": "候選問題（誰、哪裡、損失什麼）", "scores": {{"需求廣度": 1, "代價大小": 1, "迫切性": 1, "可解性": 1, "設備開發視角": 1}}}}],
+  "theme": "所屬主題（上列 20 個之一，原文照抄）",
   "element": "智慧製造元素（上列之一，原文照抄）",
-  "title": "題目（12-24字，具體，含產業與智慧製造元素，例：『人形機器人關節量產 × AI 視覺檢測』）",
+  "problem": "選定的問題（20-40字，具體到誰、哪裡、損失什麼，例：『中小型 CNC 廠夜班缺人，上下料停機每晚少做三成』）",
+  "who": "最需要這集的觀眾是誰（例：月產千件以下的精密加工廠廠長）",
+  "takeaway": "看完能帶走的具體東西：一個判斷方法或計算式＋門檻數字＋檢核清單（40-80字）",
+  "title": "題目（12-24字，含產業與智慧製造元素）",
   "tag": "短標籤（8字內）",
-  "angle": "本集要解決的現場問題與拆解方向（60-120字）",
-  "why_hot": "為什麼是現在最熱：引用具體事件與日期（80字內）",
-  "sources": [{{"title": "報導標題", "url": "https://...", "date": "YYYY-MM-DD"}}]}}
-sources 至少 2 則，必須是搜尋到的真實報導。"""
+  "angle": "拆解方向：從哪個關鍵設備或零組件切入，點→線→面怎麼展開（60-120字）",
+  "why_hot": "為什麼是現在：引用具體事件與日期（80字內）",
+  "sources": [{{"title": "報導或討論的標題", "url": "https://...", "date": "YYYY-MM-DD", "kind": "需求證據 或 新聞"}}]}}
+sources 至少 2 則、必須是搜尋到的真實內容，其中至少一則是「需求證據」（有人正在問、正在痛、或調查顯示普遍存在）。"""
     try:
         ac = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
         haiku = "haiku" in TOPIC_MODEL
@@ -895,8 +908,8 @@ sources 至少 2 則，必須是搜尋到的真實報導。"""
         # 新版 web_search（動態篩選）只支援 Opus／Sonnet；Haiku 用基本版
         tool = "web_search_20250305" if haiku else "web_search_20260209"
         with ac.messages.stream(
-            model=TOPIC_MODEL, max_tokens=6000, **extra,
-            tools=[{"type": tool, "name": "web_search", "max_uses": 5}],
+            model=TOPIC_MODEL, max_tokens=10000, **extra,
+            tools=[{"type": tool, "name": "web_search", "max_uses": 7}],
             messages=[{"role": "user", "content": prompt}],
         ) as stream:
             msg = stream.get_final_message()
@@ -909,6 +922,8 @@ sources 至少 2 則，必須是搜尋到的真實報導。"""
         srcs = [x for x in data.get("sources", []) if str(x.get("url", "")).startswith("http")]
         if not data.get("title") or not data.get("angle") or len(srcs) < 2:
             raise ValueError("缺少題目、角度或至少兩則來源")
+        if not data.get("problem") or not data.get("takeaway"):
+            raise ValueError("缺少選定的問題或觀眾能帶走的東西")
         theme = next((t for t in FUTURE_THEMES if t.split("（")[0] in str(data.get("theme", ""))), None)
         if not theme:
             raise ValueError(f"主題不在 20 個未來產業之內：{data.get('theme')}")
@@ -916,10 +931,21 @@ sources 至少 2 則，必須是搜尋到的真實報導。"""
         if not element:
             raise ValueError(f"缺少智慧製造元素或不在清單內：{data.get('element')}")
         print(f"🔥 熱門選題：［{theme} × {element}］{data['title']}（≈ US${cost:.2f}）")
+        for c in data.get("candidates", [])[:5]:
+            sc = c.get("scores") or {}
+            print(f"   候選 {sum(v for v in sc.values() if isinstance(v, (int, float))):>2} 分：{str(c.get('problem', ''))[:60]}")
+        print(f"   ✅ 選定問題：{data['problem']}")
+        print(f"   觀眾：{data.get('who', '')}")
+        print(f"   帶走：{data['takeaway']}")
         print(f"   為什麼是現在：{data.get('why_hot', '')}")
         for x in srcs[:4]:
             print(f"   來源：{x.get('date', '')} {x.get('title', '')[:40]} {x['url'][:90]}")
-        angle = f"所屬產業：{theme}\n智慧製造元素：{element}（本集要說清楚它在這個產業縮短了哪一個決策的資訊距離）\n{data['angle']}\n為什麼是現在：{data.get('why_hot', '')}\n" + \
+        angle = (f"本集要解決的問題（已依需求證據選定，problem_statement 與開場必須以它為準）：{data['problem']}\n"
+                 f"最需要這集的觀眾：{data.get('who', '')}\n"
+                 f"觀眾看完必須能帶走：{data['takeaway']}\n"
+                 f"所屬產業：{theme}\n智慧製造元素：{element}（本集要說清楚它在這個產業縮短了哪一個決策的資訊距離）\n"
+                 f"拆解方向：{data['angle']}")
+        angle += f"\n為什麼是現在：{data.get('why_hot', '')}\n" + \
                 "\n".join(f"參考報導：{x.get('date', '')} {x.get('title', '')} {x['url']}" for x in srcs[:4])
         return data["title"].strip(), (data.get("tag") or data["title"])[:8].strip(), angle
     except Exception as e:                              # noqa: BLE001
@@ -1112,6 +1138,18 @@ def generate_video_script(topic_title, topic_angle):
 **這個產業要從實驗室走到量產，需要什麼設備、什麼製程、什麼關鍵零組件，瓶頸卡在哪裡，為什麼。**
 所以每一集都要落到具體的設備與製程：哪一道工序、哪一台機器、哪一個參數（溫度、精度、節拍、良率、能耗）
 決定了量產的成敗。點→線→面的「點」通常就是那台關鍵設備或那個關鍵零組件。
+
+── 含金量：觀眾點進來是為了解決問題，看完必須真的帶走答案 ──
+角度提示裡已經選定「本集要解決的問題」「最需要的觀眾」與「必須帶走的東西」——整集都要服務這三件事。
+每一集至少要交付以下四樣，缺一就不合格：
+  1. 一個判斷方法或計算式，並用本集案例的數字**實際算一次**給觀眾看
+     （例：不良品數 ≈ 產速 × 回饋延遲；一分鐘 6 模、抽檢間隔 2 小時 → 最壞累積 720 模）
+  2. 具體的門檻或量級：什麼條件下值得做、什麼條件下不該做（例：月產低於多少、節拍慢於多少秒就先別自動化）
+  3. 依五步排序、明天就能照做的檢核清單（就是 sop_steps）
+  4. 一個常見錯誤，以及它實際的代價（多少錢、多少時間、多少良率）
+不要談趨勢、不要喊口號、不要介紹名詞定義；每一段都要回答「所以我該怎麼做、怎麼判斷」。
+寫完自我檢查：如果刪掉某一段，目標觀眾不會少學到任何東西，就把那段改成有用的內容。
+video_title 要讓目標觀眾一眼認出「這就是我的問題」，並看得到解法或結果。
 
 ── 寫作方法：第一性原理（Elon Musk 式 First Principles Reasoning）──
 不要用「業界都這麼說」「大家習慣這樣做」之類的類比式推論（reasoning by analogy）堆砌內容。
