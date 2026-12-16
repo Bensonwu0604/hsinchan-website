@@ -696,12 +696,12 @@ def _raw_visual(key, image_path):
 
 
 def make_chapter_slide(index, total, title, bullets, icon_key, asset_key, bold_path, reg_path, out_path,
-                       image_path=None, diagram=None):
+                       image_path=None, diagram=None, bullet_icons=None):
     if VIDEO_STYLE == "editorial":
         visual = _raw_visual(asset_key, image_path)
         args = (index, total, title, bullets, bold_path, reg_path, DISPLAY_FONT or bold_path)
         n = diagrams.element_count(diagram)
-        editorial.chapter_slide(*args, out_path, diagram=diagram, visual=visual)
+        editorial.chapter_slide(*args, out_path, diagram=diagram, visual=visual, bullet_icons=bullet_icons)
         if n < 2:
             return None
         # 圖解逐步出現：每個元素一個畫面狀態，由 build_segment 依台詞時間切換
@@ -709,7 +709,8 @@ def make_chapter_slide(index, total, title, bullets, icon_key, asset_key, bold_p
         states = []
         for k in range(1, n + 1):
             sp = out_path.with_name(f"{out_path.stem}_s{k}.png")
-            editorial.chapter_slide(*args, sp, diagram=diagram, visual=visual, reveal=k, n_states=n)
+            editorial.chapter_slide(*args, sp, diagram=diagram, visual=visual, reveal=k, n_states=n,
+                                    bullet_icons=bullet_icons)
             states.append(sp)
         return {"states": states, "transition": REVEAL_TRANSITION.get(diagram.get("type"), "fade"),
                 "labels": [str(l) for l in diagram.get("labels", [])][:n]}
@@ -1322,16 +1323,16 @@ A/B 要交替來回（不是A講完全部再B講全部）。字數都是口語�
   ,
   "concept_beats": [
     {{ "title": "beat標題（12字內）", "icon": "{ICON_ENUM_HINT} 其中一個", "photo": "{PHOTO_ENUM_HINT} 其中一個的代號", "image_prompt": "英文，描述這段要搭配的畫面", "diagram": {{"type":"...","labels":["...","..."],"icons":["...","..."]}},
-       "bullets": ["重點短句1（14-22字，要是讀得通的完整短句，不是關鍵字堆疊）","重點短句2（14-22字）"],
+       "bullets": ["重點短句1（14-22字，要是讀得通的完整短句，不是關鍵字堆疊）","重點短句2（14-22字）"], "bullet_icons": ["圖示1","圖示2"],
        "dialogue": [ {{"speaker":"A","line":"..."}}, {{"speaker":"B","line":"..."}}, ... ] }}  // 總字數約200-230字（約50-56秒）
     // 正好 2 個，對應核心觀念 beat1、beat2
   ],
   "dimensions": [
     {{ "name": "點：本集的具體單機或工站（例：點：一台射出機的料管）", "icon": "{ICON_ENUM_HINT} 其中一個",
        "beats": [
-         {{ "label": "現況與代價", "photo": "素材代號", "image_prompt": "英文畫面描述", "diagram": {{"type":"...","labels":[...],"icons":[...]}}, "bullets": ["...","..."], "dialogue": [...] }},   // 總字數約155-180字（約38-44秒）
-         {{ "label": "第一性原理：質疑與刪除", "photo": "素材代號", "image_prompt": "英文畫面描述", "diagram": {{"type":"...","labels":[...],"icons":[...]}}, "bullets": ["...","..."], "dialogue": [...] }},
-         {{ "label": "欣晨解法：簡化・加速・自動化", "photo": "素材代號", "image_prompt": "英文畫面描述", "diagram": {{"type":"...","labels":[...],"icons":[...]}}, "bullets": ["...","..."], "dialogue": [...] }}
+         {{ "label": "現況與代價", "photo": "素材代號", "image_prompt": "英文畫面描述", "diagram": {{"type":"...","labels":[...],"icons":[...]}}, "bullets": ["...","..."], "bullet_icons": ["...","..."], "dialogue": [...] }},   // 總字數約155-180字（約38-44秒）
+         {{ "label": "第一性原理：質疑與刪除", "photo": "素材代號", "image_prompt": "英文畫面描述", "diagram": {{"type":"...","labels":[...],"icons":[...]}}, "bullets": ["...","..."], "bullet_icons": ["...","..."], "dialogue": [...] }},
+         {{ "label": "欣晨解法：簡化・加速・自動化", "photo": "素材代號", "image_prompt": "英文畫面描述", "diagram": {{"type":"...","labels":[...],"icons":[...]}}, "bullets": ["...","..."], "bullet_icons": ["...","..."], "dialogue": [...] }}
        ] }},
     {{ "name": "線：同一個案例放到整條產線（例：線：從料管到成型的整條射出產線）", "icon": "...", "beats": [ ... 同上 3 個 ... ] }},
     {{ "name": "面：同一個案例放到全廠與供應鏈（例：面：全廠能源與客戶交期）", "icon": "...", "beats": [ ... 同上 3 個 ... ] }}
@@ -1339,7 +1340,7 @@ A/B 要交替來回（不是A講完全部再B講全部）。字數都是口語�
   "reflection_beats": [
     {{ "title": "beat標題（12字內）", "icon": "{ICON_ENUM_HINT} 其中一個", "photo": "素材代號", "image_prompt": "英文畫面描述",
        "diagram": {{"type":"...","labels":[...],"icons":[...]}},
-       "bullets": ["...","..."], "dialogue": [...] }}  // 總字數約200-230字（約50-56秒）
+       "bullets": ["...","..."], "bullet_icons": ["...","..."], "dialogue": [...] }}  // 總字數約200-230字（約50-56秒）
     // 正好 2 個：title 依序為「解決金額預估」「對系統的重大影響」
   ],
   "outro_image_prompt": "英文畫面描述，給結語用的收束畫面",
@@ -1391,6 +1392,9 @@ A/B 要交替來回（不是A講完全部再B講全部）。字數都是口語�
 {DIAGRAM_HINT}
   依內容挑最能讓人一眼看懂的類型：講數量差距（時間、成本、零件數、良率）一定用 bars 並給具體數值；
   講先後步驟或因果用 flow；講回饋改善用 loop；講架構用 layers；講迷思與反轉用 compare。
+  文字也要有圖解：每段的 bullet_icons **必填**，長度與 bullets 相同，每條重點配一個意思最貼切的圖示
+  （例：成本 payments、時間 timer、良率 verified、設備 precision_manufacturing、漏液 water_drop），從同一份清單挑。
+  bullets 裡的關鍵數字（金額、時間、比例、數量）要寫出來，畫面會用紅色粗體標示。
   icons **必填**，長度與 labels 相同，每個從下列圖示名稱挑一個和該標籤意思最貼切的（原文照抄）：
   {", ".join(ICON_CHOICES)}
   標籤規則：每個標籤 4-10 個字、用一般人聽得懂的白話（避免縮寫與術語；非用不可時加上白話，例「OPC UA 共通語言」），
@@ -2982,7 +2986,7 @@ def main():
                 lambda p, beat=beat, idx=chapter_idx, tag=f"01_concept_{j}": make_chapter_slide(
                     idx, total_chapters, beat["title"], beat["bullets"], beat["icon"],
                     beat["photo"], bold_path, reg_path, p, image_path=images.get(tag),
-                    diagram=beat.get("diagram")
+                    diagram=beat.get("diagram"), bullet_icons=beat.get("bullet_icons")
                 ),
                 beat["dialogue"], label=beat["title"],
             )
@@ -2997,7 +3001,7 @@ def main():
                     lambda p, dim=dim, beat=beat, title=title, idx=chapter_idx, tag=f"02_dim{d}_{j}": make_chapter_slide(
                         idx, total_chapters, title, beat["bullets"], dim["icon"],
                         beat["photo"], bold_path, reg_path, p, image_path=images.get(tag),
-                    diagram=beat.get("diagram")
+                    diagram=beat.get("diagram"), bullet_icons=beat.get("bullet_icons")
                     ),
                     beat["dialogue"], label=title,
                 )
@@ -3010,7 +3014,7 @@ def main():
                 lambda p, beat=beat, idx=chapter_idx, tag=f"03_reflect_{j}": make_chapter_slide(
                     idx, total_chapters, beat["title"], beat["bullets"], beat["icon"],
                     beat["photo"], bold_path, reg_path, p, image_path=images.get(tag),
-                    diagram=beat.get("diagram")
+                    diagram=beat.get("diagram"), bullet_icons=beat.get("bullet_icons")
                 ),
                 beat["dialogue"], label=beat["title"],
             )

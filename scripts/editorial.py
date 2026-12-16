@@ -81,6 +81,47 @@ def text_block(draw, xy, text, font, fill, max_w, lh, dry=False):
     return y
 
 
+# 數字與單位（金額、時間、比例、數量）：在文字裡用紅色粗體標出來，一眼看到重點數字
+NUM_RE = re.compile(r"(?:NT\$|US\$|\$)?\d[\d,]*(?:\.\d+)?(?:\s?[–~-]\s?\d[\d,]*(?:\.\d+)?)?"
+                    r"\s?(?:%|％|萬|億|千|百|秒|分鐘|小時|天|週|個月|年|件|台|家|次|倍|°C|℃|mm|μm|ppm|元|片|顆|組|條)*")
+BADGE_BG = (250, 230, 232)
+# 換行時把「數字＋單位」當成一個整體（以前會斷成「1,」「500 萬」）
+_TOKEN = re.compile(NUM_RE.pattern + r"|[A-Za-z][A-Za-z0-9.\-+/%°×]*|\s+|.")
+
+
+def rich_line(draw, xy, line, font, num_font, fill, num_fill=RED):
+    """一行文字逐段畫：數字用紅色粗體，其餘照常"""
+    x, y = xy
+    pos = 0
+    for m in NUM_RE.finditer(line):
+        if m.start() > pos:
+            seg = line[pos:m.start()]
+            draw.text((x, y), seg, font=font, fill=fill)
+            x += draw.textlength(seg, font=font)
+        draw.text((x, y), m.group(0), font=num_font, fill=num_fill)
+        x += draw.textlength(m.group(0), font=num_font)
+        pos = m.end()
+    if pos < len(line):
+        draw.text((x, y), line[pos:], font=font, fill=fill)
+
+
+def rich_block(draw, xy, text, font, num_font, fill, max_w, lh):
+    x, y = xy
+    for line in wrap(draw, text, num_font, max_w):     # 用粗體量寬度，數字變粗也不會超出
+        rich_line(draw, (x, y), line, font, num_font, fill)
+        y += lh
+    return y
+
+
+def icon_badge(draw, cx, cy, r, name, fill=RED, bg=BADGE_BG):
+    """圓形圖示徽章；沒有圖示字型或名稱時畫一個小紅點"""
+    draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=bg)
+    if name and diagrams._ICON_FN is not None:
+        diagrams._ICON_FN(draw, name, cx, cy, r * 0.62, fill)
+    else:
+        draw.ellipse([cx - r * 0.28, cy - r * 0.28, cx + r * 0.28, cy + r * 0.28], fill=fill)
+
+
 def fit(draw, text, path, max_w, max_lines, start, stop):
     """由大到小試字級，回傳能在 max_lines 行內排下的字型"""
     for size in range(start, stop - 1, -2):
@@ -172,25 +213,28 @@ def _conclusion_first(title, tag, problem, conclusion, savings, bold, reg, serif
     h = 52 + n_p * lh_p + (50 + n_c * lh_c if n_c else 0) + (110 if savings else 0)
     y = 140 + max(0, (H - 100 - 140 - h) // 2)
 
-    d.text((M, y), "本集解決", font=f_lab, fill=RED)
-    y = text_block(d, (M, y + 52), problem, f_p, INK, width, lh_p)
+    icon_badge(d, M + 20, y + 20, 22, "warning")
+    d.text((M + 54, y), "本集解決", font=f_lab, fill=RED)
+    y = rich_block(d, (M, y + 52), problem, f_p, f_p, INK, width, lh_p)
     if conclusion:
         y += 30
-        d.text((M, y + 6), "結論", font=f_lab, fill=RED)
+        icon_badge(d, M + 20, y + 26, 22, "lightbulb")
+        d.text((M + 54, y + 6), "結論", font=f_lab, fill=RED)
         y = text_block(d, (M + 160, y), conclusion, f_c, INK, width - 160, lh_c)
     if savings:
         y += 34
-        txt = f"預估可省　{savings}"
+        txt = f"　　預估可省　{savings}"
         bw = d.textlength(txt, font=f_s) + 64
         d.rectangle([M, y, M + bw, y + 76], fill=RED)
         d.text((M + 32, y + 14), txt, font=f_s, fill=WHITE)
+        icon_badge(d, M + 58, y + 38, 24, "savings", fill=RED, bg=WHITE)
     _footer(d, reg)
     img.save(out_path)
 
 
 # ── 章節 ─────────────────────────────────────────────────────────────────
 def chapter_slide(index, total, title, bullets, bold, reg, serif, out_path,
-                  diagram=None, visual=None, reveal=None, n_states=1):
+                  diagram=None, visual=None, reveal=None, n_states=1, bullet_icons=None):
     """visual：(圖片, 種類)，種類為 photo 或 cad；diagram 優先於 visual
 
     reveal＝第幾個動畫狀態（1 起算，共 n_states 個）：圖解只畫前 reveal 個元素，
@@ -256,16 +300,19 @@ def chapter_slide(index, total, title, bullets, bold, reg, serif, out_path,
     for size in range(42, 27, -2):
         f_b = ImageFont.truetype(reg, size)
         lh = int(size * 1.5)
-        need = sum(26 + len(wrap(d, b, f_b, col_w - 40)) * lh for b in bullets)
+        need = sum(26 + len(wrap(d, b, f_b, col_w - 80)) * lh for b in bullets)
         if y + need <= bottom:
             break
     # 版面高度用全部條列量過；動畫狀態只畫出到目前該出現的那幾條，位置不會跳動
     visible = len(bullets) if reveal is None else max(1, round(len(bullets) * reveal / max(n_states, 1)))
-    for b in bullets[:visible]:
+    f_bb = ImageFont.truetype(bold, f_b.size)
+    icons = list(bullet_icons or [])
+    for k, b in enumerate(bullets[:visible]):
         d.line([(M, y + 12), (M + col_w, y + 12)], fill=RULE, width=1)
         y += 26
-        d.rectangle([M, y + lh // 2 - 5, M + 10, y + lh // 2 + 5], fill=RED)
-        y = text_block(d, (M + 34, y), b, f_b, INK, col_w - 40, lh)
+        r = min(26, int(lh * 0.42))
+        icon_badge(d, M + r, y + lh // 2, r, icons[k] if k < len(icons) else None)
+        y = rich_block(d, (M + 2 * r + 22, y), b, f_b, f_bb, INK, col_w - 80, lh)
 
     if show_steps:
         f_st = ImageFont.truetype(bold, 30)

@@ -86,6 +86,18 @@ def _box(draw, x, y, w, h, label, font_path, fill_bg=True, badge=None, icon=None
     draw.text((text_x, cy - (bb[3] - bb[1]) / 2 - bb[1]), label, font=f, fill=WHITE)
 
 
+def _ghost_box(draw, x, y, w, h, badge=None, font_path=None):
+    """還沒講到的方塊：淡色外框＋序號，讓觀眾一開始就看到整體有幾步"""
+    draw.rounded_rectangle([x, y, x + w, y + h], radius=16, outline=DARK_GRAY, width=2)
+    if badge is not None and font_path:
+        br = min(int(h * 0.30), 34)
+        bx, cy = x + 36 + br, y + h / 2
+        draw.ellipse([bx - br, cy - br, bx + br, cy + br], outline=DARK_GRAY, width=2)
+        fb = ImageFont.truetype(font_path, int(br * 0.95))
+        bb = draw.textbbox((0, 0), str(badge), font=fb)
+        draw.text((bx - (bb[2] - bb[0]) / 2, cy - (bb[3] - bb[1]) / 2 - bb[1]), str(badge), font=fb, fill=DARK_GRAY)
+
+
 def _arrow_down(draw, cx, y0, y1, color=None, width=4):
     # 預設色在呼叫時才取：版面主題會在執行期換掉 ACCENT_LT
     color = color or ACCENT_LT
@@ -102,12 +114,18 @@ def _draw_flow(draw, box, labels, font_path, icons=None, reveal=None):
     bh = min((h - gap * (n - 1)) // n, 150)
     total = bh * n + gap * (n - 1)
     cy = y + (h - total) // 2
-    for i, label in enumerate(labels[:shown]):
+    for i, label in enumerate(labels):
         top = cy + i * (bh + gap)
+        if i >= shown:
+            _ghost_box(draw, x, top, w, bh, badge=i + 1, font_path=font_path)
+            if i < n - 1:
+                _arrow_down(draw, x + w // 2, top + bh + 8, top + bh + gap - 8, color=DARK_GRAY, width=2)
+            continue
         ic = icons[i] if icons and i < len(icons) else None
         _box(draw, x, top, w, bh, label, font_path, badge=i + 1, icon=ic)
-        if i < shown - 1:
-            _arrow_down(draw, x + w // 2, top + bh + 8, top + bh + gap - 8)
+        if i < n - 1:
+            _arrow_down(draw, x + w // 2, top + bh + 8, top + bh + gap - 8,
+                        color=None if i < shown - 1 else DARK_GRAY, width=4 if i < shown - 1 else 2)
 
 
 def _draw_loop(draw, box, labels, font_path, icons=None, reveal=None):
@@ -143,6 +161,8 @@ def _draw_loop(draw, box, labels, font_path, icons=None, reveal=None):
             (ex - head * math.cos(ang + 0.5), ey - head * math.sin(ang + 0.5)),
         ], fill=ACCENT_LT)
 
+    for px, py in pts[shown:]:
+        draw.ellipse([px - 72, py - 72, px + 72, py + 72], outline=DARK_GRAY, width=2)
     for (px, py), label in list(zip(pts, labels))[:shown]:
         r = 72
         draw.ellipse([px - r, py - r, px + r, py + r], fill=BOX_FILL, outline=ACCENT_LT, width=3)
@@ -160,6 +180,8 @@ def _draw_layers(draw, box, labels, font_path, icons=None, reveal=None):
     total = bh * n + gap * (n - 1)
     top0 = y + (h - total) // 2
     shown = n if reveal is None else reveal
+    for i in range(shown, n):                     # 還沒講到的層先畫外框
+        _ghost_box(draw, x, top0 + (n - 1 - i) * (bh + gap), w, bh, badge=i + 1, font_path=font_path)
     for i, label in enumerate(labels[:shown]):   # labels[0] 是最底層
         top = top0 + (n - 1 - i) * (bh + gap)
         ic = icons[i] if icons and i < len(icons) else None
@@ -174,6 +196,7 @@ def _draw_compare(draw, box, labels, font_path, icons=None, reveal=None):
 
     _box(draw, x, top_y, w, bh, labels[0], font_path, fill_bg=False)
     if reveal is not None and reveal < 2:
+        _ghost_box(draw, x, top_y + bh + 120, w, bh)
         return
     f = ImageFont.truetype(font_path, 40)
     bb = draw.textbbox((0, 0), "VS", font=f)
@@ -205,6 +228,9 @@ def _draw_bars(draw, box, items, font_path, icons=None, reveal=None):
     f_lab = ImageFont.truetype(font_path, 32)
     f_val = ImageFont.truetype(font_path, 30)
     shown = n if reveal is None else reveal
+    for i in range(shown, n):
+        bar_y = cy + i * (bh + 52 + gap) + 50
+        draw.rounded_rectangle([x, bar_y, x + w, bar_y + bh], radius=8, fill=TRACK)
     for i, ((label, value), num) in enumerate(list(zip(parsed, nums))[:shown]):
         top = cy + i * (bh + 52 + gap)
         draw.text((x, top), label, font=f_lab, fill=WHITE)
