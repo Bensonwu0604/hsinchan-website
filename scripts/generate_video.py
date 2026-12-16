@@ -125,8 +125,8 @@ SPEECH_RATE_PCT = 0           # 本集實際採用的加速百分比，由 main 
 # 放進 HTTP 標頭會直接被拒絕
 AZURE_SPEECH_KEY    = os.environ.get("AZURE_SPEECH_KEY", "").strip()
 AZURE_SPEECH_REGION = os.environ.get("AZURE_SPEECH_REGION", "").strip()
-# 2026-12-15 起主要配音改為 OpenAI gpt-4o-mini-tts（使用者試聽後選定男聲 cedar、女聲 marin），
-# 以語氣指示要求台灣口音、低沉有磁性；Azure 與 edge-tts 改為備援
+# 主要配音：OpenAI gpt-4o-mini-tts。2026-12-16 使用者第二輪試聽後改選男聲 echo、女聲 coral，
+# 語氣改為「自然對談」（上一輪的紀錄片旁白指示聽起來像播音員）；Azure 與 edge-tts 為備援
 TTS_PROVIDER = os.environ.get("TTS_PROVIDER", "openai")
 TTS_MODEL = os.environ.get("TTS_MODEL", "gpt-4o-mini-tts")
 TTS_SPEED = float(os.environ.get("TTS_SPEED", "1.0"))
@@ -135,7 +135,7 @@ _TW_VOICES = {"A": os.environ.get("HOST_A_VOICE", "zh-TW-YunJheNeural"),
 VOICES = {
     "azure":  dict(_TW_VOICES),
     "edge":   dict(_TW_VOICES),
-    "openai": {"A": os.environ.get("OPENAI_VOICE_A", "cedar"), "B": os.environ.get("OPENAI_VOICE_B", "marin")},
+    "openai": {"A": os.environ.get("OPENAI_VOICE_A", "echo"), "B": os.environ.get("OPENAI_VOICE_B", "coral")},
 }
 HOST_VOICES = dict(VOICES[TTS_PROVIDER if TTS_PROVIDER in VOICES else "edge"])
 # preflight 探測後填入，整支影片共用同一個來源
@@ -1816,10 +1816,10 @@ def _tts_azure(text, voice, out_path):
 
 # gpt-4o-mini-tts 可以用文字指示語氣；兩位主持人各自一段
 TTS_STYLE = {
-    "A": ("用台灣口音的華語說話。聲音低沉、溫暖、有磁性，像資深紀錄片旁白，"
-          "語速穩定、咬字清楚，句尾自然收住，不要播音腔，也不要誇張的情緒。"),
-    "B": ("用台灣口音的華語說話。聲音溫暖、清亮、有質感，像專業的節目共同主持人在追問，"
-          "語氣好奇但不浮誇，咬字清楚。"),
+    "A": ("用台灣口音的華語，像兩位工程師在咖啡廳聊天那樣自然地說話。聲音沉穩、溫暖、略帶磁性，"
+          "語調有起伏但不誇張，偶爾放慢強調重點，不要播音腔、不要朗讀感。"),
+    "B": ("用台灣口音的華語，像一位聰明好奇的節目搭檔在自然對話。聲音溫暖清亮，"
+          "追問時語氣真誠，不要播音腔、不要朗讀感。"),
 }
 
 
@@ -2609,7 +2609,7 @@ def preflight_check():
     PROBES = ["第一性原理的作法是，先問這條規格是誰訂的、為什麼，再決定要不要刪掉它。",
               "很多工廠花了三年做智慧製造，問他們哪裡變聰明了，卻答不出來。",
               "先找出一個每天都在做的決策，再決定要量哪一個點。"]
-    LABEL = {"openai": f"OpenAI {TTS_MODEL}（{VOICES['openai']['A']}／{VOICES['openai']['B']}，台灣口音、低沉有磁性）",
+    LABEL = {"openai": f"OpenAI {TTS_MODEL}（{VOICES['openai']['A']}／{VOICES['openai']['B']}，台灣口音、自然對談）",
              "azure": "Azure 語音服務（備援，台灣中文原生語音）",
              "edge": "edge-tts（備援，台灣中文原生語音，非官方端點）"}
     order = ["openai", "azure", "edge"]
