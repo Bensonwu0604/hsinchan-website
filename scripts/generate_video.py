@@ -558,11 +558,11 @@ if VIDEO_STYLE == "editorial":
     editorial.theme_diagrams()
 
 def make_title_slide(topic_title, topic_tag, bold_path, reg_path, out_path, asset_key="ev_line", image_path=None,
-                     problem=None, conclusion=None, savings=None):
+                     problem=None, conclusion=None, savings=None, source=None):
     if VIDEO_STYLE == "editorial":
         return editorial.title_slide(topic_title, topic_tag, problem, bold_path, reg_path,
                                      DISPLAY_FONT or bold_path, out_path,
-                                     conclusion=conclusion, savings=savings)
+                                     conclusion=conclusion, savings=savings, source=source)
     img  = Image.new("RGB", (W, H))
     draw = ImageDraw.Draw(img)
     draw_bg_gradient(img)
@@ -696,12 +696,13 @@ def _raw_visual(key, image_path):
 
 
 def make_chapter_slide(index, total, title, bullets, icon_key, asset_key, bold_path, reg_path, out_path,
-                       image_path=None, diagram=None, bullet_icons=None):
+                       image_path=None, diagram=None, bullet_icons=None, source=None):
     if VIDEO_STYLE == "editorial":
         visual = _raw_visual(asset_key, image_path)
         args = (index, total, title, bullets, bold_path, reg_path, DISPLAY_FONT or bold_path)
         n = diagrams.element_count(diagram)
-        editorial.chapter_slide(*args, out_path, diagram=diagram, visual=visual, bullet_icons=bullet_icons)
+        editorial.chapter_slide(*args, out_path, diagram=diagram, visual=visual, bullet_icons=bullet_icons,
+                                source=source)
         if n < 2:
             return None
         # 圖解逐步出現：每個元素一個畫面狀態，由 build_segment 依台詞時間切換
@@ -710,7 +711,7 @@ def make_chapter_slide(index, total, title, bullets, icon_key, asset_key, bold_p
         for k in range(1, n + 1):
             sp = out_path.with_name(f"{out_path.stem}_s{k}.png")
             editorial.chapter_slide(*args, sp, diagram=diagram, visual=visual, reveal=k, n_states=n,
-                                    bullet_icons=bullet_icons)
+                                    bullet_icons=bullet_icons, source=source)
             states.append(sp)
         return {"states": states, "transition": REVEAL_TRANSITION.get(diagram.get("type"), "fade"),
                 "labels": [str(l) for l in diagram.get("labels", [])][:n]}
@@ -780,9 +781,10 @@ def make_chapter_slide(index, total, title, bullets, icon_key, asset_key, bold_p
     draw_logo_watermark(draw, font_small, right_edge=80 + text_w)
     img.save(out_path)
 
-def make_cta_slide(quote, cta_question, bold_path, reg_path, out_path):
+def make_cta_slide(quote, cta_question, bold_path, reg_path, out_path, sources=None):
     if VIDEO_STYLE == "editorial":
-        return editorial.cta_slide(quote, cta_question, bold_path, reg_path, DISPLAY_FONT or bold_path, out_path)
+        return editorial.cta_slide(quote, cta_question, bold_path, reg_path, DISPLAY_FONT or bold_path, out_path,
+                                   sources=sources)
     img  = Image.new("RGB", (W, H))
     draw = ImageDraw.Draw(img)
     draw_bg_gradient(img)
@@ -857,6 +859,9 @@ def twd(n):
     if n >= 1e4:
         return f"NT${n / 1e4:,.0f} 萬"
     return f"NT${n:,.0f}"
+
+
+TOPIC_SOURCES = []   # 選題時搜尋到的參考報導（已編號），腳本與畫面引用 [n]
 
 
 def pick_trending_topic(date_str):
@@ -985,8 +990,12 @@ sources 至少 2 則、必須是搜尋到的真實內容，其中至少一則是
                  f"觀眾看完必須能帶走：{data['takeaway']}\n"
                  f"所屬產業：{theme}\n智慧製造元素：{element}（本集要說清楚它在這個產業縮短了哪一個決策的資訊距離）\n"
                  f"拆解方向：{data['angle']}")
+        global TOPIC_SOURCES
+        TOPIC_SOURCES = [{"id": i, "title": str(x.get("title", "")).strip(), "publisher": "",
+                          "date": str(x.get("date", "")).strip(), "url": str(x["url"]).strip()}
+                         for i, x in enumerate(srcs[:4], 1)]
         angle += f"\n為什麼是現在：{data.get('why_hot', '')}\n" + \
-                "\n".join(f"參考報導：{x.get('date', '')} {x.get('title', '')} {x['url']}" for x in srcs[:4])
+                "\n".join(f"參考報導 [{x['id']}]：{x['date']} {x['title']} {x['url']}" for x in TOPIC_SOURCES)
         return data["title"].strip(), (data.get("tag") or data["title"])[:8].strip(), angle
     except Exception as e:                              # noqa: BLE001
         print(f"   ⚠️  熱門選題失敗，改用知識圖譜輪播：{str(e)[:150]}")
@@ -1026,6 +1035,101 @@ def get_today_topic():
 ICON_ENUM_HINT = "gear / sensor / chip / heat / data / network / check / warning / cycle / robot / idea / factory"
 PHOTO_ENUM_HINT = " / ".join(f"{k}（{v['desc']}）" for k, v in ASSETS.items())
 DIAGRAM_HINT = "\n".join(f"  * {k}：{v}" for k, v in diagrams.DIAGRAM_TYPES.items())
+
+def _norm_url(u):
+    u = str(u).strip().rstrip("/").replace("http://", "https://", 1)
+    m = re.match(r"(https://)(?:www\.)?([^/]+)(.*)", u)
+    return (m.group(1) + m.group(2).lower() + m.group(3)) if m else u
+
+
+def _search_urls(msg):
+    """這次回應裡搜尋結果出現過的所有網址"""
+    urls = set()
+    for b in getattr(msg, "content", None) or []:
+        if getattr(b, "type", "") != "web_search_tool_result":
+            continue
+        content = getattr(b, "content", None)
+        for r in content if isinstance(content, list) else []:
+            u = getattr(r, "url", None) or (r.get("url") if isinstance(r, dict) else None)
+            if u:
+                urls.add(_norm_url(u))
+    return urls
+
+
+def iter_beats(script):
+    yield from script.get("concept_beats", [])
+    for dim in script.get("dimensions", []):
+        yield from dim.get("beats", [])
+    yield from script.get("reflection_beats", [])
+
+
+def filter_sources(script, msg=None):
+    """只留下真的搜尋到的來源：網址必須出現在選題的參考報導或這次的搜尋結果裡
+
+    畫面上標的出處是觀眾判斷可不可信的依據，模型自己組出來的網址一則都不能上片。
+    """
+    allowed = {_norm_url(x["url"]) for x in TOPIC_SOURCES}
+    if msg is not None:
+        allowed |= _search_urls(msg)
+    kept, dropped, seen = [], [], set()
+    for x in script.get("sources") or []:
+        if not isinstance(x, dict):
+            continue
+        try:
+            i = int(x.get("id"))
+        except (TypeError, ValueError):
+            continue
+        url = str(x.get("url", "")).strip()
+        if i in seen or not url.startswith("http") or _norm_url(url) not in allowed:
+            dropped.append(url or str(x.get("title", "")))
+            continue
+        seen.add(i)
+        kept.append({"id": i, "title": str(x.get("title", "")).strip()[:120],
+                     "publisher": str(x.get("publisher", "")).strip()[:20],
+                     "date": str(x.get("date", "")).strip()[:10], "url": url})
+    # 段落引用了參考報導 [n] 卻沒列進清單：用選題時的資料補上
+    cited = " ".join([str(script.get("hook_source", ""))] + [str(b.get("source", "")) for b in iter_beats(script)])
+    for t in TOPIC_SOURCES:
+        if t["id"] not in seen and f"[{t['id']}]" in cited:
+            kept.append(dict(t))
+            seen.add(t["id"])
+    script["sources"] = sorted(kept, key=lambda x: x["id"])
+    for u in dropped:
+        print(f"   🗑️  刪除查無搜尋紀錄的來源：{u[:90]}")
+    beats = list(iter_beats(script))
+    kinds = [source_label(b.get("source"), script["sources"]) for b in beats]
+    n_ref = sum(k.startswith("資料來源") for k in kinds)
+    n_est = sum(k.startswith("欣晨估算") for k in kinds)
+    print(f"   📚 資料來源 {len(script['sources'])} 則；{len(beats)} 段中 {n_ref} 段引用來源、{n_est} 段標示估算")
+    if TOPIC_SOURCES and not script["sources"]:
+        alert("本集腳本沒有任何可查證的資料來源（全部被刪除或沒有列出），畫面只會標示估算")
+    return script
+
+
+def _src_name(x):
+    """畫面上的來源名稱：媒體名（模型填的，較好認），沒有就用網域；後面接年月"""
+    name = x.get("publisher") or ""
+    if not (1 <= len(name) <= 14):
+        m = re.match(r"https?://(?:www\.)?([^/]+)", x.get("url", ""))
+        name = m.group(1) if m else ""
+    date = x.get("date", "")[:7]
+    return f"{name} {date}".strip()
+
+
+def source_label(src, sources):
+    """把腳本的 source 欄位轉成頁尾文字；無法對應的引用不顯示（寧缺勿錯）"""
+    s = str(src or "").strip()
+    if not s:
+        return ""
+    if s.startswith(("估算", "推算")):
+        body = re.split(r"[：:]", s, 1)[1].strip() if re.search(r"[：:]", s) else ""
+        return f"欣晨估算：{body}" if body else "欣晨估算"
+    by_id = {x["id"]: x for x in sources or []}
+    refs = [by_id[int(n)] for n in dict.fromkeys(re.findall(r"\[(\d+)\]", s)) if int(n) in by_id]
+    if refs:
+        return "資料來源 " + "・".join(f"[{x['id']}] {_src_name(x)}" for x in refs[:3])
+    return ""
+
 
 def extract_script_json(msg):
     """從回應中取出腳本 JSON
@@ -1107,6 +1211,7 @@ def review_script(script, topic_title, topic_angle):
 - sop_steps 仍依質疑→刪除→簡化→加速→自動化排序
 - 欄位長度：problem_statement 14-28 字、conclusion 20-36 字、savings_estimate 30 字以內、
   system_impact 30-50 字、video_title 18-28 字（這幾個欄位會上片頭畫面，太長放不下）
+- sources 與 hook_source、每段的 source 原樣保留，不可新增或捏造來源；改寫後某段數字沒有出處了，就把 source 改成「估算：…」
 - 另加一個頂層欄位 "review_notes"：3-6 條你改了什麼、為什麼（給製作團隊看，不會出現在影片裡）
 - 只輸出 JSON，不要其他文字
 
@@ -1124,6 +1229,7 @@ def review_script(script, topic_title, topic_angle):
             raise ValueError("審稿輸出被截斷")
         revised = json.loads(extract_script_json(msg))
         notes = revised.pop("review_notes", [])
+        revised["sources"] = script.get("sources", [])   # 來源清單已比對過搜尋紀錄，審稿不得更動
         # 片頭短欄位逐欄把關：審稿改得太長或漏掉，就沿用原稿那一欄，不必整份放棄
         for key, lo, hi in (("problem_statement", 8, 40), ("conclusion", 8, 48),
                             ("savings_estimate", 8, 40), ("system_impact", 8, 70), ("video_title", 10, 36)):
@@ -1319,20 +1425,22 @@ A/B 要交替來回（不是A講完全部再B講全部）。字數都是口語�
   "conclusion": "一句話結論：本集的解法（20-36字，例：『測漏方法依漏率決定，先質疑規格、刪掉無效保壓，最後才自動化』）",
   "savings_estimate": "預估可省的金額（30字以內，例：『每家每年約省 NT$800–1,500 萬，約 8 個月回本』），必須與第四幕的估算一致",
   "system_impact": "解決這個關鍵問題對整個系統的重大影響（30-50字）",
+  "hook_source": "片頭問題與金額的出處（寫法見『資料來源』規則，例：[1] 或 估算：每家 1,500 萬 × 120 家）",
+  "sources": [ {{"id": 1, "title": "報導或資料的標題", "publisher": "媒體或機構名稱（12字內）", "date": "YYYY-MM-DD", "url": "https://..."}} ],
   "hook_dialogue": [ {{"speaker":"A","line":"..."}}, {{"speaker":"B","line":"..."}}, ... ]  // 3-4 輪對話，總字數約200-230字（唸出約50-56秒）。第一句就講出 problem_statement 的問題
   ,
   "concept_beats": [
     {{ "title": "beat標題（12字內）", "icon": "{ICON_ENUM_HINT} 其中一個", "photo": "{PHOTO_ENUM_HINT} 其中一個的代號", "image_prompt": "英文，描述這段要搭配的畫面", "diagram": {{"type":"...","labels":["...","..."],"icons":["...","..."]}},
-       "bullets": ["重點短句1（14-22字，要是讀得通的完整短句，不是關鍵字堆疊）","重點短句2（14-22字）"], "bullet_icons": ["圖示1","圖示2"],
+       "bullets": ["重點短句1（14-22字，要是讀得通的完整短句，不是關鍵字堆疊）","重點短句2（14-22字）"], "bullet_icons": ["圖示1","圖示2"], "source": "[1] 或 估算：… 或 原理",
        "dialogue": [ {{"speaker":"A","line":"..."}}, {{"speaker":"B","line":"..."}}, ... ] }}  // 總字數約200-230字（約50-56秒）
     // 正好 2 個，對應核心觀念 beat1、beat2
   ],
   "dimensions": [
     {{ "name": "點：本集的具體單機或工站（例：點：一台射出機的料管）", "icon": "{ICON_ENUM_HINT} 其中一個",
        "beats": [
-         {{ "label": "現況與代價", "photo": "素材代號", "image_prompt": "英文畫面描述", "diagram": {{"type":"...","labels":[...],"icons":[...]}}, "bullets": ["...","..."], "bullet_icons": ["...","..."], "dialogue": [...] }},   // 總字數約155-180字（約38-44秒）
-         {{ "label": "第一性原理：質疑與刪除", "photo": "素材代號", "image_prompt": "英文畫面描述", "diagram": {{"type":"...","labels":[...],"icons":[...]}}, "bullets": ["...","..."], "bullet_icons": ["...","..."], "dialogue": [...] }},
-         {{ "label": "欣晨解法：簡化・加速・自動化", "photo": "素材代號", "image_prompt": "英文畫面描述", "diagram": {{"type":"...","labels":[...],"icons":[...]}}, "bullets": ["...","..."], "bullet_icons": ["...","..."], "dialogue": [...] }}
+         {{ "label": "現況與代價", "photo": "素材代號", "image_prompt": "英文畫面描述", "diagram": {{"type":"...","labels":[...],"icons":[...]}}, "bullets": ["...","..."], "bullet_icons": ["...","..."], "source": "...", "dialogue": [...] }},   // 總字數約155-180字（約38-44秒）
+         {{ "label": "第一性原理：質疑與刪除", "photo": "素材代號", "image_prompt": "英文畫面描述", "diagram": {{"type":"...","labels":[...],"icons":[...]}}, "bullets": ["...","..."], "bullet_icons": ["...","..."], "source": "...", "dialogue": [...] }},
+         {{ "label": "欣晨解法：簡化・加速・自動化", "photo": "素材代號", "image_prompt": "英文畫面描述", "diagram": {{"type":"...","labels":[...],"icons":[...]}}, "bullets": ["...","..."], "bullet_icons": ["...","..."], "source": "...", "dialogue": [...] }}
        ] }},
     {{ "name": "線：同一個案例放到整條產線（例：線：從料管到成型的整條射出產線）", "icon": "...", "beats": [ ... 同上 3 個 ... ] }},
     {{ "name": "面：同一個案例放到全廠與供應鏈（例：面：全廠能源與客戶交期）", "icon": "...", "beats": [ ... 同上 3 個 ... ] }}
@@ -1340,7 +1448,7 @@ A/B 要交替來回（不是A講完全部再B講全部）。字數都是口語�
   "reflection_beats": [
     {{ "title": "beat標題（12字內）", "icon": "{ICON_ENUM_HINT} 其中一個", "photo": "素材代號", "image_prompt": "英文畫面描述",
        "diagram": {{"type":"...","labels":[...],"icons":[...]}},
-       "bullets": ["...","..."], "bullet_icons": ["...","..."], "dialogue": [...] }}  // 總字數約200-230字（約50-56秒）
+       "bullets": ["...","..."], "bullet_icons": ["...","..."], "source": "...", "dialogue": [...] }}  // 總字數約200-230字（約50-56秒）
     // 正好 2 個：title 依序為「解決金額預估」「對系統的重大影響」
   ],
   "outro_image_prompt": "英文畫面描述，給結語用的收束畫面",
@@ -1400,6 +1508,16 @@ A/B 要交替來回（不是A講完全部再B講全部）。字數都是口語�
   標籤規則：每個標籤 4-10 個字、用一般人聽得懂的白話（避免縮寫與術語；非用不可時加上白話，例「OPC UA 共通語言」），
   是名詞或動作短語，不要寫整句話；bars 類型的每個標籤寫成「名稱|數值」，例如 "傳統沖壓焊接|70 個零件"。
   圖解必須和該段 bullets 與台詞講的是同一件事，不要另起爐灶。
+- 資料來源（觀眾判斷可不可信的依據，畫面每一頁的頁尾都會標出處，片尾列出完整清單）：
+  * sources：本集實際引用到的資料。角度提示裡的「參考報導 [n]」有用到就照原編號列入；
+    你自己搜尋到並引用的資料接著往下編號。url 必須是搜尋結果裡真的出現過的網址，原文照抄，不可自己組；
+    沒有搜尋到的資料不可列入（系統會比對搜尋紀錄，對不上的整則刪除，引用它的段落就沒有出處）
+  * 每段的 source 寫這段 bullets 與台詞裡數字的出處，三種寫法擇一：
+    「[2]」或「[1][3]」＝來自 sources 的編號；
+    「估算：每家 1,500 萬 × 120 家」＝自己推算的，冒號後寫估算式（30 字內）；
+    「原理」＝這段只講物理或流程原理、沒有引用外部數字
+  * hook_source 寫法相同，標的是片頭的問題與金額
+  * 台詞引用外部數據時，自然帶出是誰說的（「根據經濟部的統計」），不要唸網址或編號
 - key_points / sop_steps / benefits 是影片說明欄的骨幹，要能**脫離影片獨立閱讀**，
   讓沒看完影片的人光讀說明也學得到東西（說明欄會被搜尋索引，是引流的關鍵）：
   * key_points：5-10 條本集重點。每條 20-40 字，是完整的陳述句，要帶具體的量級或條件，
@@ -1452,7 +1570,7 @@ A/B 要交替來回（不是A講完全部再B講全部）。字數都是口語�
         try:
             script = json.loads(raw)
             validate_script(script)
-            return script
+            return filter_sources(script, msg)
         except (json.JSONDecodeError, ValueError) as e:
             last_err = e
             print(f"   ⚠️  腳本生成第 {attempt}/{SCRIPT_RETRIES} 次不合格：{e}")
@@ -2712,6 +2830,11 @@ def build_description(script, chapters):
     if script.get("benefits"):
         parts.append("【執行效益】" + NL + NL.join(f"・{b}" for b in script["benefits"]))
 
+    if script.get("sources"):
+        parts.append("【📚 資料來源】" + NL + NL.join(
+            f"[{x['id']}] {x.get('title', '')}（{'，'.join(v for v in (x.get('publisher'), x.get('date')) if v)}）{NL}{x['url']}"
+            for x in script["sources"]) + NL + "（標示「欣晨估算」的數字為節目依公開資料推算的量級，非保證值）")
+
     if chapters:
         # YouTube 章節規則：第一章必須是 0:00，且至少三章
         parts.append("【章節】" + NL + NL.join(
@@ -2974,7 +3097,8 @@ def main():
                                        image_path=images.get("00_hook"),
                                        problem=script.get("problem_statement"),
                                        conclusion=script.get("conclusion"),
-                                       savings=script.get("savings_estimate")),
+                                       savings=script.get("savings_estimate"),
+                                       source=source_label(script.get("hook_source"), script.get("sources"))),
             script["hook_dialogue"], label="開場",
         )
 
@@ -2986,7 +3110,8 @@ def main():
                 lambda p, beat=beat, idx=chapter_idx, tag=f"01_concept_{j}": make_chapter_slide(
                     idx, total_chapters, beat["title"], beat["bullets"], beat["icon"],
                     beat["photo"], bold_path, reg_path, p, image_path=images.get(tag),
-                    diagram=beat.get("diagram"), bullet_icons=beat.get("bullet_icons")
+                    diagram=beat.get("diagram"), bullet_icons=beat.get("bullet_icons"),
+                    source=source_label(beat.get("source"), script.get("sources"))
                 ),
                 beat["dialogue"], label=beat["title"],
             )
@@ -3001,7 +3126,8 @@ def main():
                     lambda p, dim=dim, beat=beat, title=title, idx=chapter_idx, tag=f"02_dim{d}_{j}": make_chapter_slide(
                         idx, total_chapters, title, beat["bullets"], dim["icon"],
                         beat["photo"], bold_path, reg_path, p, image_path=images.get(tag),
-                    diagram=beat.get("diagram"), bullet_icons=beat.get("bullet_icons")
+                    diagram=beat.get("diagram"), bullet_icons=beat.get("bullet_icons"),
+                    source=source_label(beat.get("source"), script.get("sources"))
                     ),
                     beat["dialogue"], label=title,
                 )
@@ -3014,7 +3140,8 @@ def main():
                 lambda p, beat=beat, idx=chapter_idx, tag=f"03_reflect_{j}": make_chapter_slide(
                     idx, total_chapters, beat["title"], beat["bullets"], beat["icon"],
                     beat["photo"], bold_path, reg_path, p, image_path=images.get(tag),
-                    diagram=beat.get("diagram"), bullet_icons=beat.get("bullet_icons")
+                    diagram=beat.get("diagram"), bullet_icons=beat.get("bullet_icons"),
+                    source=source_label(beat.get("source"), script.get("sources"))
                 ),
                 beat["dialogue"], label=beat["title"],
             )
@@ -3023,7 +3150,8 @@ def main():
         build_segment(
             "99_outro",
             lambda p: make_cta_slide(
-                script["outro_quote"], script["outro_cta_question"], bold_path, reg_path, p
+                script["outro_quote"], script["outro_cta_question"], bold_path, reg_path, p,
+                sources=[f"[{x['id']}] {_src_name(x)}　{x.get('title', '')}" for x in script.get("sources") or []]
             ),
             script["outro_dialogue"], label="結語",
         )
@@ -3152,6 +3280,7 @@ def main():
                 "conclusion": script.get("conclusion", ""),
                 "savings": script.get("savings_estimate", ""),
                 "impact": script.get("system_impact", ""),
+                "sources": script.get("sources", []),
                 "key_points": script.get("key_points", []),
                 "sop_steps": script.get("sop_steps", []),
                 "benefits": script.get("benefits", []),

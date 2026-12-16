@@ -142,12 +142,30 @@ def _header(d, bold, right=""):
     d.line([(M, 118), (W - M, 118)], fill=INK, width=2)
 
 
-def _footer(d, reg, progress=None):
+def _ellipsize(d, text, font, max_w):
+    if d.textlength(text, font=font) <= max_w:
+        return text
+    while text and d.textlength(text + "…", font=font) > max_w:
+        text = text[:-1]
+    return text + "…"
+
+
+def _footer(d, reg, progress=None, source=None):
     y = H - 100
     d.line([(M, y), (W - M, y)], fill=RULE, width=2)
     if progress is not None:
         d.line([(M, y), (M + int((W - 2 * M) * progress), y)], fill=RED, width=4)
-    d.text((M, y + 18), BRAND, font=ImageFont.truetype(reg, 24), fill=MUTED)
+    f = ImageFont.truetype(reg, 24)
+    d.text((M, y + 18), BRAND, font=f, fill=MUTED)
+    if source:
+        # 這一頁數字的出處，靠右放在頁尾：引用來源或欣晨估算
+        txt = _ellipsize(d, source, f, W - 2 * M - d.textlength(BRAND, font=f) - 80)
+        x = W - M - d.textlength(txt, font=f)
+        head = txt[:4] if txt[:4] in ("資料來源", "欣晨估算") else ""   # 開頭四字用紅色，一眼看出這是出處
+        if head:
+            d.text((x, y + 18), head, font=f, fill=RED)
+            x += d.textlength(head, font=f)
+        d.text((x, y + 18), txt[len(head):], font=f, fill=SOFT)
 
 
 def _paste_cover(img, src, box):
@@ -168,9 +186,9 @@ def _paste_contain(img, src_rgba, box):
 
 
 # ── 片頭 ─────────────────────────────────────────────────────────────────
-def title_slide(title, tag, problem, bold, reg, serif, out_path, conclusion=None, savings=None):
+def title_slide(title, tag, problem, bold, reg, serif, out_path, conclusion=None, savings=None, source=None):
     if problem and (conclusion or savings):
-        return _conclusion_first(title, tag, problem, conclusion, savings, bold, reg, serif, out_path)
+        return _conclusion_first(title, tag, problem, conclusion, savings, bold, reg, serif, out_path, source)
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
     _header(d, bold, f"#{tag}" if tag else "")
@@ -196,7 +214,7 @@ def title_slide(title, tag, problem, bold, reg, serif, out_path, conclusion=None
     img.save(out_path)
 
 
-def _conclusion_first(title, tag, problem, conclusion, savings, bold, reg, serif, out_path):
+def _conclusion_first(title, tag, problem, conclusion, savings, bold, reg, serif, out_path, source=None):
     """結論先說的片頭：問題（多少錢）→ 一句話解法 → 預估可省多少"""
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
@@ -228,13 +246,13 @@ def _conclusion_first(title, tag, problem, conclusion, savings, bold, reg, serif
         d.rectangle([M, y, M + bw, y + 76], fill=RED)
         d.text((M + 32, y + 14), txt, font=f_s, fill=WHITE)
         icon_badge(d, M + 58, y + 38, 24, "savings", fill=RED, bg=WHITE)
-    _footer(d, reg)
+    _footer(d, reg, source=source)
     img.save(out_path)
 
 
 # ── 章節 ─────────────────────────────────────────────────────────────────
 def chapter_slide(index, total, title, bullets, bold, reg, serif, out_path,
-                  diagram=None, visual=None, reveal=None, n_states=1, bullet_icons=None):
+                  diagram=None, visual=None, reveal=None, n_states=1, bullet_icons=None, source=None):
     """visual：(圖片, 種類)，種類為 photo 或 cad；diagram 優先於 visual
 
     reveal＝第幾個動畫狀態（1 起算，共 n_states 個）：圖解只畫前 reveal 個元素，
@@ -324,33 +342,57 @@ def chapter_slide(index, total, title, bullets, bold, reg, serif, out_path,
                 d.line([(x, H - 100 - 26), (x + d.textlength(s, font=f_st), H - 100 - 26)], fill=RED, width=3)
             x += d.textlength(s, font=f_st) + 34
 
-    _footer(d, reg, progress=index / max(total, 1))
+    _footer(d, reg, progress=index / max(total, 1), source=source)
     img.save(out_path)
 
 
 # ── 結語 ─────────────────────────────────────────────────────────────────
-def cta_slide(quote, cta_question, bold, reg, serif, out_path):
+def cta_slide(quote, cta_question, bold, reg, serif, out_path, sources=None):
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
     _header(d, bold, "THANK YOU")
 
+    # 本集資料來源：最多列 4 則，其餘看說明欄
+    srcs = [s for s in (sources or []) if s]
+    shown = srcs[:4]
+    f_src = ImageFont.truetype(reg, 26)
+    lh_src = 40
+    src_h = (44 + 56 + len(shown) * lh_src) if shown else 0
+
+    box_h = 170
+    box_y = H - 100 - 36 - box_h
     q = f"「{quote}」"
-    f_q = fit(d, q, serif, 1500, 3, 70, 50)
-    lh_q = int(f_q.size * 1.32)
     f_cta = ImageFont.truetype(reg, 38)
-    y = 190
+    for start in (70, 62, 54, 48, 44):                  # 來源多時金句字級往下縮，聯絡資訊位置不動
+        f_q = fit(d, q, serif, 1500, 3, start, 40)
+        lh_q = int(f_q.size * 1.32)
+        need = 62 + len(wrap(d, q, f_q, 1500)) * lh_q + 20 + len(wrap(d, cta_question, f_cta, 1500)) * 56
+        if 180 + need + src_h <= box_y - 24:
+            break
+    y = 180
     d.text((M, y), "本集一句話", font=ImageFont.truetype(bold, 34), fill=RED)
     y = text_block(d, (M, y + 62), q, f_q, INK, 1500, lh_q) + 20
     y = text_block(d, (M, y), cta_question, f_cta, SOFT, 1500, 56)
 
-    box_y = max(y + 50, H - 100 - 40 - 200)
-    d.rectangle([M, box_y, W - M, box_y + 200], fill=CARD)
+    if shown:
+        y += 44
+        f_lab = ImageFont.truetype(bold, 28)
+        d.text((M, y), "本集資料來源", font=f_lab, fill=RED)
+        more = f"共 {len(srcs)} 則・完整連結見影片說明欄" if len(srcs) > len(shown) else "完整連結見影片說明欄"
+        d.text((M + d.textlength("本集資料來源", font=f_lab) + 28, y + 2), more, font=f_src, fill=MUTED)
+        y += 56
+        for s in shown:
+            d.text((M, y), _ellipsize(d, s, f_src, W - 2 * M), font=f_src, fill=SOFT)
+            y += lh_src
+
+    box_y = max(y + 24, box_y)
+    d.rectangle([M, box_y, W - M, box_y + box_h], fill=CARD)
     f_i = ImageFont.truetype(bold, 36)
     f_s = ImageFont.truetype(reg, 30)
-    d.text((M + 40, box_y + 36), "www.hsinchan.com", font=f_i, fill=INK)
-    d.text((M + 40, box_y + 96), "03-381-4497　｜　hc3814497@gmail.com", font=f_s, fill=SOFT)
-    d.text((M + 40, box_y + 146), "欣晨工業有限公司　台灣桃園 · 1996 年創立", font=f_s, fill=MUTED)
-    d.text((W - M - 40 - d.textlength("每 10 天一集", font=f_i), box_y + 36), "每 10 天一集", font=f_i, fill=RED)
+    d.text((M + 40, box_y + 28), "www.hsinchan.com", font=f_i, fill=INK)
+    d.text((M + 40, box_y + 80), "03-381-4497　｜　hc3814497@gmail.com", font=f_s, fill=SOFT)
+    d.text((M + 40, box_y + 124), "欣晨工業有限公司　台灣桃園 · 1996 年創立", font=f_s, fill=MUTED)
+    d.text((W - M - 40 - d.textlength("每 10 天一集", font=f_i), box_y + 28), "每 10 天一集", font=f_i, fill=RED)
     _footer(d, reg)
     img.save(out_path)
 

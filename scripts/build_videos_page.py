@@ -159,6 +159,10 @@ def video_object(ep):
     # 逐字稿：VideoObject 的標準欄位，搜尋引擎與 LLM 不必看影片也能讀到整集內容
     if ep.get("transcript"):
         vo["transcript"] = transcript_text(ep)
+    # 引用來源：讓搜尋引擎與 LLM 知道本集數字的依據
+    if ep.get("sources"):
+        vo["citation"] = [{"@type": "CreativeWork", "name": x.get("title") or x["url"], "url": x["url"]}
+                          for x in ep["sources"] if str(x.get("url", "")).startswith("http")]
     return vo
 
 
@@ -348,6 +352,16 @@ def build_episode(db, ep, header, footer, prev_ep, next_ep):
             f'<span class="ep-chapters__time">{mmss(t)}</span>{e(label)}</a></li>'
             for label, t in ep["chapters"])
         blocks.append(section("chapters", "CHAPTERS", "ep_chapters", "章節",
+                              f'        <ol class="ep-chapters" role="list" data-reveal>\n{items}\n        </ol>', alt))
+        alt = not alt
+    srcs = [x for x in ep.get("sources") or [] if str(x.get("url", "")).startswith("http")]
+    if srcs:
+        items = "\n".join(
+            f'          <li><a href="{e(x["url"])}" target="_blank" rel="noopener nofollow">'
+            f'<span class="ep-chapters__time">[{int(x["id"])}]</span>'
+            f'{e(x.get("title") or x["url"])}{e("（" + "，".join(v for v in (x.get("publisher"), x.get("date")) if v) + "）") if (x.get("publisher") or x.get("date")) else ""}</a></li>'
+            for x in srcs)
+        blocks.append(section("sources", "SOURCES", "ep_sources", "資料來源",
                               f'        <ol class="ep-chapters" role="list" data-reveal>\n{items}\n        </ol>', alt))
         alt = not alt
     if ep.get("transcript"):
