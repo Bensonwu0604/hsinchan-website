@@ -5,8 +5,33 @@
   <link href="https://www.hsinchan.com/videos.html"/>
   <link rel="self" href="https://www.hsinchan.com/feed.xml"/>
   <id>https://www.hsinchan.com/videos.html</id>
-  <updated>2026-12-09T10:00:00+08:00</updated>
+  <updated>2026-12-16T10:00:00+08:00</updated>
   <author><name>欣晨工業有限公司 Hsin-Chan Industrial</name><uri>https://www.hsinchan.com/</uri></author>
+  <entry>
+    <title>舊機台聯網先別買平台：從決策倒推感測點，砍掉白花的整合費</title>
+    <link href="https://www.hsinchan.com/video-EQmqo1mamUQ.html"/>
+    <id>https://www.hsinchan.com/video-EQmqo1mamUQ.html</id>
+    <published>2026-12-16T10:00:00+08:00</published>
+    <updated>2026-12-16T10:00:00+08:00</updated>
+    <summary>全廠聯網之後，最貴的往往不是感測器，而是那些量到了卻沒人用的數據。
+
+這一集我們把工業通訊閘道器和工業感測器放在一起拆成本：感測器讓資訊存在，閘道器讓資訊抵達決策者面前，少了任何一端，前面的投資都等於零。我們從產線設計、數據整合到備品庫存，逐一分辨哪些錢是物理上非花不可，哪些只是歷史習慣。
+
+你會帶走一個能直接用在現場的問題：「這個量測點，服務的是哪一個決策？決策者叫什麼名字？」答不出來的點，就是第一個該刪的成本。我們也會說明，為什麼自動化一定要放在最後一步。
+
+這些觀點來自欣晨工業 30 年精密製造與熱電偶實作的現場視角：量測端準不準，決定了後面整條資訊鏈有沒有意義。
+
+你的工廠裡，有沒有哪</summary>
+    <content type="html">&lt;p&gt;全廠聯網之後，最貴的往往不是感測器，而是那些量到了卻沒人用的數據。
+
+這一集我們把工業通訊閘道器和工業感測器放在一起拆成本：感測器讓資訊存在，閘道器讓資訊抵達決策者面前，少了任何一端，前面的投資都等於零。我們從產線設計、數據整合到備品庫存，逐一分辨哪些錢是物理上非花不可，哪些只是歷史習慣。
+
+你會帶走一個能直接用在現場的問題：「這個量測點，服務的是哪一個決策？決策者叫什麼名字？」答不出來的點，就是第一個該刪的成本。我們也會說明，為什麼自動化一定要放在最後一步。
+
+這些觀點來自欣晨工業 30 年精密製造與熱電偶實作的現場視角：量測端準不準，決定了後面整條資訊鏈有沒有意義。
+
+你的工廠裡，有沒有哪個量測點說不出是為了哪個決策而裝的？歡迎留言分享，我們一起拆。&lt;/p&gt;&lt;ol&gt;&lt;li&gt;智慧製造的定義：讓決策所需的資訊，在決策發生的地點與時刻就位，與設備數量無關。&lt;/li&gt;&lt;li&gt;感測器讓資訊存在，閘道器讓資訊抵達決策者；缺任何一端，另一端的投資價值都歸零。&lt;/li&gt;&lt;li&gt;學術研究彙整顧問調查指出，約七成五 IIoT 專案卡在試點逾一年，約三成超過兩年。&lt;/li&gt;&lt;li&gt;感測元件只是小錢：無線振動點約台幣數千到一萬多，佈線、整合與長期維護才是大宗。&lt;/li&gt;&lt;li&gt;最便宜的感測器是 PLC 裡早已存在的那顆，先用閘道器讀出既有訊號，看不到處才補裝。&lt;/li&gt;&lt;li&gt;點對點整合是相乘：十台機台、五個系統要五十條介面；發布訂閱架構只需十五個連接。&lt;/li&gt;&lt;li&gt;依決策反應時間分流：秒級判斷放閘道器邊緣端，小時級的排程分析才上傳雲端。&lt;/li&gt;&lt;li&gt;安全庫存是為「不知道零件狀態」付的錢；預警提前量大於交期時，庫存即可明顯下降。&lt;/li&gt;&lt;li&gt;高混少量、老闆天天巡場的小廠，資訊與決策距離本來就短，全面聯網可能回收不了。&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;&lt;a href=&quot;https://www.youtube.com/watch?v=EQmqo1mamUQ&quot;&gt;YouTube&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>工業機器人該不該上TSN？用速度×時間抖動一道算式判斷</title>
     <link href="https://www.hsinchan.com/video-IkXRHYEPh2s.html"/>

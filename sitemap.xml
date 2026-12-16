@@ -675,6 +675,30 @@
   </url>
   <!-- I18N-PAGES:END -->
   <url>
+    <loc>https://www.hsinchan.com/video-EQmqo1mamUQ.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/EQmqo1mamUQ/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>舊機台聯網先別買平台：從決策倒推感測點，砍掉白花的整合費</video:title>
+      <video:description>全廠聯網之後，最貴的往往不是感測器，而是那些量到了卻沒人用的數據。
+
+這一集我們把工業通訊閘道器和工業感測器放在一起拆成本：感測器讓資訊存在，閘道器讓資訊抵達決策者面前，少了任何一端，前面的投資都等於零。我們從產線設計、數據整合到備品庫存，逐一分辨哪些錢是物理上非花不可，哪些只是歷史習慣。
+
+你會帶走一個能直接用在現場的問題：「這個量測點，服務的是哪一個決策？決策者叫什麼名字？」答不出來的點，就是第一個該刪的成本。我們也會說明，為什麼自動化一定要放在最後一步。
+
+這些觀點來自欣晨工業 30 年精密製造與熱電偶實作的現場視角：量測端準不準，決定了後面整條資訊鏈有沒有意義。
+
+你的工廠裡，有沒有哪個量測點說不出是為了哪個決策而裝的？歡迎留言分享，我們一起拆。</video:description>
+      <video:player_loc>https://www.youtube.com/embed/EQmqo1mamUQ</video:player_loc>
+      <video:duration>764</video:duration>
+      <video:publication_date>2026-12-16T10:30:00+08:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:uploader info="https://www.youtube.com/channel/UC4AcgKzO2uL9CyxEfzv3hMQ">欣晨工業有限公司</video:uploader>
+    </video:video>
+  </url>
+  <url>
     <loc>https://www.hsinchan.com/video-IkXRHYEPh2s.html</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
