@@ -51,19 +51,29 @@ def azure_tts(voice, text, path, style=None):
     path.write_bytes(r.content)
 
 
+# 第二輪（2026-12-16 使用者要換聲音）：上一輪的「紀錄片旁白、有磁性」指示可能讓聲音像播音員，
+# 這輪同時試「自然對談」語氣，並換成其他聲線
+TALK_M = ("用台灣口音的華語，像兩位工程師在咖啡廳聊天那樣自然地說話。聲音沉穩、溫暖、略帶磁性，"
+          "語調有起伏但不誇張，偶爾放慢強調重點，不要播音腔、不要朗讀感。")
+TALK_F = ("用台灣口音的華語，像一位聰明好奇的節目搭檔在自然對話。聲音溫暖清亮，"
+          "追問時語氣真誠，不要播音腔、不要朗讀感。")
+
 JOBS = [
     # 男聲（主持人 A）
-    ("M1_openai_cedar", lambda p: openai_tts("gpt-4o-mini-tts", "cedar", MALE, p, STYLE_M)),
-    ("M2_openai_onyx", lambda p: openai_tts("gpt-4o-mini-tts", "onyx", MALE, p, STYLE_M)),
-    ("M3_openai_ash", lambda p: openai_tts("gpt-4o-mini-tts", "ash", MALE, p, STYLE_M)),
-    ("M4_openai_verse", lambda p: openai_tts("gpt-4o-mini-tts", "verse", MALE, p, STYLE_M)),
-    ("M0_目前備援_tts1hd_onyx", lambda p: openai_tts("tts-1-hd", "onyx", MALE, p)),
-    ("M5_azure_雲哲", lambda p: azure_tts("zh-TW-YunJheNeural", MALE, p)),
+    ("M1_ash_對談", lambda p: openai_tts("gpt-4o-mini-tts", "ash", MALE, p, TALK_M)),
+    ("M2_onyx_對談", lambda p: openai_tts("gpt-4o-mini-tts", "onyx", MALE, p, TALK_M)),
+    ("M3_echo_對談", lambda p: openai_tts("gpt-4o-mini-tts", "echo", MALE, p, TALK_M)),
+    ("M4_ballad_對談", lambda p: openai_tts("gpt-4o-mini-tts", "ballad", MALE, p, TALK_M)),
+    ("M5_verse_對談", lambda p: openai_tts("gpt-4o-mini-tts", "verse", MALE, p, TALK_M)),
+    ("M6_cedar_對談", lambda p: openai_tts("gpt-4o-mini-tts", "cedar", MALE, p, TALK_M)),
+    ("M0_目前_cedar_旁白", lambda p: openai_tts("gpt-4o-mini-tts", "cedar", MALE, p, STYLE_M)),
     # 女聲（主持人 B）
-    ("F1_openai_marin", lambda p: openai_tts("gpt-4o-mini-tts", "marin", FEMALE, p, STYLE_F)),
-    ("F2_openai_coral", lambda p: openai_tts("gpt-4o-mini-tts", "coral", FEMALE, p, STYLE_F)),
-    ("F3_openai_sage", lambda p: openai_tts("gpt-4o-mini-tts", "sage", FEMALE, p, STYLE_F)),
-    ("F4_azure_曉臻", lambda p: azure_tts("zh-TW-HsiaoChenNeural", FEMALE, p)),
+    ("F1_coral_對談", lambda p: openai_tts("gpt-4o-mini-tts", "coral", FEMALE, p, TALK_F)),
+    ("F2_nova_對談", lambda p: openai_tts("gpt-4o-mini-tts", "nova", FEMALE, p, TALK_F)),
+    ("F3_shimmer_對談", lambda p: openai_tts("gpt-4o-mini-tts", "shimmer", FEMALE, p, TALK_F)),
+    ("F4_sage_對談", lambda p: openai_tts("gpt-4o-mini-tts", "sage", FEMALE, p, TALK_F)),
+    ("F5_marin_對談", lambda p: openai_tts("gpt-4o-mini-tts", "marin", FEMALE, p, TALK_F)),
+    ("F0_目前_marin_主持", lambda p: openai_tts("gpt-4o-mini-tts", "marin", FEMALE, p, STYLE_F)),
 ]
 
 for name, fn in JOBS:
