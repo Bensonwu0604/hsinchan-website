@@ -37,7 +37,7 @@ const i18n = (() => {
 
   // 翻譯表（i18n.js，約 120 KB）只在需要就地換字時才載入。
   // 版本號由 scripts/build_i18n_pages.py 依檔案內容填入。
-  const I18N_SRC = '/i18n.js?v=948d79c586';
+  const I18N_SRC = '/i18n.js?v=2ef4d4774e';
   let swapped = false;     // 畫面文字是否已被換成別的語言
   let loading = null;
 

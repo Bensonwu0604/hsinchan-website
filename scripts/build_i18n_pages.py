@@ -34,7 +34,7 @@ SITE_SHORT = {"en": "Hsin-Chan Industrial", "ja": "欣晨工業"}
 PAGES = ["index.html", "about.html", "products.html", "services.html",
          "product-heater.html", "product-thermocouple.html", "product-integrated-barrel.html",
          "product-sic-tube.html", "product-refractory.html", "product-graphite-tube.html",
-         "guide-thermocouple.html",
+         "guide-thermocouple.html", "guide-heater.html", "guide-barrel.html",
          "service-digital-twin.html", "service-robot-integration.html",
          "service-custom-automation.html", "service-machine-vision.html",
          "service-fixture-design.html", "service-smart-upgrade.html", "service-nano-bubble.html",

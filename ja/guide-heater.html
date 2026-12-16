@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="欣晨工業 Hsin-Chan Industrial">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#2B4B6B">
+  <meta name="description" content="ヒーター選定は3つの質問から始まります。何を加熱するか（バレル外周、金型内部、炉内空間、溶湯）、何度まで何分で上げるか、現場の電圧は何Vか。加熱対象が種類を、昇温速度が電力を、電圧が素子仕様と結線を決めます。本ガイドは欣晨工業の30年の現場経験をもとに、種類の対照表、電力の計算式と計算例、よくある焼損原因、よくある質問をまとめたものです。">
+  <meta name="author" content="欣晨工業有限公司">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://www.hsinchan.com/ja/guide-heater.html">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://www.hsinchan.com/llms.txt">
+  <meta property="og:title" content="工業用ヒーター選定ガイド：種類・電力計算・焼損原因｜欣晨工業">
+  <meta property="og:description" content="ヒーター選定は3つの質問から始まります。何を加熱するか（バレル外周、金型内部、炉内空間、溶湯）、何度まで何分で上げるか、現場の電圧は何Vか。加熱対象が種類を、昇温速度が電力を、電圧が素子仕様と結線を決めます。本ガイドは欣晨工業の30年の現場経験をもとに、種類の対照表、電力の計算式と計算例、よくある焼損原因、よくある質問をまとめたものです。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.hsinchan.com/ja/guide-heater.html">
+  <meta property="og:site_name" content="欣晨工業 Hsin-Chan Industrial">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://www.hsinchan.com/Logo.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="工業用ヒーター選定ガイド：種類・電力計算・焼損原因｜欣晨工業">
+  <meta name="twitter:description" content="ヒーター選定は3つの質問から始まります。何を加熱するか（バレル外周、金型内部、炉内空間、溶湯）、何度まで何分で上げるか、現場の電圧は何Vか。加熱対象が種類を、昇温速度が電力を、電圧が素子仕様と結線を決めます。本ガイドは欣晨工業の30年の現場経験をもとに、種類の対照表、電力の計算式と計算例、よくある焼損原因、よくある質問をまとめたものです。">
+  <meta name="twitter:image" content="https://www.hsinchan.com/Logo.jpg">
+  <title>工業用ヒーター選定ガイド：種類・電力計算・焼損原因｜欣晨工業</title>
+  <link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/guide-heater.html">
+  <link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/guide-heater.html">
+  <link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/guide-heater.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/guide-heater.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://www.hsinchan.com/guide-heater.html#article",
+        "headline": "工業用ヒーター選定ガイド：種類・電力計算・焼損原因",
+        "description": "ヒーター選定は3つの質問から始まります。何を加熱するか（バレル外周、金型内部、炉内空間、溶湯）、何度まで何分で上げるか、現場の電圧は何Vか。加熱対象が種類を、昇温速度が電力を、電圧が素子仕様と結線を決めます。本ガイドは欣晨工業の30年の現場経験をもとに、種類の対照表、電力の計算式と計算例、よくある焼損原因、よくある質問をまとめたものです。",
+        "inLanguage": "ja",
+        "datePublished": "2026-12-16",
+        "dateModified": "2026-12-16",
+        "author": {
+          "@type": "Organization",
+          "name": "欣晨工業 Hsin-Chan Industrial",
+          "url": "https://www.hsinchan.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "欣晨工業 Hsin-Chan Industrial",
+          "url": "https://www.hsinchan.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.hsinchan.com/Logo.jpg"
+          }
+        },
+        "mainEntityOfPage": "https://www.hsinchan.com/guide-heater.html",
+        "about": [
+          {
+            "@id": "https://www.hsinchan.com/product-heater.html#product"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.hsinchan.com/guide-heater.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "射出成形機のバンドヒーターの電力はどう選びますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "バレル重量、目標温度、希望昇温時間から「質量×比熱×昇温幅÷時間×1.2〜1.5」で総電力を見積もり、各ゾーンの長さに応じて配分します。既存機の交換では、元の各ゾーンの電力を踏襲するのが最も簡単です。昇温が遅い、または特定ゾーンが常にフル出力の場合は、エンジニアに再計算を依頼してください。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "220Vのヒーターを380Vにつないでもよいですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "いいえ。電力は電圧の2乗に比例するため、220V仕様を380Vにつなぐと定格の約3倍になり、発熱線は短時間で過熱・断線し、安全上も危険です。現場が380Vなら380V仕様を注文するか、三相結線に合わせて設計してください。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "新しいバンドヒーターがすぐ壊れたのはなぜですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "最も多い原因はバレルへの密着不足です。すき間があると熱が逃げず、ヒーターが設定温度よりはるかに高温になります。次いで端子への樹脂や水の侵入による短絡、電圧の誤りです。取付け時に内径の適合を確認し、初回昇温後に増し締めしてください。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "長期間使わなかったシーズヒーターの絶縁抵抗が下がりました。どうすればよいですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "シーズヒーター内部の酸化マグネシウム粉末が空気中の水分を吸収し、絶縁抵抗が低下します。まず低電圧または低温でしばらく通電して乾燥させ、絶縁抵抗が回復したことを測定で確認してから全出力で使用してください。端子部を密封すると再吸湿を抑えられます。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "欣晨のヒーターの納期は？カスタマイズできますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "標準在庫品は通常3〜5営業日で出荷、カスタム仕様は複雑さに応じて約7〜14営業日です。外径、長さ、電力、電圧（110V／220V／380V）、リード位置、取付方法（フランジ・ねじ・挿入）はすべてカスタマイズ可能で、最高使用温度は1200°Cです。"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "ホーム",
+            "item": "https://www.hsinchan.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "製品情報",
+            "item": "https://www.hsinchan.com/products.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "工業用ヒーター選定ガイド",
+            "item": "https://www.hsinchan.com/guide-heater.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet" media="print" data-async-css>
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="/style.css?v=c5e4a49372">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">跳到主要內容 / Skip to content</a>
+  <header class="site-header" id="site-header" role="banner">
+    <nav class="nav" role="navigation" aria-label="主要導覽">
+      <div class="nav__container">
+        <a href="/ja" class="nav__logo" aria-label="欣晨工業有限公司 — 回到首頁">
+          <img src="/Logo.jpg" alt="欣晨工業有限公司 Logo" class="nav__logo-img" width="516" height="466">
+          <span class="nav__logo-text">
+            <span class="nav__logo-zh">欣晨工業有限公司</span>
+            <span class="nav__logo-en">Hsin-Chan Industrial Co., Ltd.</span>
+          </span>
+        </a>
+        <button class="nav__toggle" id="navToggle" aria-label="開啟選單" aria-expanded="false" aria-controls="navMenu">
+          <span class="nav__toggle-bar"></span><span class="nav__toggle-bar"></span><span class="nav__toggle-bar"></span>
+        </button>
+        <ul class="nav__menu" id="navMenu" role="list">
+          <li class="nav__item"><a href="/ja" class="nav__link" data-i18n="nav_home">ホーム</a></li>
+          <li class="nav__item"><a href="/ja/about.html" class="nav__link" data-i18n="nav_about">会社概要</a></li>
+          <li class="nav__item"><a href="/ja/products.html" class="nav__link nav__link--active" data-i18n="nav_products">製品情報</a></li>
+          <li class="nav__item"><a href="/ja/services.html" class="nav__link" data-i18n="nav_services">サービス</a></li>
+          <li class="nav__item"><a href="/ja/technology.html" class="nav__link" data-i18n="nav_tech">新技術</a></li>
+          <li class="nav__item"><a href="/videos.html" class="nav__link" data-i18n="nav_videos">動画</a></li>
+          <li class="nav__item"><a href="/ja/esg.html" class="nav__link nav__link--esg" data-i18n="nav_esg">ESG</a></li>
+          <li class="nav__item"><a href="/ja/careers.html" class="nav__link" data-i18n="nav_careers">採用情報</a></li>
+        </ul>
+        <div class="nav__actions">
+          <div class="lang-switcher" role="group" aria-label="語言切換">
+            <button class="lang-btn lang-btn--active" data-lang="zh" aria-pressed="true">中</button>
+            <button class="lang-btn" data-lang="ja" aria-pressed="false">日</button>
+            <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <a href="/ja/contact.html" class="btn btn--nav" data-i18n="nav_contact">お問い合わせ</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content">
+
+    <section class="page-banner" aria-labelledby="guide-title">
+      <div class="page-banner__bg" aria-hidden="true"></div>
+      <div class="container">
+        <div class="page-banner__content" data-reveal>
+          <nav aria-label="麵包屑" class="breadcrumb">
+            <ol class="breadcrumb__list" role="list">
+              <li class="breadcrumb__item"><a href="/ja" data-i18n="nav_home">ホーム</a></li>
+              <li class="breadcrumb__item"><a href="/ja/products.html" data-i18n="nav_products">製品情報</a></li>
+              <li class="breadcrumb__item" aria-current="page" data-i18n="ghe_crumb">工業用ヒーター選定ガイド</li>
+            </ol>
+          </nav>
+          <p class="section-eyebrow" data-i18n="ghe_eyebrow">SELECTION GUIDE</p>
+          <h1 class="page-banner__title" id="guide-title" data-i18n="ghe_title">工業用ヒーター選定ガイド：種類・電力計算・焼損原因</h1>
+          <p class="page-banner__lead" data-i18n="ghe_lead">ヒーター選定は3つの質問から始まります。何を加熱するか（バレル外周、金型内部、炉内空間、溶湯）、何度まで何分で上げるか、現場の電圧は何Vか。加熱対象が種類を、昇温速度が電力を、電圧が素子仕様と結線を決めます。本ガイドは欣晨工業の30年の現場経験をもとに、種類の対照表、電力の計算式と計算例、よくある焼損原因、よくある質問をまとめたものです。</p>
+          <div class="page-banner__actions">
+            <a href="/ja/contact.html" class="btn btn--accent" data-i18n="ghe_ask">エンジニアに電力計算を依頼</a>
+            <a href="/ja/product-heater.html" class="btn btn--outline" data-i18n="ghe_btn2">工業用ヒーター製品ページ</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section prod-detail" id="types" aria-labelledby="types-title">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="section-eyebrow" data-i18n="ghe_s1_eyebrow">STEP 1 · TARGET</p>
+          <h2 class="section-title" id="types-title" data-i18n="ghe_s1_title">加熱対象で種類を選ぶ</h2>
+        </header>
+        <p class="svc-section-lead" data-reveal data-i18n="ghe_s1_lead">熱がどのようにワークへ伝わるかで、ヒーターの種類が決まります。接触面からの伝導か、穴の内部からの伝導か、空間を介した放射か。種類を誤ると、電力をいくら上げても均一に加熱できません。</p>
+        <div class="prod-detail__table-wrap" data-reveal>
+          <table class="prod-detail__table" aria-label="加熱対象で種類を選ぶ">
+            <thead><tr><th scope="col" data-i18n="ghe_th_target">加熱対象</th><th scope="col" data-i18n="ghe_th_type">推奨タイプ</th><th scope="col" data-i18n="ghe_th_how">伝熱方式</th><th scope="col" data-i18n="ghe_th_watch">選定のポイント</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-i18n="ghe_t1">射出成形機・押出機バレルの外周</th><td data-i18n="ghe_t1_t">バンドヒーター</td><td data-i18n="ghe_t1_h">外壁への接触伝導</td><td data-i18n="ghe_t1_w">内径をバレル外径に密着させる。すき間は局部過熱の原因</td></tr>
+              <tr><th scope="row" data-i18n="ghe_t2">金型・ホットランナー・金属ブロックの内部</th><td data-i18n="ghe_t2_t">カートリッジヒーター</td><td data-i18n="ghe_t2_h">穴に挿入して伝導</td><td data-i18n="ghe_t2_w">穴とヒーター径のすき間が小さいほど熱が伝わる</td></tr>
+              <tr><th scope="row" data-i18n="ghe_t3">工業炉・焼鈍炉・オーブン</th><td data-i18n="ghe_t3_t">セラミックヒーター・炉用ヒーター管</td><td data-i18n="ghe_t3_h">放射と対流</td><td data-i18n="ghe_t3_w">炉温で発熱線を選ぶ：ニッケルクロムまたはFeCrAl</td></tr>
+              <tr><th scope="row" data-i18n="ghe_t4">樹脂の予熱・乾燥・表面処理</th><td data-i18n="ghe_t4_t">赤外線ヒーター</td><td data-i18n="ghe_t4_h">非接触の放射</td><td data-i18n="ghe_t4_w">ワークの色・材質・距離が吸収効率を左右する</td></tr>
+              <tr><th scope="row" data-i18n="ghe_t5">アルミ合金の注湯系統・保持炉</th><td data-i18n="ghe_t5_t">炉用ヒーター管</td><td data-i18n="ghe_t5_h">放射または浸漬加熱</td><td data-i18n="ghe_t5_w">溶湯に触れる部分には耐食保護管を併用する</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section prod-detail prod-detail--alt" id="power" aria-labelledby="power-title">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="section-eyebrow" data-i18n="ghe_s2_eyebrow">STEP 2 · POWER</p>
+          <h2 class="section-title" id="power-title" data-i18n="ghe_s2_title">電力の求め方：計算式と計算例</h2>
+        </header>
+        <ul class="prod-detail__type-list" data-reveal>
+            <li class="prod-detail__type-item"><strong><span data-i18n="ghe_p1">基本式</span></strong><p data-i18n="ghe_p1_d">電力（kW）＝質量（kg）×比熱（kJ/kg·°C）×昇温幅（°C）÷昇温時間（秒）×安全係数。</p></li>
+            <li class="prod-detail__type-item"><strong><span data-i18n="ghe_p2">代表的な比熱</span></strong><p data-i18n="ghe_p2_d">鋼 約0.46、アルミ 約0.90、銅 約0.39、水 約4.18（kJ/kg·°C）。同じ重量なら、アルミは鋼の約2倍の熱量が必要です。</p></li>
+            <li class="prod-detail__type-item"><strong><span data-i18n="ghe_p3">安全係数</span></strong><p data-i18n="ghe_p3_d">計算式はワークを温める分だけです。空気や架台へ逃げる熱を補うため、通常1.2〜1.5を掛けます。保温カバーがない、風通しが強い場合は上限側を取ります。</p></li>
+            <li class="prod-detail__type-item"><strong><span data-i18n="ghe_p4">計算例：射出成形機のバレル</span></strong><p data-i18n="ghe_p4_d">50 kgの鋼製バレルを25°Cから230°Cまで30分以内に昇温する場合：50×0.46×205÷1,800≒2.6 kW。安全係数1.3を掛けて約3.4 kW、これを各ゾーンの長さに応じてヒーターバンドに配分します。</p></li>
+            <li class="prod-detail__type-item"><strong><span data-i18n="ghe_p5">電圧を間違えない</span></strong><p data-i18n="ghe_p5_d">電力は電圧の2乗に比例します。220V仕様のヒーターを380Vにつなぐと電力は約3倍（(380÷220)²≒3）になり、すぐに焼損します。逆に380V仕様を220Vにつなぐと約1/3になり、温度が上がりません。</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section prod-detail" id="failures" aria-labelledby="failures-title">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="section-eyebrow" data-i18n="ghe_s3_eyebrow">STEP 3 · FAILURES</p>
+          <h2 class="section-title" id="failures-title" data-i18n="ghe_s3_title">ヒーター焼損の5つのよくある原因</h2>
+        </header>
+        <p class="svc-section-lead" data-reveal data-i18n="ghe_s3_lead">ヒーターが品質不良だけで壊れることはまれで、多くは取付けや使用条件によって長時間過熱されています。交換前に原因を突き止めないと、新品もすぐに壊れます。</p>
+        <div class="prod-detail__table-wrap" data-reveal>
+          <table class="prod-detail__table" aria-label="ヒーター焼損の5つのよくある原因">
+            <thead><tr><th scope="col" data-i18n="ghe_th_cause">原因</th><th scope="col" data-i18n="ghe_th_sign">現象</th><th scope="col" data-i18n="ghe_th_prevent">予防</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-i18n="ghe_f1">バンドヒーターがバレルに密着していない</th><td data-i18n="ghe_f1_s">局部的に赤熱し、絶縁劣化の後に断線</td><td data-i18n="ghe_f1_p">実際のバレル外径に合わせて内径を製作し、初回昇温後に増し締めし、その後も定期的に締め直す</td></tr>
+              <tr><th scope="row" data-i18n="ghe_f2">電圧・結線の誤り</th><td data-i18n="ghe_f2_s">通電後すぐ過熱する、または温度が上がらない</td><td data-i18n="ghe_f2_p">発注前に現場電圧と結線方式（単相・三相、スター・デルタ）を確認する</td></tr>
+              <tr><th scope="row" data-i18n="ghe_f3">樹脂・油・水分が端子に入る</th><td data-i18n="ghe_f3_s">漏電・ブレーカー遮断・端子の焦げ</td><td data-i18n="ghe_f3_p">端子カバーを付けて乾燥を保つ。長期停止後のシーズヒーターは低出力で乾燥させてから全出力で使う</td></tr>
+              <tr><th scope="row" data-i18n="ghe_f4">カートリッジヒーターと穴のすき間が大きい</th><td data-i18n="ghe_f4_s">熱が逃げずヒーター自体が過熱する</td><td data-i18n="ghe_f4_p">穴をヒーター径に近い精度で加工し、穴内を清潔に保つ</td></tr>
+              <tr><th scope="row" data-i18n="ghe_f5">熱電対の位置またはタイプが不適切</th><td data-i18n="ghe_f5_s">温度のオーバーシュート、ヒーターが長時間フル出力</td><td data-i18n="ghe_f5_p">熱電対を制御ゾーンの近くに取り付け、タイプを温度調節器の設定と一致させる</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section prod-detail prod-detail--alt" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="section-eyebrow" data-i18n="pd_eyebrow_faq">FAQ</p>
+          <h2 class="section-title" id="faq-title" data-i18n="pd_faq_title">よくある質問</h2>
+        </header>
+        <div class="faq-list" itemscope itemtype="https://schema.org/FAQPage" data-reveal>
+          <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <summary class="faq-item__q" itemprop="name" data-i18n="ghe_faq1_q">射出成形機のバンドヒーターの電力はどう選びますか？</summary>
+            <div class="faq-item__a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+              <p itemprop="text" data-i18n="ghe_faq1_a">バレル重量、目標温度、希望昇温時間から「質量×比熱×昇温幅÷時間×1.2〜1.5」で総電力を見積もり、各ゾーンの長さに応じて配分します。既存機の交換では、元の各ゾーンの電力を踏襲するのが最も簡単です。昇温が遅い、または特定ゾーンが常にフル出力の場合は、エンジニアに再計算を依頼してください。</p>
+            </div>
+          </details>
+          <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <summary class="faq-item__q" itemprop="name" data-i18n="ghe_faq2_q">220Vのヒーターを380Vにつないでもよいですか？</summary>
+            <div class="faq-item__a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+              <p itemprop="text" data-i18n="ghe_faq2_a">いいえ。電力は電圧の2乗に比例するため、220V仕様を380Vにつなぐと定格の約3倍になり、発熱線は短時間で過熱・断線し、安全上も危険です。現場が380Vなら380V仕様を注文するか、三相結線に合わせて設計してください。</p>
+            </div>
+          </details>
+          <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <summary class="faq-item__q" itemprop="name" data-i18n="ghe_faq3_q">新しいバンドヒーターがすぐ壊れたのはなぜですか？</summary>
+            <div class="faq-item__a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+              <p itemprop="text" data-i18n="ghe_faq3_a">最も多い原因はバレルへの密着不足です。すき間があると熱が逃げず、ヒーターが設定温度よりはるかに高温になります。次いで端子への樹脂や水の侵入による短絡、電圧の誤りです。取付け時に内径の適合を確認し、初回昇温後に増し締めしてください。</p>
+            </div>
+          </details>
+          <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <summary class="faq-item__q" itemprop="name" data-i18n="ghe_faq4_q">長期間使わなかったシーズヒーターの絶縁抵抗が下がりました。どうすればよいですか？</summary>
+            <div class="faq-item__a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+              <p itemprop="text" data-i18n="ghe_faq4_a">シーズヒーター内部の酸化マグネシウム粉末が空気中の水分を吸収し、絶縁抵抗が低下します。まず低電圧または低温でしばらく通電して乾燥させ、絶縁抵抗が回復したことを測定で確認してから全出力で使用してください。端子部を密封すると再吸湿を抑えられます。</p>
+            </div>
+          </details>
+          <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <summary class="faq-item__q" itemprop="name" data-i18n="ghe_faq5_q">欣晨のヒーターの納期は？カスタマイズできますか？</summary>
+            <div class="faq-item__a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+              <p itemprop="text" data-i18n="ghe_faq5_a">標準在庫品は通常3〜5営業日で出荷、カスタム仕様は複雑さに応じて約7〜14営業日です。外径、長さ、電力、電圧（110V／220V／380V）、リード位置、取付方法（フランジ・ねじ・挿入）はすべてカスタマイズ可能で、最高使用温度は1200°Cです。</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section prod-detail" id="related" aria-labelledby="related-title">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="section-eyebrow" data-i18n="pd_eyebrow_related">関連製品</p>
+          <h2 class="section-title" id="related-title" data-i18n="pd_related_title">関連製品</h2>
+        </header>
+        <div class="prod-detail__related" data-reveal>
+          <a href="/ja/product-heater.html" class="prod-detail__related-card">
+            <strong data-i18n="ghe_rel_heater">工業用ヒーター</strong>
+            <span data-i18n="ghe_rel_heater_d">バンド・カートリッジ・セラミック・赤外線ヒーター</span>
+          </a>
+          <a href="/ja/guide-thermocouple.html" class="prod-detail__related-card">
+            <strong data-i18n="ghe_rel_tc">熱電対・保護管 選定ガイド</strong>
+            <span data-i18n="ghe_rel_tc_d">正確な温度制御がヒーターのフル出力運転を防ぐ</span>
+          </a>
+          <a href="/ja/guide-barrel.html" class="prod-detail__related-card">
+            <strong data-i18n="ghe_rel_barrel">射出成形機バレル 選定・交換ガイド</strong>
+            <span data-i18n="ghe_rel_barrel_d">材質比較・摩耗の兆候・交換コスト</span>
+          </a>
+          <a href="/ja/products.html" class="prod-detail__related-card prod-detail__related-card--all">
+            <strong data-i18n="pd_viewall">全製品を見る</strong>
+            <span data-i18n="pd_viewall_desc">6つの高温工業用消耗品ライン</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner" aria-labelledby="cta-title">
+      <div class="cta-banner__bg" aria-hidden="true">
+        <div class="cta-banner__grid-overlay"></div>
+        <div class="cta-banner__glow"></div>
+      </div>
+      <div class="container">
+        <div class="cta-banner__content" data-reveal>
+          <p class="section-eyebrow u-accent-light" data-i18n="pd_eyebrow_quote">お見積り依頼</p>
+          <h2 class="cta-banner__title" id="cta-title" data-i18n="ghe_cta_title">重量・温度・時間を教えてください。電力は私たちが計算します</h2>
+          <p class="cta-banner__desc" data-i18n="ghe_cta_desc">加熱対象、寸法、目標温度、昇温時間、現場電圧をお知らせください。欣晨工業のエンジニアが1〜2営業日以内に推奨タイプ・電力・見積りをご返信します。</p>
+          <a href="/ja/contact.html" class="btn btn--accent btn--xl" data-i18n="pd_quote_btn">今すぐお見積り</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <footer class="site-footer" id="site-footer" role="contentinfo">
+    <div class="footer__main"><div class="container"><div class="footer__grid">
+
+  <!-- Col 1 — Brand -->
+  <div class="footer__brand">
+    <p class="footer__tagline" data-i18n="footer_tagline_1">精密が駆動する</p>
+  </div>
+
+  <!-- Col 2-4 — 中間欄位群 -->
+  <div class="footer__cols">
+    <!-- Col 2 — Products -->
+    <nav class="footer__nav" aria-label="製品情報">
+      <h3 class="footer__section-title" data-i18n="nav_products">製品情報</h3>
+      <ul class="footer__nav-list" role="list">
+        <li><a href="/ja/product-heater.html" class="footer__link" data-i18n="pp_p5_title">ヒーター</a></li>
+        <li><a href="/ja/product-thermocouple.html" class="footer__link" data-i18n="pp_p6_title">熱電対</a></li>
+        <li><a href="/ja/product-graphite-tube.html" class="footer__link" data-i18n="pp_p4_title">高濃度ナノバブル流体モジュール</a></li>
+        <li class="footer__nav-more"><a href="/ja/products.html" class="footer__link footer__link--more" data-i18n="footer_view_all">すべて見る →</a></li>
+      </ul>
+    </nav>
+
+    <!-- Col 3 — About -->
+    <nav class="footer__nav" aria-label="サービス項目">
+      <h3 class="footer__section-title" data-i18n="nav_services">サービス</h3>
+      <ul class="footer__nav-list" role="list">
+        <li><a href="/ja/service-robot-integration.html" class="footer__link" data-i18n="srv_d2_title">ロボットアーム応用</a></li>
+        <li><a href="/ja/service-custom-automation.html" class="footer__link" data-i18n="srv_d3_title">単機自動化設計製造</a></li>
+        <li><a href="/ja/service-machine-vision.html" class="footer__link" data-i18n="srv_d4_title">視覚検査</a></li>
+        <li class="footer__nav-more"><a href="/ja/services.html" class="footer__link footer__link--more" data-i18n="footer_view_all">すべて見る →</a></li>
+      </ul>
+    </nav>
+
+    <!-- Col 4 — Contact -->
+    <address class="footer__contact" aria-label="連絡先">
+      <h3 class="footer__section-title" data-i18n="footer_contact_title">連絡先</h3>
+      <ul class="footer__contact-list" role="list">
+        <li class="footer__contact-item">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2a6 6 0 0 0-6 6c0 4.5 6 10 6 10s6-5.5 6-10a6 6 0 0 0-6-6z"/><circle cx="10" cy="8" r="2"/></svg>
+          <span data-i18n="footer_addr">桃園市大園区中正東路三段490号</span>
+        </li>
+        <li class="footer__contact-item">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4h16v12H2V4z"/><path d="M2 4l8 7 8-7"/></svg>
+          <a href="mailto:hc3814497@gmail.com" class="footer__email-link">hc3814497@gmail.com</a>
+        </li>
+        <li class="footer__contact-item">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M17.5 14.09v2.5a1.67 1.67 0 0 1-1.82 1.67A16.5 16.5 0 0 1 3.63 6.32 1.67 1.67 0 0 1 5.29 4.5H7.8a1.67 1.67 0 0 1 1.66 1.43c.11.8.3 1.59.58 2.34a1.67 1.67 0 0 1-.37 1.76l-.76.76a13.32 13.32 0 0 0 5.15 5.15l.76-.76a1.67 1.67 0 0 1 1.76-.37c.75.28 1.54.47 2.34.58a1.67 1.67 0 0 1 1.44 1.7z"/></svg>
+          <span data-i18n="footer_tel">Tel：03-381-4497</span>
+        </li>
+        <li class="footer__contact-item">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="4" width="16" height="12" rx="1"/><path d="M2 6h16M6 4v2M14 4v2"/></svg>
+          <span data-i18n="footer_fax">Fax：03-381-4536</span>
+        </li>
+      </ul>
+    </address>
+  </div>
+
+  <!-- Col 5 — Tagline accent -->
+  <div class="footer__brand footer__brand--end">
+    <p class="footer__tagline footer__tagline--accent" data-i18n="footer_tagline_2">未来を創る</p>
+  </div>
+
+</div></div></div>
+    <div class="footer__bottom"><div class="container"><div class="footer__bottom-inner">
+      <p class="footer__copyright">&copy; <span id="footerYear"></span> 欣晨工業有限公司 Hsin-Chan Industrial Co., Ltd. All Rights Reserved.　<a href="/privacy.html" class="footer__legal-link" data-i18n="footer_privacy">プライバシーポリシー</a></p>
+      <div class="footer__bottom-right">
+        <div class="lang-switcher lang-switcher--sm" role="group" aria-label="語言切換">
+          <button class="lang-btn lang-btn--sm lang-btn--active" data-lang="zh" aria-pressed="true">中文</button>
+          <button class="lang-btn lang-btn--sm" data-lang="ja" aria-pressed="false">日本語</button>
+          <button class="lang-btn lang-btn--sm" data-lang="en" aria-pressed="false">English</button>
+        </div>
+      <a href="https://www.facebook.com/people/%E6%AC%A3%E6%99%A8%E5%B7%A5%E6%A5%AD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8/100069099361989/" class="footer__fb-link" target="_blank" rel="noopener noreferrer" aria-label="前往 Facebook 粉絲專頁（開新視窗）">
+        <svg class="icon-fb" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </a>
+      <a href="https://www.youtube.com/@%E6%AC%A3%E6%99%A8%E5%B7%A5%E6%A5%AD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8" class="footer__fb-link" target="_blank" rel="noopener noreferrer" aria-label="前往 YouTube 頻道（開新視窗）">
+        <svg class="icon-yt" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      </a>
+    
+      </div>
+    </div></div></div>
+  </footer>
+  <script src="/main.js?v=7fec68126f"></script>
+</body>
+</html>

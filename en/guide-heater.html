@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Hsin-Chan Industrial Co., Ltd.">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#2B4B6B">
+  <meta name="description" content="Choosing a heater starts with three questions: what are you heating (a barrel&#x27;s outside, the inside of a mold, a furnace chamber or a melt), how fast must it reach what temperature, and what voltage is on site? The target decides the heater type, the heat-up time decides the power, and the voltag…">
+  <meta name="author" content="欣晨工業有限公司">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://www.hsinchan.com/en/guide-heater.html">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://www.hsinchan.com/llms.txt">
+  <meta property="og:title" content="Industrial Heater Selection Guide: Types, Power Sizing and Failure Causes | Hsin-Chan Industrial">
+  <meta property="og:description" content="Choosing a heater starts with three questions: what are you heating (a barrel&#x27;s outside, the inside of a mold, a furnace chamber or a melt), how fast must it reach what temperature, and what voltage is on site? The target decides the heater type, the heat-up time decides the power, and the voltag…">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.hsinchan.com/en/guide-heater.html">
+  <meta property="og:site_name" content="Hsin-Chan Industrial Co., Ltd.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://www.hsinchan.com/Logo.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Industrial Heater Selection Guide: Types, Power Sizing and Failure Causes | Hsin-Chan Industrial">
+  <meta name="twitter:description" content="Choosing a heater starts with three questions: what are you heating (a barrel&#x27;s outside, the inside of a mold, a furnace chamber or a melt), how fast must it reach what temperature, and what voltage is on site? The target decides the heater type, the heat-up time decides the power, and the voltag…">
+  <meta name="twitter:image" content="https://www.hsinchan.com/Logo.jpg">
+  <title>Industrial Heater Selection Guide: Types, Power Sizing and Failure Causes | Hsin-Chan Industrial</title>
+  <link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/guide-heater.html">
+  <link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/guide-heater.html">
+  <link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/guide-heater.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/guide-heater.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://www.hsinchan.com/guide-heater.html#article",
+        "headline": "Industrial Heater Selection Guide: Types, Power Sizing and Failure Causes",
+        "description": "Choosing a heater starts with three questions: what are you heating (a barrel's outside, the inside of a mold, a furnace chamber or a melt), how fast must it reach what temperature, and what voltage is on site? The target decides the heater type, the heat-up time decides the power, and the voltage decides the element rating and wiring. This guide gives a type table, the power formula with a worked example, common failure causes and FAQs, drawn from 30 years of Hsin-Chan Industrial field experience.",
+        "inLanguage": "en",
+        "datePublished": "2026-12-16",
+        "dateModified": "2026-12-16",
+        "author": {
+          "@type": "Organization",
+          "name": "Hsin-Chan Industrial Co., Ltd.",
+          "url": "https://www.hsinchan.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Hsin-Chan Industrial Co., Ltd.",
+          "url": "https://www.hsinchan.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.hsinchan.com/Logo.jpg"
+          }
+        },
+        "mainEntityOfPage": "https://www.hsinchan.com/guide-heater.html",
+        "about": [
+          {
+            "@id": "https://www.hsinchan.com/product-heater.html#product"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.hsinchan.com/guide-heater.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I choose the wattage of injection barrel heater bands?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Estimate total power from barrel weight, target temperature and desired heat-up time with mass × specific heat × temperature rise ÷ time × 1.2–1.5, then split it by zone length. When replacing heaters on an existing machine, the simplest approach is to keep the original wattage per zone; if heat-up is too slow or one zone runs at full power constantly, have an engineer recalculate."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can a 220 V heater be connected to 380 V?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Power scales with the square of voltage, so a 220 V heater on 380 V runs at about three times its rating; the element overheats and burns out quickly, and it is a safety hazard. If the site is 380 V, order a 380 V rating or design for the three-phase wiring."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why did a new band heater fail so soon?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The most common cause is a loose fit: with a gap between band and barrel, heat cannot flow out and the band runs far hotter than the set point. Next come shorts from plastic or water in the terminals, and wrong voltage. Check that the bore fits and re-tighten after the first heat-up."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "A tubular heater sat unused and its insulation resistance dropped. What should I do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The magnesium oxide powder inside the tube absorbs moisture from the air, lowering insulation resistance. Bake it out first by running it at low voltage or low temperature for a while, measure the insulation resistance to confirm it has recovered, and only then run at full power. Sealing the terminals reduces re-absorption."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are Hsin-Chan's lead times, and can heaters be customized?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Standard stock items usually ship in 3–5 business days; custom specifications take about 7–14 business days depending on complexity. Outer diameter, length, wattage, voltage (110 V / 220 V / 380 V), lead position and mounting (flange, thread, insertion) can all be customized, with a maximum operating temperature of 1200°C."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.hsinchan.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Products",
+            "item": "https://www.hsinchan.com/products.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Industrial Heater Selection Guide",
+            "item": "https://www.hsinchan.com/guide-heater.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet" media="print" data-async-css>
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="/style.css?v=c5e4a49372">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">跳到主要內容 / Skip to content</a>
+  <header class="site-header" id="site-header" role="banner">
+    <nav class="nav" role="navigation" aria-label="主要導覽">
+      <div class="nav__container">
+        <a href="/en" class="nav__logo" aria-label="欣晨工業有限公司 — 回到首頁">
+          <img src="/Logo.jpg" alt="欣晨工業有限公司 Logo" class="nav__logo-img" width="516" height="466">
+          <span class="nav__logo-text">
+            <span class="nav__logo-zh">欣晨工業有限公司</span>
+            <span class="nav__logo-en">Hsin-Chan Industrial Co., Ltd.</span>
+          </span>
+        </a>
+        <button class="nav__toggle" id="navToggle" aria-label="開啟選單" aria-expanded="false" aria-controls="navMenu">
+          <span class="nav__toggle-bar"></span><span class="nav__toggle-bar"></span><span class="nav__toggle-bar"></span>
+        </button>
+        <ul class="nav__menu" id="navMenu" role="list">
+          <li class="nav__item"><a href="/en" class="nav__link" data-i18n="nav_home">Home</a></li>
+          <li class="nav__item"><a href="/en/about.html" class="nav__link" data-i18n="nav_about">About Us</a></li>
+          <li class="nav__item"><a href="/en/products.html" class="nav__link nav__link--active" data-i18n="nav_products">Products</a></li>
+          <li class="nav__item"><a href="/en/services.html" class="nav__link" data-i18n="nav_services">Services</a></li>
+          <li class="nav__item"><a href="/en/technology.html" class="nav__link" data-i18n="nav_tech">Technology</a></li>
+          <li class="nav__item"><a href="/videos.html" class="nav__link" data-i18n="nav_videos">Videos</a></li>
+          <li class="nav__item"><a href="/en/esg.html" class="nav__link nav__link--esg" data-i18n="nav_esg">ESG</a></li>
+          <li class="nav__item"><a href="/en/careers.html" class="nav__link" data-i18n="nav_careers">Careers</a></li>
+        </ul>
+        <div class="nav__actions">
+          <div class="lang-switcher" role="group" aria-label="語言切換">
+            <button class="lang-btn lang-btn--active" data-lang="zh" aria-pressed="true">中</button>
+            <button class="lang-btn" data-lang="ja" aria-pressed="false">日</button>
+            <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <a href="/en/contact.html" class="btn btn--nav" data-i18n="nav_contact">Contact</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content">
+
+    <section class="page-banner" aria-labelledby="guide-title">
+      <div class="page-banner__bg" aria-hidden="true"></div>
+      <div class="container">
+        <div class="page-banner__content" data-reveal>
+          <nav aria-label="麵包屑" class="breadcrumb">
+            <ol class="breadcrumb__list" role="list">
+              <li class="breadcrumb__item"><a href="/en" data-i18n="nav_home">Home</a></li>
+              <li class="breadcrumb__item"><a href="/en/products.html" data-i18n="nav_products">Products</a></li>
+              <li class="breadcrumb__item" aria-current="page" data-i18n="ghe_crumb">Industrial Heater Selection Guide</li>
+            </ol>
+          </nav>
+          <p class="section-eyebrow" data-i18n="ghe_eyebrow">SELECTION GUIDE</p>
+          <h1 class="page-banner__title" id="guide-title" data-i18n="ghe_title">Industrial Heater Selection Guide: Types, Power Sizing and Failure Causes</h1>
+          <p class="page-banner__lead" data-i18n="ghe_lead">Choosing a heater starts with three questions: what are you heating (a barrel's outside, the inside of a mold, a furnace chamber or a melt), how fast must it reach what temperature, and what voltage is on site? The target decides the heater type, the heat-up time decides the power, and the voltage decides the element rating and wiring. This guide gives a type table, the power formula with a worked example, common failure causes and FAQs, drawn from 30 years of Hsin-Chan Industrial field experience.</p>
+          <div class="page-banner__actions">
+            <a href="/en/contact.html" class="btn btn--accent" data-i18n="ghe_ask">Ask an engineer to size the power</a>
+            <a href="/en/product-heater.html" class="btn btn--outline" data-i18n="ghe_btn2">Industrial heater products</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section prod-detail" id="types" aria-labelledby="types-title">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="section-eyebrow" data-i18n="ghe_s1_eyebrow">STEP 1 · TARGET</p>
+          <h2 class="section-title" id="types-title" data-i18n="ghe_s1_title">Choose the type by what you are heating</h2>
+        </header>
+        <p class="svc-section-lead" data-reveal data-i18n="ghe_s1_lead">How heat reaches the workpiece decides the heater type: conduction through a contact surface, conduction from inside a bore, or radiation across a gap. With the wrong type, no amount of power will heat evenly.</p>
+        <div class="prod-detail__table-wrap" data-reveal>
+          <table class="prod-detail__table" aria-label="Choose the type by what you are heating">
+            <thead><tr><th scope="col" data-i18n="ghe_th_target">What you heat</th><th scope="col" data-i18n="ghe_th_type">Suggested type</th><th scope="col" data-i18n="ghe_th_how">Heat transfer</th><th scope="col" data-i18n="ghe_th_watch">Key point</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-i18n="ghe_t1">Outside of injection or extrusion barrels</th><td data-i18n="ghe_t1_t">Band heater</td><td data-i18n="ghe_t1_h">Conduction through the outer wall</td><td data-i18n="ghe_t1_w">Bore must fit the barrel OD snugly; gaps cause local overheating</td></tr>
+              <tr><th scope="row" data-i18n="ghe_t2">Inside molds, hot runners and metal blocks</th><td data-i18n="ghe_t2_t">Cartridge heater</td><td data-i18n="ghe_t2_h">Conduction from inside a bore</td><td data-i18n="ghe_t2_w">The tighter the bore fit, the better the heat transfer</td></tr>
+              <tr><th scope="row" data-i18n="ghe_t3">Industrial furnaces, annealing furnaces, ovens</th><td data-i18n="ghe_t3_t">Ceramic heaters, furnace heating tubes</td><td data-i18n="ghe_t3_h">Radiation and convection</td><td data-i18n="ghe_t3_w">Choose the wire by furnace temperature: nickel-chromium or FeCrAl</td></tr>
+              <tr><th scope="row" data-i18n="ghe_t4">Plastic preheating, drying, surface treatment</th><td data-i18n="ghe_t4_t">Infrared heater</td><td data-i18n="ghe_t4_h">Non-contact radiation</td><td data-i18n="ghe_t4_w">Workpiece color, material and distance affect absorption</td></tr>
+              <tr><th scope="row" data-i18n="ghe_t5">Aluminium pouring systems, holding furnaces</th><td data-i18n="ghe_t5_t">Furnace heating tube</td><td data-i18n="ghe_t5_h">Radiant or immersion heating</td><td data-i18n="ghe_t5_w">Parts touching the melt need a corrosion-resistant protection tube</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section prod-detail prod-detail--alt" id="power" aria-labelledby="power-title">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="section-eyebrow" data-i18n="ghe_s2_eyebrow">STEP 2 · POWER</p>
+          <h2 class="section-title" id="power-title" data-i18n="ghe_s2_title">Sizing power: one formula, one worked example</h2>
+        </header>
+        <ul class="prod-detail__type-list" data-reveal>
+            <li class="prod-detail__type-item"><strong><span data-i18n="ghe_p1">The basic formula</span></strong><p data-i18n="ghe_p1_d">Power (kW) = mass (kg) × specific heat (kJ/kg·°C) × temperature rise (°C) ÷ heat-up time (s) × safety factor.</p></li>
+            <li class="prod-detail__type-item"><strong><span data-i18n="ghe_p2">Common specific heats</span></strong><p data-i18n="ghe_p2_d">Steel about 0.46, aluminium about 0.90, copper about 0.39, water about 4.18 (kJ/kg·°C). For the same weight, aluminium needs roughly twice the heat of steel.</p></li>
+            <li class="prod-detail__type-item"><strong><span data-i18n="ghe_p3">Safety factor</span></strong><p data-i18n="ghe_p3_d">The formula only covers heating the workpiece; heat lost to air and the machine frame must be added, typically by multiplying by 1.2 to 1.5. Without insulation covers or with strong airflow, use the upper end.</p></li>
+            <li class="prod-detail__type-item"><strong><span data-i18n="ghe_p4">Worked example: an injection barrel</span></strong><p data-i18n="ghe_p4_d">A 50 kg steel barrel heated from 25°C to 230°C within 30 minutes: 50 × 0.46 × 205 ÷ 1,800 ≈ 2.6 kW; × 1.3 safety factor ≈ 3.4 kW, then split across the heater bands by zone length.</p></li>
+            <li class="prod-detail__type-item"><strong><span data-i18n="ghe_p5">Never mismatch the voltage</span></strong><p data-i18n="ghe_p5_d">Power scales with the square of voltage. A 220 V heater on 380 V delivers about 3 times its rated power ((380 ÷ 220)² ≈ 3) and burns out quickly; a 380 V heater on 220 V delivers only about a third and never reaches temperature.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section prod-detail" id="failures" aria-labelledby="failures-title">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="section-eyebrow" data-i18n="ghe_s3_eyebrow">STEP 3 · FAILURES</p>
+          <h2 class="section-title" id="failures-title" data-i18n="ghe_s3_title">Five common reasons heaters burn out</h2>
+        </header>
+        <p class="svc-section-lead" data-reveal data-i18n="ghe_s3_lead">Heaters rarely fail simply from poor quality; most are overheated for long periods by installation or operating conditions. Find the cause before fitting a new one, or the replacement will fail just as fast.</p>
+        <div class="prod-detail__table-wrap" data-reveal>
+          <table class="prod-detail__table" aria-label="Five common reasons heaters burn out">
+            <thead><tr><th scope="col" data-i18n="ghe_th_cause">Cause</th><th scope="col" data-i18n="ghe_th_sign">What you see</th><th scope="col" data-i18n="ghe_th_prevent">Prevention</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-i18n="ghe_f1">Band heater not tight on the barrel</th><td data-i18n="ghe_f1_s">Local glowing, then insulation breakdown and burnout</td><td data-i18n="ghe_f1_p">Size the bore to the actual barrel OD; re-tighten after the first heat-up and periodically thereafter</td></tr>
+              <tr><th scope="row" data-i18n="ghe_f2">Wrong voltage or wiring</th><td data-i18n="ghe_f2_s">Rapid overheating after power-on, or never reaching temperature</td><td data-i18n="ghe_f2_p">Confirm site voltage and wiring (single- or three-phase, star or delta) before ordering</td></tr>
+              <tr><th scope="row" data-i18n="ghe_f3">Plastic, oil or moisture in the terminals</th><td data-i18n="ghe_f3_s">Leakage current, tripping, blackened terminals</td><td data-i18n="ghe_f3_p">Fit terminal covers and keep them dry; bake out tubular heaters at low power after long idle periods</td></tr>
+              <tr><th scope="row" data-i18n="ghe_f4">Too much clearance around a cartridge heater</th><td data-i18n="ghe_f4_s">Heat cannot escape, so the heater overheats</td><td data-i18n="ghe_f4_p">Machine the bore to a close fit with the heater and keep it clean</td></tr>
+              <tr><th scope="row" data-i18n="ghe_f5">Thermocouple in the wrong place or of the wrong type</th><td data-i18n="ghe_f5_s">Temperature overshoot; heater running flat-out for long periods</td><td data-i18n="ghe_f5_p">Mount the thermocouple near the controlled zone and match its type to the controller setting</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section prod-detail prod-detail--alt" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="section-eyebrow" data-i18n="pd_eyebrow_faq">FAQ</p>
+          <h2 class="section-title" id="faq-title" data-i18n="pd_faq_title">Frequently Asked Questions</h2>
+        </header>
+        <div class="faq-list" itemscope itemtype="https://schema.org/FAQPage" data-reveal>
+          <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <summary class="faq-item__q" itemprop="name" data-i18n="ghe_faq1_q">How do I choose the wattage of injection barrel heater bands?</summary>
+            <div class="faq-item__a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+              <p itemprop="text" data-i18n="ghe_faq1_a">Estimate total power from barrel weight, target temperature and desired heat-up time with mass × specific heat × temperature rise ÷ time × 1.2–1.5, then split it by zone length. When replacing heaters on an existing machine, the simplest approach is to keep the original wattage per zone; if heat-up is too slow or one zone runs at full power constantly, have an engineer recalculate.</p>
+            </div>
+          </details>
+          <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <summary class="faq-item__q" itemprop="name" data-i18n="ghe_faq2_q">Can a 220 V heater be connected to 380 V?</summary>
+            <div class="faq-item__a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+              <p itemprop="text" data-i18n="ghe_faq2_a">No. Power scales with the square of voltage, so a 220 V heater on 380 V runs at about three times its rating; the element overheats and burns out quickly, and it is a safety hazard. If the site is 380 V, order a 380 V rating or design for the three-phase wiring.</p>
+            </div>
+          </details>
+          <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <summary class="faq-item__q" itemprop="name" data-i18n="ghe_faq3_q">Why did a new band heater fail so soon?</summary>
+            <div class="faq-item__a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+              <p itemprop="text" data-i18n="ghe_faq3_a">The most common cause is a loose fit: with a gap between band and barrel, heat cannot flow out and the band runs far hotter than the set point. Next come shorts from plastic or water in the terminals, and wrong voltage. Check that the bore fits and re-tighten after the first heat-up.</p>
+            </div>
+          </details>
+          <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <summary class="faq-item__q" itemprop="name" data-i18n="ghe_faq4_q">A tubular heater sat unused and its insulation resistance dropped. What should I do?</summary>
+            <div class="faq-item__a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+              <p itemprop="text" data-i18n="ghe_faq4_a">The magnesium oxide powder inside the tube absorbs moisture from the air, lowering insulation resistance. Bake it out first by running it at low voltage or low temperature for a while, measure the insulation resistance to confirm it has recovered, and only then run at full power. Sealing the terminals reduces re-absorption.</p>
+            </div>
+          </details>
+          <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <summary class="faq-item__q" itemprop="name" data-i18n="ghe_faq5_q">What are Hsin-Chan's lead times, and can heaters be customized?</summary>
+            <div class="faq-item__a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+              <p itemprop="text" data-i18n="ghe_faq5_a">Standard stock items usually ship in 3–5 business days; custom specifications take about 7–14 business days depending on complexity. Outer diameter, length, wattage, voltage (110 V / 220 V / 380 V), lead position and mounting (flange, thread, insertion) can all be customized, with a maximum operating temperature of 1200°C.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section prod-detail" id="related" aria-labelledby="related-title">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="section-eyebrow" data-i18n="pd_eyebrow_related">RELATED PRODUCTS</p>
+          <h2 class="section-title" id="related-title" data-i18n="pd_related_title">Related Products</h2>
+        </header>
+        <div class="prod-detail__related" data-reveal>
+          <a href="/en/product-heater.html" class="prod-detail__related-card">
+            <strong data-i18n="ghe_rel_heater">Industrial Heaters</strong>
+            <span data-i18n="ghe_rel_heater_d">Bands, cartridges, ceramic and infrared heaters</span>
+          </a>
+          <a href="/en/guide-thermocouple.html" class="prod-detail__related-card">
+            <strong data-i18n="ghe_rel_tc">Thermocouple &amp; Protection Tube Selection Guide</strong>
+            <span data-i18n="ghe_rel_tc_d">Accurate control keeps heaters from running flat-out</span>
+          </a>
+          <a href="/en/guide-barrel.html" class="prod-detail__related-card">
+            <strong data-i18n="ghe_rel_barrel">Injection Barrel Selection &amp; Replacement Guide</strong>
+            <span data-i18n="ghe_rel_barrel_d">Materials, wear signs, replacement cost</span>
+          </a>
+          <a href="/en/products.html" class="prod-detail__related-card prod-detail__related-card--all">
+            <strong data-i18n="pd_viewall">View All Products</strong>
+            <span data-i18n="pd_viewall_desc">Six Core High-Temperature Industrial Consumable Lines</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner" aria-labelledby="cta-title">
+      <div class="cta-banner__bg" aria-hidden="true">
+        <div class="cta-banner__grid-overlay"></div>
+        <div class="cta-banner__glow"></div>
+      </div>
+      <div class="container">
+        <div class="cta-banner__content" data-reveal>
+          <p class="section-eyebrow u-accent-light" data-i18n="pd_eyebrow_quote">GET A QUOTE</p>
+          <h2 class="cta-banner__title" id="cta-title" data-i18n="ghe_cta_title">Give us weight, temperature and time — we will size the power</h2>
+          <p class="cta-banner__desc" data-i18n="ghe_cta_desc">Send what you are heating, its dimensions, target temperature, heat-up time and site voltage, and a Hsin-Chan Industrial engineer will reply with a recommended type, wattage and quote within 1–2 business days.</p>
+          <a href="/en/contact.html" class="btn btn--accent btn--xl" data-i18n="pd_quote_btn">Get a Quote</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <footer class="site-footer" id="site-footer" role="contentinfo">
+    <div class="footer__main"><div class="container"><div class="footer__grid">
+
+  <!-- Col 1 — Brand -->
+  <div class="footer__brand">
+    <p class="footer__tagline" data-i18n="footer_tagline_1">Precision Drives</p>
+  </div>
+
+  <!-- Col 2-4 — 中間欄位群 -->
+  <div class="footer__cols">
+    <!-- Col 2 — Products -->
+    <nav class="footer__nav" aria-label="Products">
+      <h3 class="footer__section-title" data-i18n="nav_products">Products</h3>
+      <ul class="footer__nav-list" role="list">
+        <li><a href="/en/product-heater.html" class="footer__link" data-i18n="pp_p5_title">Heater</a></li>
+        <li><a href="/en/product-thermocouple.html" class="footer__link" data-i18n="pp_p6_title">Thermocouple</a></li>
+        <li><a href="/en/product-graphite-tube.html" class="footer__link" data-i18n="pp_p4_title">High-Concentration Nano-Bubble Fluid Module</a></li>
+        <li class="footer__nav-more"><a href="/en/products.html" class="footer__link footer__link--more" data-i18n="footer_view_all">View All →</a></li>
+      </ul>
+    </nav>
+
+    <!-- Col 3 — About -->
+    <nav class="footer__nav" aria-label="Services">
+      <h3 class="footer__section-title" data-i18n="nav_services">Services</h3>
+      <ul class="footer__nav-list" role="list">
+        <li><a href="/en/service-robot-integration.html" class="footer__link" data-i18n="srv_d2_title">Robotic Arm Applications</a></li>
+        <li><a href="/en/service-custom-automation.html" class="footer__link" data-i18n="srv_d3_title">Custom Machine Design &amp; Build</a></li>
+        <li><a href="/en/service-machine-vision.html" class="footer__link" data-i18n="srv_d4_title">Machine Vision Inspection</a></li>
+        <li class="footer__nav-more"><a href="/en/services.html" class="footer__link footer__link--more" data-i18n="footer_view_all">View All →</a></li>
+      </ul>
+    </nav>
+
+    <!-- Col 4 — Contact -->
+    <address class="footer__contact" aria-label="Contact Info">
+      <h3 class="footer__section-title" data-i18n="footer_contact_title">Contact Info</h3>
+      <ul class="footer__contact-list" role="list">
+        <li class="footer__contact-item">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2a6 6 0 0 0-6 6c0 4.5 6 10 6 10s6-5.5 6-10a6 6 0 0 0-6-6z"/><circle cx="10" cy="8" r="2"/></svg>
+          <span data-i18n="footer_addr">490, Sec. 3, Zhongzheng E. Rd., Dayuan Dist., Taoyuan City, Taiwan</span>
+        </li>
+        <li class="footer__contact-item">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4h16v12H2V4z"/><path d="M2 4l8 7 8-7"/></svg>
+          <a href="mailto:hc3814497@gmail.com" class="footer__email-link">hc3814497@gmail.com</a>
+        </li>
+        <li class="footer__contact-item">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M17.5 14.09v2.5a1.67 1.67 0 0 1-1.82 1.67A16.5 16.5 0 0 1 3.63 6.32 1.67 1.67 0 0 1 5.29 4.5H7.8a1.67 1.67 0 0 1 1.66 1.43c.11.8.3 1.59.58 2.34a1.67 1.67 0 0 1-.37 1.76l-.76.76a13.32 13.32 0 0 0 5.15 5.15l.76-.76a1.67 1.67 0 0 1 1.76-.37c.75.28 1.54.47 2.34.58a1.67 1.67 0 0 1 1.44 1.7z"/></svg>
+          <span data-i18n="footer_tel">Tel: 03-381-4497</span>
+        </li>
+        <li class="footer__contact-item">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="4" width="16" height="12" rx="1"/><path d="M2 6h16M6 4v2M14 4v2"/></svg>
+          <span data-i18n="footer_fax">Fax: 03-381-4536</span>
+        </li>
+      </ul>
+    </address>
+  </div>
+
+  <!-- Col 5 — Tagline accent -->
+  <div class="footer__brand footer__brand--end">
+    <p class="footer__tagline footer__tagline--accent" data-i18n="footer_tagline_2">Future Forged</p>
+  </div>
+
+</div></div></div>
+    <div class="footer__bottom"><div class="container"><div class="footer__bottom-inner">
+      <p class="footer__copyright">&copy; <span id="footerYear"></span> 欣晨工業有限公司 Hsin-Chan Industrial Co., Ltd. All Rights Reserved.　<a href="/privacy.html" class="footer__legal-link" data-i18n="footer_privacy">Privacy Policy</a></p>
+      <div class="footer__bottom-right">
+        <div class="lang-switcher lang-switcher--sm" role="group" aria-label="語言切換">
+          <button class="lang-btn lang-btn--sm lang-btn--active" data-lang="zh" aria-pressed="true">中文</button>
+          <button class="lang-btn lang-btn--sm" data-lang="ja" aria-pressed="false">日本語</button>
+          <button class="lang-btn lang-btn--sm" data-lang="en" aria-pressed="false">English</button>
+        </div>
+      <a href="https://www.facebook.com/people/%E6%AC%A3%E6%99%A8%E5%B7%A5%E6%A5%AD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8/100069099361989/" class="footer__fb-link" target="_blank" rel="noopener noreferrer" aria-label="前往 Facebook 粉絲專頁（開新視窗）">
+        <svg class="icon-fb" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </a>
+      <a href="https://www.youtube.com/@%E6%AC%A3%E6%99%A8%E5%B7%A5%E6%A5%AD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8" class="footer__fb-link" target="_blank" rel="noopener noreferrer" aria-label="前往 YouTube 頻道（開新視窗）">
+        <svg class="icon-yt" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      </a>
+    
+      </div>
+    </div></div></div>
+  </footer>
+  <script src="/main.js?v=7fec68126f"></script>
+</body>
+</html>

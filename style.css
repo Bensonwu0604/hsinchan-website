@@ -4514,6 +4514,8 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 0.95rem;
   line-height: 1.8;
 }
+/* 選型指南：表格或條列之後的補充說明，和上方內容留出間距 */
+.svc-section-lead.guide-note { margin-top: 1.5rem; }
 
 /* 數字用窄體標題字，單位含中文時改用內文字型才不會掉字型 */
 .svc-metric__unit { font-family: var(--font-body); }
