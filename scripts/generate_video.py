@@ -101,7 +101,7 @@ TARGET_MID_SEC = 12.5 * 60    # 微調時瞄準的中心值
 CHARS_PER_SEC  = 4.3   # Azure／edge-tts 實測
 # 各配音來源的實測語速（字/秒）。2026-12-15 gpt-4o-mini-tts cedar/marin 實測 4.08，
 # 用 Azure 的 4.3 粗估會少算約 5%，那次成片 15.5 分鐘超出上限。
-CHARS_PER_SEC_BY = {"openai": 4.08, "azure": 4.3, "edge": 4.3}
+CHARS_PER_SEC_BY = {"openai": 3.9, "azure": 4.3, "edge": 4.3}   # echo/coral 對談語氣：同一份腳本比 cedar/marin 慢約 5%
 SCRIPT_EST_MIN = 9.5 * 60     # 粗估低於此值就請 Claude 加長
 SCRIPT_EST_MAX = 15.5 * 60    # 粗估高於此值才重寫。估算誤差約 ±10%，
                               # 卡太緊會讓邊界值白白重跑一次最貴的呼叫
