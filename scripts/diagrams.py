@@ -10,6 +10,7 @@
 由編劇（Claude）決定圖解類型與標籤文字，這裡負責把它畫準。
 """
 
+import re
 from PIL import ImageDraw, ImageFont
 
 # 由 generate_video 注入 draw_icon，避免循環匯入
@@ -190,8 +191,10 @@ def _draw_bars(draw, box, items, font_path, icons=None, reveal=None):
 
     nums = []
     for _, v in parsed:
-        digits = "".join(c for c in v if c.isdigit() or c == ".")
-        nums.append(float(digits) if digits else 1.0)
+        # 只取第一個數字（千分位逗號照算）：「800–1,100 萬」以前會把所有數字黏成 8001100，
+        # 長條比例完全錯誤（預估可省比每年損失還長）。區間取下限，比較保守
+        m = re.search(r"\d[\d,]*(?:\.\d+)?", v)
+        nums.append(float(m.group(0).replace(",", "")) if m else 1.0)
     peak = max(nums) or 1
 
     n = len(parsed)
