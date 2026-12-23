@@ -5,8 +5,29 @@
   <link href="https://www.hsinchan.com/videos.html"/>
   <link rel="self" href="https://www.hsinchan.com/feed.xml"/>
   <id>https://www.hsinchan.com/videos.html</id>
-  <updated>2026-12-16T10:00:00+08:00</updated>
+  <updated>2026-12-23T10:00:00+08:00</updated>
   <author><name>欣晨工業有限公司 Hsin-Chan Industrial</name><uri>https://www.hsinchan.com/</uri></author>
+  <entry>
+    <title>冷板測漏漏判一年賠千萬：用洩漏率算式決定壓降還是氦檢</title>
+    <link href="https://www.hsinchan.com/video-wEZWDWFmzEU.html"/>
+    <id>https://www.hsinchan.com/video-wEZWDWFmzEU.html</id>
+    <published>2026-12-23T10:00:00+08:00</published>
+    <updated>2026-12-23T10:00:00+08:00</updated>
+    <summary>測漏機顯示「沒漏」，不代表沒漏，只代表它看不見。
+
+液冷冷板與快接頭廠，一次微滲漏流進AI機櫃，就是拆櫃、換板、停機。我們估算一家典型廠每年因誤判與漏判損失大約2,000萬，台灣約60家，量級是一年12億。
+
+這集用一條算式拆到底：洩漏率Q＝V×ΔP÷t，再加上溫度假壓降ΔP_T＝P×ΔT÷T。實際算一次：6,000毫巴下工件溫差0.1度，換算出的假漏約是OCP冷板規格的2,000倍；反過來，要看到10⁻⁶，壓降只剩萬分之一毫巴。所以壓降法再怎麼拉長保壓，都看不到10⁻⁵的細漏。觀眾能帶走的工具是「十倍法則」——你的方法要看得到比規格細10倍的漏，才有資格判合格；規格嚴於10⁻²，就該改用氦檢</summary>
+    <content type="html">&lt;p&gt;測漏機顯示「沒漏」，不代表沒漏，只代表它看不見。
+
+液冷冷板與快接頭廠，一次微滲漏流進AI機櫃，就是拆櫃、換板、停機。我們估算一家典型廠每年因誤判與漏判損失大約2,000萬，台灣約60家，量級是一年12億。
+
+這集用一條算式拆到底：洩漏率Q＝V×ΔP÷t，再加上溫度假壓降ΔP_T＝P×ΔT÷T。實際算一次：6,000毫巴下工件溫差0.1度，換算出的假漏約是OCP冷板規格的2,000倍；反過來，要看到10⁻⁶，壓降只剩萬分之一毫巴。所以壓降法再怎麼拉長保壓，都看不到10⁻⁵的細漏。觀眾能帶走的工具是「十倍法則」——你的方法要看得到比規格細10倍的漏，才有資格判合格；規格嚴於10⁻²，就該改用氦檢。接著依馬斯克五步，從測漏站、整條產線到客戶的合格供應商名單，排出先質疑、再刪除、最後才自動化的檢核清單。
+
+這是欣晨工業以30年精密設備製造的實作視角，從夾治具、溫度量測到測漏站整合拆解這個問題。
+
+你的測漏站看得到幾次方的漏？客戶規格又是幾次方？留言告訴我們，我們挑幾個一起算。&lt;/p&gt;&lt;ol&gt;&lt;li&gt;測漏誤判與漏判每廠年損約2,000萬：重測報廢約900萬，漏液賠償約1,000萬。&lt;/li&gt;&lt;li&gt;OCP冷板規範氦漏率允收約10⁻⁵ mbar·L/s，空氣壓降法實務上只到10⁻²～10⁻³量級。&lt;/li&gt;&lt;li&gt;十倍法則：測漏法要看得到比規格細10倍的漏；壓降法最好10⁻³，只能判10⁻²以上的規格。&lt;/li&gt;&lt;li&gt;Q＝V×ΔP÷t；溫度假壓降ΔP_T＝P×ΔT÷T，6,000毫巴下溫差0.1度就是2毫巴。&lt;/li&gt;&lt;li&gt;100毫升測10秒，0.1度溫差的假漏約0.02，是10⁻⁵規格的2,000倍；要看10⁻⁶，壓降只剩萬分之一毫巴。&lt;/li&gt;&lt;li&gt;「不合格重測到過」把漏判制度化；夾具壓住焊道或O環，可能暫時壓住微裂縫。&lt;/li&gt;&lt;li&gt;保壓從10秒拉到40秒，靈敏度只好4倍，節拍卻從約40秒變70秒，站數近兩倍，溫度底線仍在。&lt;/li&gt;&lt;li&gt;年產30萬件、兩班、稼動85%，節拍約40秒；氦檢腔數要依節拍先模擬再買。&lt;/li&gt;&lt;li&gt;每件測漏曲線與序號綁定，才交得出漏液與耐壓數據，爭取合格供應商名單。&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;&lt;a href=&quot;https://www.youtube.com/watch?v=wEZWDWFmzEU&quot;&gt;YouTube&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>舊機台聯網先別買平台：從決策倒推感測點，砍掉白花的整合費</title>
     <link href="https://www.hsinchan.com/video-EQmqo1mamUQ.html"/>
