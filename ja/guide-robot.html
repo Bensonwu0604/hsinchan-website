@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="欣晨工業 Hsin-Chan Industrial">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#2B4B6B">
+  <meta name="description" content="ロボット導入の価値は、3つの数字で決まります。どれだけの人手を置き換えるか、ラインが年に何直稼働するか、システム全体の投資額はいくらか。2直で作業者1名分を置き換える搬送工程なら、投資回収期間は一般に1年半〜3年です。1直・少量の工程では5年以上に延びることがあります。本ガイドは欣晨工業のロボット統合の経験をもとに、適否の判断表、回収期間の計算式と計算例、導入4ステップと期間、よくある質問をまとめたものです。">
+  <meta name="author" content="欣晨工業有限公司">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://www.hsinchan.com/ja/guide-robot.html">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://www.hsinchan.com/llms.txt">
+  <meta property="og:title" content="ロボット導入評価ガイド：向き不向きと投資回収期間の計算｜欣晨工業">
+  <meta property="og:description" content="ロボット導入の価値は、3つの数字で決まります。どれだけの人手を置き換えるか、ラインが年に何直稼働するか、システム全体の投資額はいくらか。2直で作業者1名分を置き換える搬送工程なら、投資回収期間は一般に1年半〜3年です。1直・少量の工程では5年以上に延びることがあります。本ガイドは欣晨工業のロボット統合の経験をもとに、適否の判断表、回収期間の計算式と計算例、導入4ステップと期間、よくある質問をまとめたものです。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.hsinchan.com/ja/guide-robot.html">
+  <meta property="og:site_name" content="欣晨工業 Hsin-Chan Industrial">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://www.hsinchan.com/Logo.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ロボット導入評価ガイド：向き不向きと投資回収期間の計算｜欣晨工業">
+  <meta name="twitter:description" content="ロボット導入の価値は、3つの数字で決まります。どれだけの人手を置き換えるか、ラインが年に何直稼働するか、システム全体の投資額はいくらか。2直で作業者1名分を置き換える搬送工程なら、投資回収期間は一般に1年半〜3年です。1直・少量の工程では5年以上に延びることがあります。本ガイドは欣晨工業のロボット統合の経験をもとに、適否の判断表、回収期間の計算式と計算例、導入4ステップと期間、よくある質問をまとめたものです。">
+  <meta name="twitter:image" content="https://www.hsinchan.com/Logo.jpg">
+  <title>ロボット導入評価ガイド：向き不向きと投資回収期間の計算｜欣晨工業</title>
+  <link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/guide-robot.html">
+  <link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/guide-robot.html">
+  <link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/guide-robot.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/guide-robot.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet" media="print" data-async-css>
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="/style.css?v=c5e4a49372">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://www.hsinchan.com/guide-robot.html#article",
+        "headline": "ロボット導入評価ガイド：向き不向きと投資回収期間の計算",
+        "description": "ロボット導入の価値は、3つの数字で決まります。どれだけの人手を置き換えるか、ラインが年に何直稼働するか、システム全体の投資額はいくらか。2直で作業者1名分を置き換える搬送工程なら、投資回収期間は一般に1年半〜3年です。1直・少量の工程では5年以上に延びることがあります。本ガイドは欣晨工業のロボット統合の経験をもとに、適否の判断表、回収期間の計算式と計算例、導入4ステップと期間、よくある質問をまとめたものです。",
+        "inLanguage": "ja",
+        "datePublished": "2026-12-25",
+        "dateModified": "2026-12-25",
+        "author": {
+          "@type": "Organization",
+          "name": "欣晨工業 Hsin-Chan Industrial",
+          "url": "https://www.hsinchan.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "欣晨工業 Hsin-Chan Industrial",
+          "url": "https://www.hsinchan.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.hsinchan.com/Logo.jpg"
+          }
+        },
+        "mainEntityOfPage": "https://www.hsinchan.com/guide-robot.html",
+        "about": [
+          {
+            "@id": "https://www.hsinchan.com/service-robot-integration.html#service"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.hsinchan.com/guide-robot.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "協働ロボットと従来型産業用ロボットはどう選びますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "協働ロボットは安全柵が不要で省スペース、段取り替えも柔軟ですが、速度と可搬重量は低めです。従来型は速く力も強いものの、安全柵が必要です。重いワークや厳しいタクトなら従来型、多品種少量で人と同じ場所で作業するなら協働型です。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "既存ラインに後付けできますか？ライン全体の作り直しは必要ですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "多くの場合可能です。まず1工程に導入し、タクトと歩留まりを確認してから拡大します。スペースが足りない場合は第7軸のリニア走行軸を追加し、1台で複数工程を担当させることもできます。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "導入後、自社の人員で保守できますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "可能です。前提として、編集可能なロボットプログラムとPLC／HMIのソースコード、詳細なコメントとポイント対照表を受け取ることです。これは欣晨の標準納品物です。日常点検とポイントの微調整は貴社で行い、複雑な異常は欣晨がリモートまたは現地で支援します。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "古いロボットは再利用できますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "評価可能です。コントローラがメーカーのサポート期間内で、本体の精度も要求を満たしていれば、ツールとプログラムの再構成は新品購入より通常お得です。コントローラが生産終了で予備品が入手困難な場合は、保守リスクが節約額を上回ります。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "欣晨はどのメーカーのロボットを統合していますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "FANUC、ABB、KUKA、安川電機（Yaskawa）、Universal Robotsで、可搬重量・作業半径・タクト・精度に合わせて機種を比較し、メーカーは決め打ちしません。用途は搬送、投入取出し、パレタイズ、溶接、塗布、ねじ締め、検査撮像に及び、第7軸リニア走行軸の設計製作も行います。"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "ホーム",
+            "item": "https://www.hsinchan.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "サービス項目",
+            "item": "https://www.hsinchan.com/services.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "ロボット導入評価ガイド",
+            "item": "https://www.hsinchan.com/guide-robot.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">跳到主要內容 / Skip to content</a>
+  <header class="site-header" id="site-header" role="banner">
+    <nav class="nav" role="navigation" aria-label="主要導覽">
+      <div class="nav__container">
+        <a href="/ja" class="nav__logo" aria-label="欣晨工業有限公司 — 回到首頁">
+          <img src="/Logo.jpg" alt="欣晨工業有限公司 Logo" class="nav__logo-img" width="516" height="466">
+          <span class="nav__logo-text">
+            <span class="nav__logo-zh">欣晨工業有限公司</span>
+            <span class="nav__logo-en">Hsin-Chan Industrial Co., Ltd.</span>
+          </span>
+        </a>
+        <button class="nav__toggle" id="navToggle" aria-label="開啟選單" aria-expanded="false" aria-controls="navMenu">
+          <span class="nav__toggle-bar"></span><span class="nav__toggle-bar"></span><span class="nav__toggle-bar"></span>
+        </button>
+        <ul class="nav__menu" id="navMenu" role="list">
+          <li class="nav__item"><a href="/ja" class="nav__link" data-i18n="nav_home">ホーム</a></li>
+          <li class="nav__item"><a href="/ja/about.html" class="nav__link" data-i18n="nav_about">会社概要</a></li>
+          <li class="nav__item"><a href="/ja/products.html" class="nav__link" data-i18n="nav_products">製品情報</a></li>
+          <li class="nav__item"><a href="/ja/services.html" class="nav__link nav__link--active" data-i18n="nav_services">サービス</a></li>
+          <li class="nav__item"><a href="/ja/technology.html" class="nav__link" data-i18n="nav_tech">新技術</a></li>
+          <li class="nav__item"><a href="/videos.html" class="nav__link" data-i18n="nav_videos">動画</a></li>
+          <li class="nav__item"><a href="/ja/esg.html" class="nav__link nav__link--esg" data-i18n="nav_esg">ESG</a></li>
+          <li class="nav__item"><a href="/ja/careers.html" class="nav__link" data-i18n="nav_careers">採用情報</a></li>
+        </ul>
+        <div class="nav__actions">
+          <div class="lang-switcher" role="group" aria-label="語言切換">
+            <button class="lang-btn lang-btn--active" data-lang="zh" aria-pressed="true">中</button>
+            <button class="lang-btn" data-lang="ja" aria-pressed="false">日</button>
+            <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <a href="/ja/contact.html" class="btn btn--nav" data-i18n="nav_contact">お問い合わせ</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content">
+
+    <section class="page-banner" aria-labelledby="guide-title">
+      <div class="page-banner__bg" aria-hidden="true"></div>
+      <div class="container">
+        <div class="page-banner__content" data-reveal>
+          <nav aria-label="麵包屑" class="breadcrumb">
+            <ol class="breadcrumb__list" role="list">
+              <li class="breadcrumb__item"><a href="/ja" data-i18n="nav_home">ホーム</a></li>
+              <li class="breadcrumb__item"><a href="/ja/services.html" data-i18n="nav_services">サービス</a></li>
+              <li class="breadcrumb__item" aria-current="page" data-i18n="grb_crumb">ロボット導入評価ガイド</li>
+            </ol>
+          </nav>
+          <p class="section-eyebrow" data-i18n="grb_eyebrow">EVALUATION GUIDE</p>
+          <h1 class="page-banner__title" id="guide-title" data-i18n="grb_title">ロボット導入評価ガイド：向き不向きと投資回収期間の計算</h1>
+          <p class="page-banner__lead" data-i18n="grb_lead">ロボット導入の価値は、3つの数字で決まります。どれだけの人手を置き換えるか、ラインが年に何直稼働するか、システム全体の投資額はいくらか。2直で作業者1名分を置き換える搬送工程なら、投資回収期間は一般に1年半〜3年です。1直・少量の工程では5年以上に延びることがあります。本ガイドは欣晨工業のロボット統合の経験をもとに、適否の判断表、回収期間の計算式と計算例、導入4ステップと期間、よくある質問をまとめたものです。</p>
+          <div class="page-banner__actions">
+            <a href="/ja/contact.html" class="btn btn--accent" data-i18n="grb_ask">エンジニアに試算を依頼</a>
+            <a href="/ja/service-robot-integration.html" class="btn btn--outline" data-i18n="grb_btn2">ロボット応用サービスページ</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section prod-detail" id="fit" aria-labelledby="fit-title">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="section-eyebrow" data-i18n="grb_s1_eyebrow">STEP 1 · FIT</p>
+          <h2 class="section-title" id="fit-title" data-i18n="grb_s1_title">まず、その工程が向いているかを判断する</h2>
+        </header>
+        <p class="svc-section-lead" data-reveal data-i18n="grb_s1_lead">的外れな自動化は、やらないより害になります。下表は欣晨の評価方法です。向いている工程から着手し、条件付きの工程は前提を先に解決し、見送るべき工程はより簡単な方法で改善します。</p>
+        <div class="prod-detail__table-wrap" data-reveal>
+          <table class="prod-detail__table" aria-label="まず、その工程が向いているかを判断する">
+            <thead><tr><th scope="col" data-i18n="grb_th_task">工程の特徴</th><th scope="col" data-i18n="grb_th_verdict">判断</th><th scope="col" data-i18n="grb_th_reason">理由と対策</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-i18n="grb_k1">繰り返しの搬送・ワークの投入取出し・パレタイズ</th><td data-i18n="grb_ok">向いている</td><td data-i18n="grb_k1_r">タクトが一定で、効果を最も算出しやすい</td></tr>
+              <tr><th scope="row" data-i18n="grb_k2">高温・重量物・粉じん環境</th><td data-i18n="grb_ok">向いている</td><td data-i18n="grb_k2_r">労災と離職を減らし、効果は人件費だけにとどまらない</td></tr>
+              <tr><th scope="row" data-i18n="grb_k3">溶接・塗布など軌跡の一貫性が必要な工程</th><td data-i18n="grb_ok">向いている</td><td data-i18n="grb_k3_r">ビード幅や溶接品質が作業者の熟練度に左右されない</td></tr>
+              <tr><th scope="row" data-i18n="grb_k4">品種が非常に多く、ロットが非常に小さい</th><td data-i18n="grb_cond">条件付き</td><td data-i18n="grb_k4_r">段取り時間が効果を食いつぶす可能性。協働ロボットやクイックチェンジ治具を検討</td></tr>
+              <tr><th scope="row" data-i18n="grb_k5">供給位置が一定しない（バラ積み・位置ずれ）</th><td data-i18n="grb_cond">条件付き</td><td data-i18n="grb_k5_r">まず供給方法を改善するか、ビジョン誘導を追加（コストは明らかに増える）</td></tr>
+              <tr><th scope="row" data-i18n="grb_k6">1直・少量の工程</th><td data-i18n="grb_no">見送り</td><td data-i18n="grb_k6_r">回収期間が5年を超える可能性。治具や動線の改善のほうが通常は効果的</td></tr>
+              <tr><th scope="row" data-i18n="grb_k7">作業方法が直ごとに異なり、標準化されていない</th><td data-i18n="grb_no">見送り</td><td data-i18n="grb_k7_r">先に標準化する。混乱を自動化すると不良が速く出るだけ</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section prod-detail prod-detail--alt" id="payback" aria-labelledby="payback-title">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="section-eyebrow" data-i18n="grb_s2_eyebrow">STEP 2 · PAYBACK</p>
+          <h2 class="section-title" id="payback-title" data-i18n="grb_s2_title">回収期間の計算：計算式と2つの例</h2>
+        </header>
+        <ul class="prod-detail__type-list" data-reveal>
+            <li class="prod-detail__type-item"><strong><span data-i18n="grb_p1">回収期間の計算式</span></strong><p data-i18n="grb_p1_d">回収期間（年）＝総投資額÷（年間の人件費削減額－年間保守費）。総投資額にはロボット本体、エンドエフェクタ、安全機器、周辺機構、統合エンジニアリングが含まれ、ロボット単体の価格だけではありません。</p></li>
+            <li class="prod-detail__type-item"><strong><span data-i18n="grb_p2">年間の削減額</span></strong><p data-i18n="grb_p2_d">年間削減額＝置き換える人数×1人あたり年間人件費（社会保険・賞与・残業を含む）。2直で1工程を置き換えると2人分の置き換えになります。直数が回収期間を最も大きく左右する理由です。</p></li>
+            <li class="prod-detail__type-item"><strong><span data-i18n="grb_p3">例1：2直</span></strong><p data-i18n="grb_p3_d">システム一式250万台湾ドル、1人あたり年間人件費60万台湾ドル、年間保守費5万台湾ドルと仮定すると：250÷（2×60－5）≒2.2年。一般的な1年半〜3年の範囲に入ります。</p></li>
+            <li class="prod-detail__type-item"><strong><span data-i18n="grb_p4">例2：同じ工程を1直で</span></strong><p data-i18n="grb_p4_d">条件は同じで1直のみ：250÷（60－5）≒4.5年。もはややる価値の境目です。この場合は治具・動線・供給方法の改善のほうが、ロボット購入より効果が高いのが普通です。</p></li>
+            <li class="prod-detail__type-item"><strong><span data-i18n="grb_p5">計算式に入らないが考慮すべきこと</span></strong><p data-i18n="grb_p5_d">労災リスク、採用難、タクトの安定による正確な生産計画、品質の一貫性。これらは通常プラス要因ですが、計算が合わない案件を無理に支える材料にしてはいけません。</p></li>
+        </ul>
+        <p class="svc-section-lead guide-note" data-reveal data-i18n="grb_s2_note">例の数値は計算方法を示すための仮定です。自社の実際の人件費と見積りを当てはめてください。欣晨は評価段階で実データをもとに再試算し、一般的な範囲値を約束することはありません。</p>
+      </div>
+    </section>
+
+    <section class="section prod-detail" id="timeline" aria-labelledby="timeline-title">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="section-eyebrow" data-i18n="grb_s3_eyebrow">STEP 3 · TIMELINE</p>
+          <h2 class="section-title" id="timeline-title" data-i18n="grb_s3_title">導入の4ステップと期間</h2>
+        </header>
+        <p class="svc-section-lead" data-reveal data-i18n="grb_s3_lead">まず1工程に導入し、タクトと歩留まりを確認してから拡大することをお勧めします。4ステップの合計は約7〜13週で、ワークと現場条件によって異なります。</p>
+        <ul class="prod-detail__type-list" data-reveal>
+            <li class="prod-detail__type-item"><strong>STEP 1　<span data-i18n="grb_t1">用途評価と機種選定（約1〜2週）</span></strong><p data-i18n="grb_t1_d">ワーク重量、タクト、作業半径、精度要求から機種と軸数を選定します。メーカーは決め打ちしません。</p></li>
+            <li class="prod-detail__type-item"><strong>STEP 2　<span data-i18n="grb_t2">エンドエフェクタ設計（約2〜4週）</span></strong><p data-i18n="grb_t2_d">ワークに合わせてグリッパ・吸着パッド・専用ツールを設計し、干渉を確認します。品種変更時はここを変えるのが最も早い。</p></li>
+            <li class="prod-detail__type-item"><strong>STEP 3　<span data-i18n="grb_t3">経路計画とオフラインプログラミング（約2〜3週）</span></strong><p data-i18n="grb_t3_d">まずコンピュータ上で経路を検証し、現場で設備を占有する試行錯誤の時間を減らします。</p></li>
+            <li class="prod-detail__type-item"><strong>STEP 4　<span data-i18n="grb_t4">安全統合と検収（約2〜4週）</span></strong><p data-i18n="grb_t4_d">安全柵・ライトカーテン・協働モードの安全機能を構成し、試運転を行い、オペレーターと保全担当者を別々に教育します。</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section prod-detail prod-detail--alt" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="section-eyebrow" data-i18n="pd_eyebrow_faq">FAQ</p>
+          <h2 class="section-title" id="faq-title" data-i18n="pd_faq_title">よくある質問</h2>
+        </header>
+        <div class="faq-list" itemscope itemtype="https://schema.org/FAQPage" data-reveal>
+          <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <summary class="faq-item__q" itemprop="name" data-i18n="grb_faq1_q">協働ロボットと従来型産業用ロボットはどう選びますか？</summary>
+            <div class="faq-item__a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+              <p itemprop="text" data-i18n="grb_faq1_a">協働ロボットは安全柵が不要で省スペース、段取り替えも柔軟ですが、速度と可搬重量は低めです。従来型は速く力も強いものの、安全柵が必要です。重いワークや厳しいタクトなら従来型、多品種少量で人と同じ場所で作業するなら協働型です。</p>
+            </div>
+          </details>
+          <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <summary class="faq-item__q" itemprop="name" data-i18n="grb_faq2_q">既存ラインに後付けできますか？ライン全体の作り直しは必要ですか？</summary>
+            <div class="faq-item__a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+              <p itemprop="text" data-i18n="grb_faq2_a">多くの場合可能です。まず1工程に導入し、タクトと歩留まりを確認してから拡大します。スペースが足りない場合は第7軸のリニア走行軸を追加し、1台で複数工程を担当させることもできます。</p>
+            </div>
+          </details>
+          <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <summary class="faq-item__q" itemprop="name" data-i18n="grb_faq3_q">導入後、自社の人員で保守できますか？</summary>
+            <div class="faq-item__a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+              <p itemprop="text" data-i18n="grb_faq3_a">可能です。前提として、編集可能なロボットプログラムとPLC／HMIのソースコード、詳細なコメントとポイント対照表を受け取ることです。これは欣晨の標準納品物です。日常点検とポイントの微調整は貴社で行い、複雑な異常は欣晨がリモートまたは現地で支援します。</p>
+            </div>
+          </details>
+          <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <summary class="faq-item__q" itemprop="name" data-i18n="grb_faq4_q">古いロボットは再利用できますか？</summary>
+            <div class="faq-item__a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+              <p itemprop="text" data-i18n="grb_faq4_a">評価可能です。コントローラがメーカーのサポート期間内で、本体の精度も要求を満たしていれば、ツールとプログラムの再構成は新品購入より通常お得です。コントローラが生産終了で予備品が入手困難な場合は、保守リスクが節約額を上回ります。</p>
+            </div>
+          </details>
+          <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <summary class="faq-item__q" itemprop="name" data-i18n="grb_faq5_q">欣晨はどのメーカーのロボットを統合していますか？</summary>
+            <div class="faq-item__a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+              <p itemprop="text" data-i18n="grb_faq5_a">FANUC、ABB、KUKA、安川電機（Yaskawa）、Universal Robotsで、可搬重量・作業半径・タクト・精度に合わせて機種を比較し、メーカーは決め打ちしません。用途は搬送、投入取出し、パレタイズ、溶接、塗布、ねじ締め、検査撮像に及び、第7軸リニア走行軸の設計製作も行います。</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section prod-detail" id="related" aria-labelledby="related-title">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="section-eyebrow" data-i18n="svd2_eb_rel">RELATED</p>
+          <h2 class="section-title" id="related-title" data-i18n="svd2_rel_title">関連サービス</h2>
+        </header>
+        <div class="prod-detail__related" data-reveal>
+          <a href="/ja/service-robot-integration.html" class="prod-detail__related-card">
+            <strong data-i18n="grb_rel_svc">ロボット応用</strong>
+            <span data-i18n="grb_rel_svc_d">マルチブランド選定・ツール設計・オフライン教示・安全統合</span>
+          </a>
+          <a href="/ja/guide-aoi.html" class="prod-detail__related-card">
+            <strong data-i18n="grb_rel_aoi">AOI画像検査 導入評価ガイド</strong>
+            <span data-i18n="grb_rel_aoi_d">検出できるもの・準備すべきもの・効果の計算</span>
+          </a>
+          <a href="/ja/service-custom-automation.html" class="prod-detail__related-card">
+            <strong data-i18n="grb_rel_custom">専用機設計製作</strong>
+            <span data-i18n="grb_rel_custom_d">ロボットが割に合わない場合は専用機が適することも</span>
+          </a>
+          <a href="/ja/services.html" class="prod-detail__related-card prod-detail__related-card--all">
+            <strong data-i18n="svd2_viewall">すべてのサービス</strong>
+            <span data-i18n="gsv_all_desc">7つの自動化サービス</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner" aria-labelledby="cta-title">
+      <div class="cta-banner__bg" aria-hidden="true">
+        <div class="cta-banner__grid-overlay"></div>
+        <div class="cta-banner__glow"></div>
+      </div>
+      <div class="container">
+        <div class="cta-banner__content" data-reveal>
+          <p class="section-eyebrow u-accent-light" data-i18n="pd_eyebrow_quote">お見積り依頼</p>
+          <h2 class="cta-banner__title" id="cta-title" data-i18n="grb_cta_title">人員と直数を教えてください。まず回収期間を計算します</h2>
+          <p class="cta-banner__desc" data-i18n="grb_cta_desc">工程内容、ワーク重量とタクト、現在の人員と直数をお知らせください。欣晨工業のエンジニアが1〜2営業日以内に実現可能性と回収期間の概算をご返信します。</p>
+          <a href="/ja/contact.html" class="btn btn--accent btn--xl" data-i18n="pd_quote_btn">今すぐお見積り</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <footer class="site-footer" id="site-footer" role="contentinfo">
+    <div class="footer__main"><div class="container"><div class="footer__grid">
+
+  <!-- Col 1 — Brand -->
+  <div class="footer__brand">
+    <p class="footer__tagline" data-i18n="footer_tagline_1">精密が駆動する</p>
+  </div>
+
+  <!-- Col 2-4 — 中間欄位群 -->
+  <div class="footer__cols">
+    <!-- Col 2 — Products -->
+    <nav class="footer__nav" aria-label="製品情報">
+      <h3 class="footer__section-title" data-i18n="nav_products">製品情報</h3>
+      <ul class="footer__nav-list" role="list">
+        <li><a href="/ja/product-heater.html" class="footer__link" data-i18n="pp_p5_title">ヒーター</a></li>
+        <li><a href="/ja/product-thermocouple.html" class="footer__link" data-i18n="pp_p6_title">熱電対</a></li>
+        <li><a href="/ja/product-graphite-tube.html" class="footer__link" data-i18n="pp_p4_title">高濃度ナノバブル流体モジュール</a></li>
+        <li class="footer__nav-more"><a href="/ja/products.html" class="footer__link footer__link--more" data-i18n="footer_view_all">すべて見る →</a></li>
+      </ul>
+    </nav>
+
+    <!-- Col 3 — About -->
+    <nav class="footer__nav" aria-label="サービス項目">
+      <h3 class="footer__section-title" data-i18n="nav_services">サービス</h3>
+      <ul class="footer__nav-list" role="list">
+        <li><a href="/ja/service-robot-integration.html" class="footer__link" data-i18n="srv_d2_title">ロボットアーム応用</a></li>
+        <li><a href="/ja/service-custom-automation.html" class="footer__link" data-i18n="srv_d3_title">単機自動化設計製造</a></li>
+        <li><a href="/ja/service-machine-vision.html" class="footer__link" data-i18n="srv_d4_title">視覚検査</a></li>
+        <li class="footer__nav-more"><a href="/ja/services.html" class="footer__link footer__link--more" data-i18n="footer_view_all">すべて見る →</a></li>
+      </ul>
+    </nav>
+
+    <!-- Col 4 — Contact -->
+    <address class="footer__contact" aria-label="連絡先">
+      <h3 class="footer__section-title" data-i18n="footer_contact_title">連絡先</h3>
+      <ul class="footer__contact-list" role="list">
+        <li class="footer__contact-item">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2a6 6 0 0 0-6 6c0 4.5 6 10 6 10s6-5.5 6-10a6 6 0 0 0-6-6z"/><circle cx="10" cy="8" r="2"/></svg>
+          <span data-i18n="footer_addr">桃園市大園区中正東路三段490号</span>
+        </li>
+        <li class="footer__contact-item">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4h16v12H2V4z"/><path d="M2 4l8 7 8-7"/></svg>
+          <a href="mailto:hc3814497@gmail.com" class="footer__email-link">hc3814497@gmail.com</a>
+        </li>
+        <li class="footer__contact-item">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M17.5 14.09v2.5a1.67 1.67 0 0 1-1.82 1.67A16.5 16.5 0 0 1 3.63 6.32 1.67 1.67 0 0 1 5.29 4.5H7.8a1.67 1.67 0 0 1 1.66 1.43c.11.8.3 1.59.58 2.34a1.67 1.67 0 0 1-.37 1.76l-.76.76a13.32 13.32 0 0 0 5.15 5.15l.76-.76a1.67 1.67 0 0 1 1.76-.37c.75.28 1.54.47 2.34.58a1.67 1.67 0 0 1 1.44 1.7z"/></svg>
+          <span data-i18n="footer_tel">Tel：03-381-4497</span>
+        </li>
+        <li class="footer__contact-item">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="4" width="16" height="12" rx="1"/><path d="M2 6h16M6 4v2M14 4v2"/></svg>
+          <span data-i18n="footer_fax">Fax：03-381-4536</span>
+        </li>
+      </ul>
+    </address>
+  </div>
+
+  <!-- Col 5 — Tagline accent -->
+  <div class="footer__brand footer__brand--end">
+    <p class="footer__tagline footer__tagline--accent" data-i18n="footer_tagline_2">未来を創る</p>
+  </div>
+
+</div></div></div>
+    <div class="footer__bottom"><div class="container"><div class="footer__bottom-inner">
+      <p class="footer__copyright">&copy; <span id="footerYear"></span> 欣晨工業有限公司 Hsin-Chan Industrial Co., Ltd. All Rights Reserved.　<a href="/privacy.html" class="footer__legal-link" data-i18n="footer_privacy">プライバシーポリシー</a></p>
+      <div class="footer__bottom-right">
+        <div class="lang-switcher lang-switcher--sm" role="group" aria-label="語言切換">
+          <button class="lang-btn lang-btn--sm lang-btn--active" data-lang="zh" aria-pressed="true">中文</button>
+          <button class="lang-btn lang-btn--sm" data-lang="ja" aria-pressed="false">日本語</button>
+          <button class="lang-btn lang-btn--sm" data-lang="en" aria-pressed="false">English</button>
+        </div>
+      <a href="https://www.facebook.com/people/%E6%AC%A3%E6%99%A8%E5%B7%A5%E6%A5%AD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8/100069099361989/" class="footer__fb-link" target="_blank" rel="noopener noreferrer" aria-label="前往 Facebook 粉絲專頁（開新視窗）">
+        <svg class="icon-fb" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </a>
+      <a href="https://www.youtube.com/@%E6%AC%A3%E6%99%A8%E5%B7%A5%E6%A5%AD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8" class="footer__fb-link" target="_blank" rel="noopener noreferrer" aria-label="前往 YouTube 頻道（開新視窗）">
+        <svg class="icon-yt" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      </a>
+    
+      </div>
+    </div></div></div>
+  </footer>
+  <script src="/main.js?v=2d7ce3796b"></script>
+</body>
+</html>

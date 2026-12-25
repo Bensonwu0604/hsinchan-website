@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Hsin-Chan Industrial Co., Ltd.">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#2B4B6B">
+  <meta name="description" content="Whether machine vision can work depends on whether the defect shows contrast in an image; whether it pays depends on the cost of manual inspection and the price of escapes. This guide gives a feasibility table, four things to prepare before starting, the benefit formula with a worked example, the…">
+  <meta name="author" content="欣晨工業有限公司">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://www.hsinchan.com/en/guide-aoi.html">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://www.hsinchan.com/llms.txt">
+  <meta property="og:title" content="AOI Machine Vision Evaluation Guide: What It Can Catch and Whether It Pays | Hsin-Chan Industrial">
+  <meta property="og:description" content="Whether machine vision can work depends on whether the defect shows contrast in an image; whether it pays depends on the cost of manual inspection and the price of escapes. This guide gives a feasibility table, four things to prepare before starting, the benefit formula with a worked example, the…">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.hsinchan.com/en/guide-aoi.html">
+  <meta property="og:site_name" content="Hsin-Chan Industrial Co., Ltd.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://www.hsinchan.com/Logo.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AOI Machine Vision Evaluation Guide: What It Can Catch and Whether It Pays | Hsin-Chan Industrial">
+  <meta name="twitter:description" content="Whether machine vision can work depends on whether the defect shows contrast in an image; whether it pays depends on the cost of manual inspection and the price of escapes. This guide gives a feasibility table, four things to prepare before starting, the benefit formula with a worked example, the…">
+  <meta name="twitter:image" content="https://www.hsinchan.com/Logo.jpg">
+  <title>AOI Machine Vision Evaluation Guide: What It Can Catch and Whether It Pays | Hsin-Chan Industrial</title>
+  <link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/guide-aoi.html">
+  <link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/guide-aoi.html">
+  <link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/guide-aoi.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/guide-aoi.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet" media="print" data-async-css>
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="/style.css?v=c5e4a49372">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://www.hsinchan.com/guide-aoi.html#article",
+        "headline": "AOI Machine Vision Evaluation Guide: What It Can Catch and Whether It Pays",
+        "description": "Whether machine vision can work depends on whether the defect shows contrast in an image; whether it pays depends on the cost of manual inspection and the price of escapes. This guide gives a feasibility table, four things to prepare before starting, the benefit formula with a worked example, the four implementation steps with timelines, and FAQs, drawn from Hsin-Chan Industrial's machine vision projects.",
+        "inLanguage": "en",
+        "datePublished": "2026-12-25",
+        "dateModified": "2026-12-25",
+        "author": {
+          "@type": "Organization",
+          "name": "Hsin-Chan Industrial Co., Ltd.",
+          "url": "https://www.hsinchan.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Hsin-Chan Industrial Co., Ltd.",
+          "url": "https://www.hsinchan.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.hsinchan.com/Logo.jpg"
+          }
+        },
+        "mainEntityOfPage": "https://www.hsinchan.com/guide-aoi.html",
+        "about": [
+          {
+            "@id": "https://www.hsinchan.com/service-machine-vision.html#service"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.hsinchan.com/guide-aoi.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can machine vision fully replace human inspectors?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For clearly defined defects, yes — and more consistently. But flaws that need experienced judgment, the “something looks off” kind, still need human review. The practical split is vision for 100% inspection and clear defects, people for the few items needing review."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "AI inspection or traditional image algorithms — how do I choose?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Rule-based items such as dimensions, barcodes and position are handled reliably and maintainably by traditional image algorithms; cosmetic defects with many variants, such as scratches and stains, are where an AI model trained on samples is needed. Both are often combined in one system."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How low can the false-reject rate go?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It depends on defect contrast and sample quality. High-contrast defects can get very low, but Hsin-Chan does not promise figures before seeing real samples; the assessment starts with test shots of your samples and reports measured false-reject and escape data."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can we adjust the parameters ourselves after installation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Programs and parameters are open to you, and training explains what each threshold means; parameter switching at changeover is made into a procedure operators can run themselves. Changes to the algorithm structure are best left to Hsin-Chan to avoid hard-to-trace problems."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will the system still work after a product redesign?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In most cases the hardware can be reused and only the model rebuilt or retrained; if appearance, size or material change so much that the optics no longer fit, lighting and lenses may need reconfiguring. Tell us before the redesign and compatibility can usually be built in at the design stage."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.hsinchan.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Services",
+            "item": "https://www.hsinchan.com/services.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "AOI Machine Vision Evaluation Guide",
+            "item": "https://www.hsinchan.com/guide-aoi.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">跳到主要內容 / Skip to content</a>
+  <header class="site-header" id="site-header" role="banner">
+    <nav class="nav" role="navigation" aria-label="主要導覽">
+      <div class="nav__container">
+        <a href="/en" class="nav__logo" aria-label="欣晨工業有限公司 — 回到首頁">
+          <img src="/Logo.jpg" alt="欣晨工業有限公司 Logo" class="nav__logo-img" width="516" height="466">
+          <span class="nav__logo-text">
+            <span class="nav__logo-zh">欣晨工業有限公司</span>
+            <span class="nav__logo-en">Hsin-Chan Industrial Co., Ltd.</span>
+          </span>
+        </a>
+        <button class="nav__toggle" id="navToggle" aria-label="開啟選單" aria-expanded="false" aria-controls="navMenu">
+          <span class="nav__toggle-bar"></span><span class="nav__toggle-bar"></span><span class="nav__toggle-bar"></span>
+        </button>
+        <ul class="nav__menu" id="navMenu" role="list">
+          <li class="nav__item"><a href="/en" class="nav__link" data-i18n="nav_home">Home</a></li>
+          <li class="nav__item"><a href="/en/about.html" class="nav__link" data-i18n="nav_about">About Us</a></li>
+          <li class="nav__item"><a href="/en/products.html" class="nav__link" data-i18n="nav_products">Products</a></li>
+          <li class="nav__item"><a href="/en/services.html" class="nav__link nav__link--active" data-i18n="nav_services">Services</a></li>
+          <li class="nav__item"><a href="/en/technology.html" class="nav__link" data-i18n="nav_tech">Technology</a></li>
+          <li class="nav__item"><a href="/videos.html" class="nav__link" data-i18n="nav_videos">Videos</a></li>
+          <li class="nav__item"><a href="/en/esg.html" class="nav__link nav__link--esg" data-i18n="nav_esg">ESG</a></li>
+          <li class="nav__item"><a href="/en/careers.html" class="nav__link" data-i18n="nav_careers">Careers</a></li>
+        </ul>
+        <div class="nav__actions">
+          <div class="lang-switcher" role="group" aria-label="語言切換">
+            <button class="lang-btn lang-btn--active" data-lang="zh" aria-pressed="true">中</button>
+            <button class="lang-btn" data-lang="ja" aria-pressed="false">日</button>
+            <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <a href="/en/contact.html" class="btn btn--nav" data-i18n="nav_contact">Contact</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content">
+
+    <section class="page-banner" aria-labelledby="guide-title">
+      <div class="page-banner__bg" aria-hidden="true"></div>
+      <div class="container">
+        <div class="page-banner__content" data-reveal>
+          <nav aria-label="麵包屑" class="breadcrumb">
+            <ol class="breadcrumb__list" role="list">
+              <li class="breadcrumb__item"><a href="/en" data-i18n="nav_home">Home</a></li>
+              <li class="breadcrumb__item"><a href="/en/services.html" data-i18n="nav_services">Services</a></li>
+              <li class="breadcrumb__item" aria-current="page" data-i18n="gao_crumb">AOI Machine Vision Evaluation Guide</li>
+            </ol>
+          </nav>
+          <p class="section-eyebrow" data-i18n="gao_eyebrow">EVALUATION GUIDE</p>
+          <h1 class="page-banner__title" id="guide-title" data-i18n="gao_title">AOI Machine Vision Evaluation Guide: What It Can Catch and Whether It Pays</h1>
+          <p class="page-banner__lead" data-i18n="gao_lead">Whether machine vision can work depends on whether the defect shows contrast in an image; whether it pays depends on the cost of manual inspection and the price of escapes. This guide gives a feasibility table, four things to prepare before starting, the benefit formula with a worked example, the four implementation steps with timelines, and FAQs, drawn from Hsin-Chan Industrial's machine vision projects.</p>
+          <div class="page-banner__actions">
+            <a href="/en/contact.html" class="btn btn--accent" data-i18n="gao_ask">Send samples for a test shoot</a>
+            <a href="/en/service-machine-vision.html" class="btn btn--outline" data-i18n="gao_btn2">Machine vision service</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section prod-detail" id="feasibility" aria-labelledby="feasibility-title">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="section-eyebrow" data-i18n="gao_s1_eyebrow">STEP 1 · FEASIBILITY</p>
+          <h2 class="section-title" id="feasibility-title" data-i18n="gao_s1_title">First, decide whether a camera can catch it</h2>
+        </header>
+        <p class="svc-section-lead" data-reveal data-i18n="gao_s1_lead">Most of machine vision's success is in the optics: light at the right angle makes the defect stand out so the algorithm can catch it reliably. If the optics do not work, no algorithm will.</p>
+        <div class="prod-detail__table-wrap" data-reveal>
+          <table class="prod-detail__table" aria-label="First, decide whether a camera can catch it">
+            <thead><tr><th scope="col" data-i18n="gao_th_need">Inspection need</th><th scope="col" data-i18n="gao_th_feas">Feasibility</th><th scope="col" data-i18n="gao_th_key">Key condition</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-i18n="gao_n1">Cosmetic defects such as scratches, stains and short shots</th><td data-i18n="gao_ok">Feasible</td><td data-i18n="gao_n1_k">Lighting must give the defect contrast; varied defects are handled by training an AI model on samples</td></tr>
+              <tr><th scope="row" data-i18n="gao_n2">Dimensional measurement</th><td data-i18n="gao_ok">Feasible</td><td data-i18n="gao_n2_k">Up to ±0.01 mm depending on lens and field of view; the larger the field, the more each pixel represents</td></tr>
+              <tr><th scope="row" data-i18n="gao_n3">QR codes, barcodes and OCR</th><td data-i18n="gao_ok">Feasible</td><td data-i18n="gao_n3_k">Results go into a database to build per-part traceability</td></tr>
+              <tr><th scope="row" data-i18n="gao_n4">Locating parts that arrive in random positions</th><td data-i18n="gao_ok">Feasible</td><td data-i18n="gao_n4_k">Vision calculates coordinates and passes them to the robot</td></tr>
+              <tr><th scope="row" data-i18n="gao_n5">Defects people only see by tilting the part under light</th><td data-i18n="gao_optics">Optics test first</td><td data-i18n="gao_n5_k">A camera usually cannot see it either; first find an optical setup that reveals it</td></tr>
+              <tr><th scope="row" data-i18n="gao_n6">“Something looks off” judgments based on experience</th><td data-i18n="gao_human">Human review</td><td data-i18n="gao_n6_k">Vision handles 100% inspection and clear-cut defects; people focus on the few items needing review</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section prod-detail prod-detail--alt" id="prepare" aria-labelledby="prepare-title">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="section-eyebrow" data-i18n="gao_s2_eyebrow">STEP 2 · PREPARE</p>
+          <h2 class="section-title" id="prepare-title" data-i18n="gao_s2_title">Four things to prepare before starting</h2>
+        </header>
+        <ul class="prod-detail__type-list" data-reveal>
+            <li class="prod-detail__type-item"><strong><span data-i18n="gao_r1">Good parts and samples of every defect type</span></strong><p data-i18n="gao_r1_d">Defect samples must cover every variant; the more complete the set, the lower the misjudgment rate. Collecting samples usually takes 2 to 4 weeks and is the most time-consuming part of the early project.</p></li>
+            <li class="prod-detail__type-item"><strong><span data-i18n="gao_r2">A clear acceptance standard</span></strong><p data-i18n="gao_r2_d">How long and deep an “acceptable scratch” may be must be defined first; without a standard, even the most precise system will be seen as wrong.</p></li>
+            <li class="prod-detail__type-item"><strong><span data-i18n="gao_r3">Line cycle time</span></strong><p data-i18n="gao_r3_d">Seconds per part determines camera resolution, algorithm complexity and how images are captured; Hsin-Chan measures it with your actual samples during assessment.</p></li>
+            <li class="prod-detail__type-item"><strong><span data-i18n="gao_r4">Where the results must go</span></strong><p data-i18n="gao_r4_d">Sending results to a PLC to divert parts, logging them in an MES, or simply lighting a lamp determines the interface (digital I/O, Modbus TCP or OPC UA).</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section prod-detail" id="benefit" aria-labelledby="benefit-title">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="section-eyebrow" data-i18n="gao_s3_eyebrow">STEP 3 · BENEFIT</p>
+          <h2 class="section-title" id="benefit-title" data-i18n="gao_s3_title">Calculating the benefit: one formula, one example</h2>
+        </header>
+        <ul class="prod-detail__type-list" data-reveal>
+            <li class="prod-detail__type-item"><strong><span data-i18n="gao_b1">The benefit formula</span></strong><p data-i18n="gao_b1_d">Annual benefit = inspection labor saved + escape losses avoided (complaints, returns, rework) − annual maintenance; payback = total investment ÷ annual benefit.</p></li>
+            <li class="prod-detail__type-item"><strong><span data-i18n="gao_b2">Escape losses are often underestimated</span></strong><p data-i18n="gao_b2_d">The returns, rework, line stoppage and lost trust from a single complaint can exceed an inspector's annual salary. Estimate it from the past year's complaint and return records rather than gut feel.</p></li>
+            <li class="prod-detail__type-item"><strong><span data-i18n="gao_b3">Example: visual inspection on two shifts</span></strong><p data-i18n="gao_b3_d">Assume one inspector per shift on two shifts at NT$600,000 a year each; after installation some staff remain for review, saving the equivalent of 1.5 people (NT$900,000); annual escape losses of NT$400,000 are halved (NT$200,000 saved); the system costs NT$2 million with NT$100,000 annual maintenance: 2M ÷ (900k + 200k − 100k) = 2 years.</p></li>
+        </ul>
+        <p class="svc-section-lead guide-note" data-reveal data-i18n="gao_s3_note">The example figures are assumptions to show the method; plug in your own labor costs, complaint records and quotes. False-reject and escape rates depend on defect contrast and sample quality, and Hsin-Chan does not promise figures before seeing actual samples.</p>
+      </div>
+    </section>
+
+    <section class="section prod-detail prod-detail--alt" id="timeline" aria-labelledby="timeline-title">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="section-eyebrow" data-i18n="gao_s4_eyebrow">STEP 4 · TIMELINE</p>
+          <h2 class="section-title" id="timeline-title" data-i18n="gao_s4_title">Four implementation steps and timeline</h2>
+        </header>
+        <p class="svc-section-lead" data-reveal data-i18n="gao_s4_lead">The four steps take about 8 to 15 weeks in total; the biggest variables are whether samples are complete and whether the acceptance standard is defined.</p>
+        <ul class="prod-detail__type-list" data-reveal>
+            <li class="prod-detail__type-item"><strong>STEP 1　<span data-i18n="gao_t1">Requirements and sample analysis (about 1–2 weeks)</span></strong><p data-i18n="gao_t1_d">Confirm the defect types to catch, the acceptance standard and the line cycle time.</p></li>
+            <li class="prod-detail__type-item"><strong>STEP 2　<span data-i18n="gao_t2">Optics and camera selection (about 2–3 weeks)</span></strong><p data-i18n="gao_t2_d">Choose lighting (coaxial, ring, backlight, bar), lens and camera for the defect, and verify with test shots of real samples.</p></li>
+            <li class="prod-detail__type-item"><strong>STEP 3　<span data-i18n="gao_t3">Algorithm development and training (about 3–6 weeks)</span></strong><p data-i18n="gao_t3_d">Build the inspection algorithm; cosmetic-defect projects also train an AI model on samples.</p></li>
+            <li class="prod-detail__type-item"><strong>STEP 4　<span data-i18n="gao_t4">Line validation and tuning (about 2–4 weeks)</span></strong><p data-i18n="gao_t4_d">Validate false-reject and escape rates on the line, tune to the acceptance standard, and train operators to switch parameters at changeover.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section prod-detail" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="section-eyebrow" data-i18n="pd_eyebrow_faq">FAQ</p>
+          <h2 class="section-title" id="faq-title" data-i18n="pd_faq_title">Frequently Asked Questions</h2>
+        </header>
+        <div class="faq-list" itemscope itemtype="https://schema.org/FAQPage" data-reveal>
+          <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <summary class="faq-item__q" itemprop="name" data-i18n="gao_faq1_q">Can machine vision fully replace human inspectors?</summary>
+            <div class="faq-item__a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+              <p itemprop="text" data-i18n="gao_faq1_a">For clearly defined defects, yes — and more consistently. But flaws that need experienced judgment, the “something looks off” kind, still need human review. The practical split is vision for 100% inspection and clear defects, people for the few items needing review.</p>
+            </div>
+          </details>
+          <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <summary class="faq-item__q" itemprop="name" data-i18n="gao_faq2_q">AI inspection or traditional image algorithms — how do I choose?</summary>
+            <div class="faq-item__a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+              <p itemprop="text" data-i18n="gao_faq2_a">Rule-based items such as dimensions, barcodes and position are handled reliably and maintainably by traditional image algorithms; cosmetic defects with many variants, such as scratches and stains, are where an AI model trained on samples is needed. Both are often combined in one system.</p>
+            </div>
+          </details>
+          <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <summary class="faq-item__q" itemprop="name" data-i18n="gao_faq3_q">How low can the false-reject rate go?</summary>
+            <div class="faq-item__a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+              <p itemprop="text" data-i18n="gao_faq3_a">It depends on defect contrast and sample quality. High-contrast defects can get very low, but Hsin-Chan does not promise figures before seeing real samples; the assessment starts with test shots of your samples and reports measured false-reject and escape data.</p>
+            </div>
+          </details>
+          <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <summary class="faq-item__q" itemprop="name" data-i18n="gao_faq4_q">Can we adjust the parameters ourselves after installation?</summary>
+            <div class="faq-item__a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+              <p itemprop="text" data-i18n="gao_faq4_a">Yes. Programs and parameters are open to you, and training explains what each threshold means; parameter switching at changeover is made into a procedure operators can run themselves. Changes to the algorithm structure are best left to Hsin-Chan to avoid hard-to-trace problems.</p>
+            </div>
+          </details>
+          <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <summary class="faq-item__q" itemprop="name" data-i18n="gao_faq5_q">Will the system still work after a product redesign?</summary>
+            <div class="faq-item__a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+              <p itemprop="text" data-i18n="gao_faq5_a">In most cases the hardware can be reused and only the model rebuilt or retrained; if appearance, size or material change so much that the optics no longer fit, lighting and lenses may need reconfiguring. Tell us before the redesign and compatibility can usually be built in at the design stage.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section prod-detail prod-detail--alt" id="related" aria-labelledby="related-title">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="section-eyebrow" data-i18n="svd2_eb_rel">RELATED</p>
+          <h2 class="section-title" id="related-title" data-i18n="svd2_rel_title">Related Services</h2>
+        </header>
+        <div class="prod-detail__related" data-reveal>
+          <a href="/en/service-machine-vision.html" class="prod-detail__related-card">
+            <strong data-i18n="gao_rel_svc">Machine Vision</strong>
+            <span data-i18n="gao_rel_svc_d">Defects, measurement, code reading, vision guidance</span>
+          </a>
+          <a href="/en/guide-robot.html" class="prod-detail__related-card">
+            <strong data-i18n="gao_rel_robot">Robot Integration Evaluation Guide</strong>
+            <span data-i18n="gao_rel_robot_d">Is it a fit, and how to calculate payback</span>
+          </a>
+          <a href="/en/service-smart-upgrade.html" class="prod-detail__related-card">
+            <strong data-i18n="gao_rel_smart">Smart Equipment Upgrade</strong>
+            <span data-i18n="gao_rel_smart_d">Connect results to PLC, HMI and IoT monitoring</span>
+          </a>
+          <a href="/en/services.html" class="prod-detail__related-card prod-detail__related-card--all">
+            <strong data-i18n="svd2_viewall">All Services</strong>
+            <span data-i18n="gsv_all_desc">Seven automation services</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner" aria-labelledby="cta-title">
+      <div class="cta-banner__bg" aria-hidden="true">
+        <div class="cta-banner__grid-overlay"></div>
+        <div class="cta-banner__glow"></div>
+      </div>
+      <div class="container">
+        <div class="cta-banner__content" data-reveal>
+          <p class="section-eyebrow u-accent-light" data-i18n="pd_eyebrow_quote">GET A QUOTE</p>
+          <h2 class="cta-banner__title" id="cta-title" data-i18n="gao_cta_title">Send samples — we test-shoot before anything else</h2>
+          <p class="cta-banner__desc" data-i18n="gao_cta_desc">Send good and defective samples, your acceptance standard and line cycle time, and a Hsin-Chan Industrial engineer will test-shoot the real samples before replying with feasibility, an optical setup and a quote.</p>
+          <a href="/en/contact.html" class="btn btn--accent btn--xl" data-i18n="pd_quote_btn">Get a Quote</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <footer class="site-footer" id="site-footer" role="contentinfo">
+    <div class="footer__main"><div class="container"><div class="footer__grid">
+
+  <!-- Col 1 — Brand -->
+  <div class="footer__brand">
+    <p class="footer__tagline" data-i18n="footer_tagline_1">Precision Drives</p>
+  </div>
+
+  <!-- Col 2-4 — 中間欄位群 -->
+  <div class="footer__cols">
+    <!-- Col 2 — Products -->
+    <nav class="footer__nav" aria-label="Products">
+      <h3 class="footer__section-title" data-i18n="nav_products">Products</h3>
+      <ul class="footer__nav-list" role="list">
+        <li><a href="/en/product-heater.html" class="footer__link" data-i18n="pp_p5_title">Heater</a></li>
+        <li><a href="/en/product-thermocouple.html" class="footer__link" data-i18n="pp_p6_title">Thermocouple</a></li>
+        <li><a href="/en/product-graphite-tube.html" class="footer__link" data-i18n="pp_p4_title">High-Concentration Nano-Bubble Fluid Module</a></li>
+        <li class="footer__nav-more"><a href="/en/products.html" class="footer__link footer__link--more" data-i18n="footer_view_all">View All →</a></li>
+      </ul>
+    </nav>
+
+    <!-- Col 3 — About -->
+    <nav class="footer__nav" aria-label="Services">
+      <h3 class="footer__section-title" data-i18n="nav_services">Services</h3>
+      <ul class="footer__nav-list" role="list">
+        <li><a href="/en/service-robot-integration.html" class="footer__link" data-i18n="srv_d2_title">Robotic Arm Applications</a></li>
+        <li><a href="/en/service-custom-automation.html" class="footer__link" data-i18n="srv_d3_title">Custom Machine Design &amp; Build</a></li>
+        <li><a href="/en/service-machine-vision.html" class="footer__link" data-i18n="srv_d4_title">Machine Vision Inspection</a></li>
+        <li class="footer__nav-more"><a href="/en/services.html" class="footer__link footer__link--more" data-i18n="footer_view_all">View All →</a></li>
+      </ul>
+    </nav>
+
+    <!-- Col 4 — Contact -->
+    <address class="footer__contact" aria-label="Contact Info">
+      <h3 class="footer__section-title" data-i18n="footer_contact_title">Contact Info</h3>
+      <ul class="footer__contact-list" role="list">
+        <li class="footer__contact-item">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2a6 6 0 0 0-6 6c0 4.5 6 10 6 10s6-5.5 6-10a6 6 0 0 0-6-6z"/><circle cx="10" cy="8" r="2"/></svg>
+          <span data-i18n="footer_addr">490, Sec. 3, Zhongzheng E. Rd., Dayuan Dist., Taoyuan City, Taiwan</span>
+        </li>
+        <li class="footer__contact-item">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4h16v12H2V4z"/><path d="M2 4l8 7 8-7"/></svg>
+          <a href="mailto:hc3814497@gmail.com" class="footer__email-link">hc3814497@gmail.com</a>
+        </li>
+        <li class="footer__contact-item">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M17.5 14.09v2.5a1.67 1.67 0 0 1-1.82 1.67A16.5 16.5 0 0 1 3.63 6.32 1.67 1.67 0 0 1 5.29 4.5H7.8a1.67 1.67 0 0 1 1.66 1.43c.11.8.3 1.59.58 2.34a1.67 1.67 0 0 1-.37 1.76l-.76.76a13.32 13.32 0 0 0 5.15 5.15l.76-.76a1.67 1.67 0 0 1 1.76-.37c.75.28 1.54.47 2.34.58a1.67 1.67 0 0 1 1.44 1.7z"/></svg>
+          <span data-i18n="footer_tel">Tel: 03-381-4497</span>
+        </li>
+        <li class="footer__contact-item">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="4" width="16" height="12" rx="1"/><path d="M2 6h16M6 4v2M14 4v2"/></svg>
+          <span data-i18n="footer_fax">Fax: 03-381-4536</span>
+        </li>
+      </ul>
+    </address>
+  </div>
+
+  <!-- Col 5 — Tagline accent -->
+  <div class="footer__brand footer__brand--end">
+    <p class="footer__tagline footer__tagline--accent" data-i18n="footer_tagline_2">Future Forged</p>
+  </div>
+
+</div></div></div>
+    <div class="footer__bottom"><div class="container"><div class="footer__bottom-inner">
+      <p class="footer__copyright">&copy; <span id="footerYear"></span> 欣晨工業有限公司 Hsin-Chan Industrial Co., Ltd. All Rights Reserved.　<a href="/privacy.html" class="footer__legal-link" data-i18n="footer_privacy">Privacy Policy</a></p>
+      <div class="footer__bottom-right">
+        <div class="lang-switcher lang-switcher--sm" role="group" aria-label="語言切換">
+          <button class="lang-btn lang-btn--sm lang-btn--active" data-lang="zh" aria-pressed="true">中文</button>
+          <button class="lang-btn lang-btn--sm" data-lang="ja" aria-pressed="false">日本語</button>
+          <button class="lang-btn lang-btn--sm" data-lang="en" aria-pressed="false">English</button>
+        </div>
+      <a href="https://www.facebook.com/people/%E6%AC%A3%E6%99%A8%E5%B7%A5%E6%A5%AD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8/100069099361989/" class="footer__fb-link" target="_blank" rel="noopener noreferrer" aria-label="前往 Facebook 粉絲專頁（開新視窗）">
+        <svg class="icon-fb" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </a>
+      <a href="https://www.youtube.com/@%E6%AC%A3%E6%99%A8%E5%B7%A5%E6%A5%AD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8" class="footer__fb-link" target="_blank" rel="noopener noreferrer" aria-label="前往 YouTube 頻道（開新視窗）">
+        <svg class="icon-yt" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      </a>
+    
+      </div>
+    </div></div></div>
+  </footer>
+  <script src="/main.js?v=2d7ce3796b"></script>
+</body>
+</html>

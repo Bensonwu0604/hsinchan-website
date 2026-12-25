@@ -82,6 +82,11 @@ def build(spec):
           </a>""" for href, tk, dk in spec["related"])
     h = spec["hero"]
     p_href, p_key, p_zh = spec["parent"]
+    # 相關區塊的標題與「查看全部」卡片：產品指南用產品頁的鍵，服務指南用服務頁的鍵
+    rel_eb, rel_eb_zh, rel_t, rel_t_zh = spec.get("related_head", ("pd_eyebrow_related", "RELATED PRODUCTS",
+                                                                   "pd_related_title", "相關產品"))
+    all_href, all_t, all_t_zh, all_d, all_d_zh = spec.get("all_card", ("products.html", "pd_viewall", "查看全部產品",
+                                                                       "pd_viewall_desc", "六大高溫工業耗材"))
     main = f"""  <main id="main-content">
 
     <section class="page-banner" aria-labelledby="guide-title">
@@ -121,14 +126,14 @@ def build(spec):
     <section class="section prod-detail{'' if faq_alt else ' prod-detail--alt'}" id="related" aria-labelledby="related-title">
       <div class="container">
         <header class="section-header" data-reveal>
-          <p class="section-eyebrow" data-i18n="pd_eyebrow_related">RELATED PRODUCTS</p>
-          <h2 class="section-title" id="related-title" data-i18n="pd_related_title">相關產品</h2>
+          <p class="section-eyebrow" data-i18n="{rel_eb}">{e(rel_eb_zh)}</p>
+          <h2 class="section-title" id="related-title" data-i18n="{rel_t}">{e(rel_t_zh)}</h2>
         </header>
         <div class="prod-detail__related" data-reveal>
 {related}
-          <a href="products.html" class="prod-detail__related-card prod-detail__related-card--all">
-            <strong data-i18n="pd_viewall">查看全部產品</strong>
-            <span data-i18n="pd_viewall_desc">六大高溫工業耗材</span>
+          <a href="{all_href}" class="prod-detail__related-card prod-detail__related-card--all">
+            <strong data-i18n="{all_t}">{e(all_t_zh)}</strong>
+            <span data-i18n="{all_d}">{e(all_d_zh)}</span>
           </a>
         </div>
       </div>
@@ -176,7 +181,7 @@ def build(spec):
         {"@type": "TechArticle", "@id": url + "#article", "headline": zh(h["title"]), "description": zh(h["lead"]),
          "inLanguage": "zh-TW", "datePublished": spec["date"], "dateModified": spec["date"],
          "author": org, "publisher": {**org, "logo": {"@type": "ImageObject", "url": BASE + "Logo.jpg"}},
-         "mainEntityOfPage": url, "about": [{"@id": BASE + p + "#product"} for p in spec["about"]]},
+         "mainEntityOfPage": url, "about": [{"@id": BASE + (p if "#" in p else p + "#product")} for p in spec["about"]]},
         {"@type": "FAQPage", "@id": url + "#faq", "mainEntity": faq_ld},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "首頁", "item": BASE},
@@ -253,10 +258,11 @@ def update_llms_full():
     """llms-full.txt 的「選型指南」段落：收錄全部 guide-*.html 的完整內容，放在網站架構一節之前"""
     p = ROOT / "llms-full.txt"
     s = p.read_text(encoding="utf-8")
-    head = "## 選型指南（完整內容）/ Selection Guides"
+    head = "## 選型與導入評估指南（完整內容）/ Selection & Evaluation Guides"
     body = head + "\n\n" + "\n\n".join(guide_markdown(g) for g in sorted(ROOT.glob("guide-*.html"))) + "\n\n---\n\n"
-    if head in s:
-        a = s.index(head)
+    old = next((h for h in (head, "## 選型指南（完整內容）/ Selection Guides") if h in s), None)
+    if old:
+        a = s.index(old)
         b = s.index("## 10.", a)
         s = s[:a] + body + s[b:]
     else:

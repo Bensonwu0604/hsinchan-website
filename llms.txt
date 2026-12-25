@@ -141,6 +141,18 @@ Every product and service page is also published as static English and Japanese 
 - 換管總成本算式：（料管價格 ＋ 每次停機損失）× 每年更換次數；玻纖料下氮化料管壽命約為雙金屬的 1/3–1/5，雙金屬價格約 1.5–2.5 倍
 - 英文版 https://www.hsinchan.com/en/guide-barrel.html ／日文版 https://www.hsinchan.com/ja/guide-barrel.html
 
+### [機械手臂導入評估指南 Robot Integration Evaluation Guide](https://www.hsinchan.com/guide-robot.html)
+- 適用性判斷：重複搬運、上下料、碼垛、高溫重物、焊接塗膠適合；少量多樣、來料位置不固定有條件；單班低產量、未標準化工序先別做
+- 回收期算式：總投資 ÷（取代人數 × 每人年人事成本 − 年維護費）；兩班制取代一名作業員常見 1.5–3 年（算例 250 萬 ÷ 115 萬 ≈ 2.2 年），單班 ≈ 4.5 年
+- 導入四步驟合計約 7–13 週；整合 FANUC、ABB、KUKA、Yaskawa、Universal Robots，可做第七軸線性走行軸
+- 英文版 https://www.hsinchan.com/en/guide-robot.html ／日文版 https://www.hsinchan.com/ja/guide-robot.html
+
+### [AOI 視覺檢測導入評估指南 AOI Machine Vision Evaluation Guide](https://www.hsinchan.com/guide-aoi.html)
+- 可行性判斷：外觀缺陷、尺寸量測（可達 ±0.01 mm）、條碼 OCR、視覺引導取料可行；人眼要斜看才見的缺陷先做光學評估；經驗判斷保留人工複判
+- 導入前準備：良品與各類不良品樣本（收集約 2–4 週）、明確允收標準、產線節拍、判定結果送往 PLC／MES
+- 效益算式：省下檢測人力 ＋ 減少漏檢損失 − 維護費；算例 200 萬 ÷ 100 萬 ＝ 2 年；導入四步驟約 8–15 週；AI 與傳統演算法常並用
+- 英文版 https://www.hsinchan.com/en/guide-aoi.html ／日文版 https://www.hsinchan.com/ja/guide-aoi.html
+
 ### [碳化矽保護管 Silicon Carbide (SiC) Protection Tubes](https://www.hsinchan.com/product-sic-tube.html)
 - 分類：高溫保護管 High-Temperature Protection Tubes
 - 純度：高純度 SiC（>99%）

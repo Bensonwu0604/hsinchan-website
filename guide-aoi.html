@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="欣晨工業">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#2B4B6B">
+  <meta name="description" content="AOI 視覺檢測能不能做、值不值得做？附可行性判斷表（外觀缺陷、±0.01 mm 尺寸量測、條碼 OCR、視覺引導）、導入前要準備的四件事、效益算式與算例、導入時程、AI 與傳統演算法怎麼選。欣晨工業整理。">
+  <meta name="keywords" content="AOI導入評估,視覺檢測導入,AOI效益,自動光學檢測,瑕疵檢測,AI瑕疵檢測,視覺檢測誤判率,影像量測,視覺檢測廠商">
+  <meta name="author" content="欣晨工業有限公司">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://www.hsinchan.com/guide-aoi.html">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://www.hsinchan.com/llms.txt">
+  <meta property="og:title" content="AOI 視覺檢測導入評估指南｜抓得到什麼、值不值得做 | 欣晨工業">
+  <meta property="og:description" content="AOI 視覺檢測能不能做、值不值得做？附可行性判斷表（外觀缺陷、±0.01 mm 尺寸量測、條碼 OCR、視覺引導）、導入前要準備的四件事、效益算式與算例、導入時程、AI 與傳統演算法怎麼選。欣晨工業整理。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.hsinchan.com/guide-aoi.html">
+  <meta property="og:site_name" content="欣晨工業有限公司">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:image" content="https://www.hsinchan.com/Logo.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AOI 視覺檢測導入評估指南｜抓得到什麼、值不值得做 | 欣晨工業">
+  <meta name="twitter:description" content="AOI 視覺檢測能不能做、值不值得做？附可行性判斷表（外觀缺陷、±0.01 mm 尺寸量測、條碼 OCR、視覺引導）、導入前要準備的四件事、效益算式與算例、導入時程、AI 與傳統演算法怎麼選。欣晨工業整理。">
+  <meta name="twitter:image" content="https://www.hsinchan.com/Logo.jpg">
+  <title>AOI 視覺檢測導入評估指南｜抓得到什麼、值不值得做 | 欣晨工業</title>
+  <link rel="alternate" hreflang="zh-TW" href="https://www.hsinchan.com/guide-aoi.html">
+  <link rel="alternate" hreflang="en" href="https://www.hsinchan.com/en/guide-aoi.html">
+  <link rel="alternate" hreflang="ja" href="https://www.hsinchan.com/ja/guide-aoi.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.hsinchan.com/guide-aoi.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet" media="print" data-async-css>
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="style.css?v=c5e4a49372">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://www.hsinchan.com/guide-aoi.html#article",
+        "headline": "AOI 視覺檢測導入評估指南：抓得到什麼、值不值得做",
+        "description": "視覺檢測能不能做，先看缺陷在影像上有沒有對比；值不值得做，看人工檢測的成本與漏檢的代價。本指南附可行性判斷表、導入前要準備的四件事、效益算式與算例、導入四步驟與時程、常見問題，整理自欣晨工業的視覺檢測專案經驗。",
+        "inLanguage": "zh-TW",
+        "datePublished": "2026-12-25",
+        "dateModified": "2026-12-25",
+        "author": {
+          "@type": "Organization",
+          "name": "欣晨工業有限公司",
+          "url": "https://www.hsinchan.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "欣晨工業有限公司",
+          "url": "https://www.hsinchan.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.hsinchan.com/Logo.jpg"
+          }
+        },
+        "mainEntityOfPage": "https://www.hsinchan.com/guide-aoi.html",
+        "about": [
+          {
+            "@id": "https://www.hsinchan.com/service-machine-vision.html#service"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.hsinchan.com/guide-aoi.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "視覺檢測能完全取代人工嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "在定義明確的缺陷上可以，而且更穩定。但「看起來怪怪的」這類需要經驗判斷的瑕疵，目前仍需人工複判。務實的做法是讓視覺負責全檢與明確缺陷，人工專注在少數複判件。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "AI 檢測和傳統影像演算法怎麼選？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "尺寸、條碼、位置這類規則明確的項目，用傳統影像演算法就穩定且好維護；刮傷、污點等樣態多變的外觀缺陷，才需要用樣本訓練 AI 模型。兩者常在同一套系統裡並用。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "誤判率可以做到多低？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "取決於缺陷對比度與樣本品質。對比明顯的缺陷可以做到很低，但欣晨不會在看過實際樣品前承諾數字；評估階段會先以您的樣品試拍，並提供誤判與漏判的實測數據。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "導入之後，參數可以由我們自己調嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "可以。程式與參數都開放給貴公司調整，訓練時會說明每個閾值的意義；換線的參數切換會做成操作員可自行執行的流程。演算法結構的變更仍建議由欣晨處理，避免調出難以追查的問題。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "產品改版了，系統還能用嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "多數情況可以沿用硬體，只需重新建立或補訓練模型；但外觀、尺寸或材質變化大到光學配置不再適用時，光源與鏡頭可能要重配。改版前先告知，通常可在設計階段就把相容性考慮進去。"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "首頁",
+            "item": "https://www.hsinchan.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "服務項目",
+            "item": "https://www.hsinchan.com/services.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "AOI 視覺檢測導入評估指南",
+            "item": "https://www.hsinchan.com/guide-aoi.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">跳到主要內容 / Skip to content</a>
+  <header class="site-header" id="site-header" role="banner">
+    <nav class="nav" role="navigation" aria-label="主要導覽">
+      <div class="nav__container">
+        <a href="index.html" class="nav__logo" aria-label="欣晨工業有限公司 — 回到首頁">
+          <img src="Logo.jpg" alt="欣晨工業有限公司 Logo" class="nav__logo-img" width="516" height="466">
+          <span class="nav__logo-text">
+            <span class="nav__logo-zh">欣晨工業有限公司</span>
+            <span class="nav__logo-en">Hsin-Chan Industrial Co., Ltd.</span>
+          </span>
+        </a>
+        <button class="nav__toggle" id="navToggle" aria-label="開啟選單" aria-expanded="false" aria-controls="navMenu">
+          <span class="nav__toggle-bar"></span><span class="nav__toggle-bar"></span><span class="nav__toggle-bar"></span>
+        </button>
+        <ul class="nav__menu" id="navMenu" role="list">
+          <li class="nav__item"><a href="index.html" class="nav__link" data-i18n="nav_home">首頁</a></li>
+          <li class="nav__item"><a href="about.html" class="nav__link" data-i18n="nav_about">公司簡介</a></li>
+          <li class="nav__item"><a href="products.html" class="nav__link" data-i18n="nav_products">產品資訊</a></li>
+          <li class="nav__item"><a href="services.html" class="nav__link nav__link--active" data-i18n="nav_services">服務項目</a></li>
+          <li class="nav__item"><a href="technology.html" class="nav__link" data-i18n="nav_tech">新技術討論</a></li>
+          <li class="nav__item"><a href="videos.html" class="nav__link" data-i18n="nav_videos">影片</a></li>
+          <li class="nav__item"><a href="esg.html" class="nav__link nav__link--esg" data-i18n="nav_esg">ESG</a></li>
+          <li class="nav__item"><a href="careers.html" class="nav__link" data-i18n="nav_careers">人力資源</a></li>
+        </ul>
+        <div class="nav__actions">
+          <div class="lang-switcher" role="group" aria-label="語言切換">
+            <button class="lang-btn lang-btn--active" data-lang="zh" aria-pressed="true">中</button>
+            <button class="lang-btn" data-lang="ja" aria-pressed="false">日</button>
+            <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <a href="contact.html" class="btn btn--nav" data-i18n="nav_contact">聯絡我們</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content">
+
+    <section class="page-banner" aria-labelledby="guide-title">
+      <div class="page-banner__bg" aria-hidden="true"></div>
+      <div class="container">
+        <div class="page-banner__content" data-reveal>
+          <nav aria-label="麵包屑" class="breadcrumb">
+            <ol class="breadcrumb__list" role="list">
+              <li class="breadcrumb__item"><a href="index.html" data-i18n="nav_home">首頁</a></li>
+              <li class="breadcrumb__item"><a href="services.html" data-i18n="nav_services">服務項目</a></li>
+              <li class="breadcrumb__item" aria-current="page" data-i18n="gao_crumb">AOI 視覺檢測導入評估指南</li>
+            </ol>
+          </nav>
+          <p class="section-eyebrow" data-i18n="gao_eyebrow">EVALUATION GUIDE</p>
+          <h1 class="page-banner__title" id="guide-title" data-i18n="gao_title">AOI 視覺檢測導入評估指南：抓得到什麼、值不值得做</h1>
+          <p class="page-banner__lead" data-i18n="gao_lead">視覺檢測能不能做，先看缺陷在影像上有沒有對比；值不值得做，看人工檢測的成本與漏檢的代價。本指南附可行性判斷表、導入前要準備的四件事、效益算式與算例、導入四步驟與時程、常見問題，整理自欣晨工業的視覺檢測專案經驗。</p>
+          <div class="page-banner__actions">
+            <a href="contact.html" class="btn btn--accent" data-i18n="gao_ask">寄樣品給工程師試拍</a>
+            <a href="service-machine-vision.html" class="btn btn--outline" data-i18n="gao_btn2">視覺檢測服務頁</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section prod-detail" id="feasibility" aria-labelledby="feasibility-title">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="section-eyebrow" data-i18n="gao_s1_eyebrow">STEP 1 · FEASIBILITY</p>
+          <h2 class="section-title" id="feasibility-title" data-i18n="gao_s1_title">先判斷能不能用相機抓</h2>
+        </header>
+        <p class="svc-section-lead" data-reveal data-i18n="gao_s1_lead">視覺檢測的成敗，大半在光學：光源角度讓缺陷在影像上凸顯出來，演算法才抓得穩。光學不成立，演算法再強也沒用。</p>
+        <div class="prod-detail__table-wrap" data-reveal>
+          <table class="prod-detail__table" aria-label="先判斷能不能用相機抓">
+            <thead><tr><th scope="col" data-i18n="gao_th_need">檢測需求</th><th scope="col" data-i18n="gao_th_feas">可行性</th><th scope="col" data-i18n="gao_th_key">關鍵條件</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-i18n="gao_n1">刮傷、污點、缺料等外觀缺陷</th><td data-i18n="gao_ok">可行</td><td data-i18n="gao_n1_k">光源角度要讓缺陷在影像上有對比；樣態多的缺陷用樣本訓練 AI 模型</td></tr>
+              <tr><th scope="row" data-i18n="gao_n2">尺寸量測</th><td data-i18n="gao_ok">可行</td><td data-i18n="gao_n2_k">依鏡頭與視野配置可達 ±0.01 mm；視野越大，每個像素代表的尺寸越大</td></tr>
+              <tr><th scope="row" data-i18n="gao_n3">QR Code、條碼、OCR 字元辨識</th><td data-i18n="gao_ok">可行</td><td data-i18n="gao_n3_k">讀取結果寫入資料庫，建立單件可追溯的生產履歷</td></tr>
+              <tr><th scope="row" data-i18n="gao_n4">來料位置不固定的取料定位</th><td data-i18n="gao_ok">可行</td><td data-i18n="gao_n4_k">由視覺算出座標，再交給機械手臂取料</td></tr>
+              <tr><th scope="row" data-i18n="gao_n5">人眼都要斜著看才看得到的缺陷</th><td data-i18n="gao_optics">先做光學評估</td><td data-i18n="gao_n5_k">相機通常也拍不出來，要先在光學上找到能讓它顯現的方法</td></tr>
+              <tr><th scope="row" data-i18n="gao_n6">「看起來怪怪的」經驗判斷</th><td data-i18n="gao_human">人工複判</td><td data-i18n="gao_n6_k">視覺負責全檢與明確缺陷，人工專注在少數複判件</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section prod-detail prod-detail--alt" id="prepare" aria-labelledby="prepare-title">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="section-eyebrow" data-i18n="gao_s2_eyebrow">STEP 2 · PREPARE</p>
+          <h2 class="section-title" id="prepare-title" data-i18n="gao_s2_title">導入前要準備的四件事</h2>
+        </header>
+        <ul class="prod-detail__type-list" data-reveal>
+            <li class="prod-detail__type-item"><strong><span data-i18n="gao_r1">良品與各類不良品樣本</span></strong><p data-i18n="gao_r1_d">不良品要涵蓋各種樣態；樣本越齊全，誤判率越低。樣本收集通常需要 2 到 4 週，是專案初期最花時間的部分。</p></li>
+            <li class="prod-detail__type-item"><strong><span data-i18n="gao_r2">明確的允收標準</span></strong><p data-i18n="gao_r2_d">「可接受的刮傷」多長、多深，必須先定義清楚；標準沒定，再精準的系統也會被認為判錯。</p></li>
+            <li class="prod-detail__type-item"><strong><span data-i18n="gao_r3">產線節拍</span></strong><p data-i18n="gao_r3_d">每件幾秒，決定相機解析度、演算法複雜度與取像方式；欣晨評估時以實際樣品實測節拍後告知。</p></li>
+            <li class="prod-detail__type-item"><strong><span data-i18n="gao_r4">判定結果要送去哪裡</span></strong><p data-i18n="gao_r4_d">送 PLC 控制分流、寫入 MES 留存紀錄，或只亮燈警示，決定通訊介接方式（數位 I/O、Modbus TCP 或 OPC UA）。</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section prod-detail" id="benefit" aria-labelledby="benefit-title">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="section-eyebrow" data-i18n="gao_s3_eyebrow">STEP 3 · BENEFIT</p>
+          <h2 class="section-title" id="benefit-title" data-i18n="gao_s3_title">效益怎麼算：一條算式、一個算例</h2>
+        </header>
+        <ul class="prod-detail__type-list" data-reveal>
+            <li class="prod-detail__type-item"><strong><span data-i18n="gao_b1">效益算式</span></strong><p data-i18n="gao_b1_d">每年效益 ＝ 省下的檢測人力成本 ＋ 減少的漏檢損失（客訴、退貨、重工）− 每年維護費用；回收期 ＝ 總投資 ÷ 每年效益。</p></li>
+            <li class="prod-detail__type-item"><strong><span data-i18n="gao_b2">漏檢損失常被低估</span></strong><p data-i18n="gao_b2_d">一次客訴的退貨、重工、停線與信任損失，可能比一名檢測員一年的薪水還高。先用過去一年的客訴與退貨紀錄估算，比憑感覺準確。</p></li>
+            <li class="prod-detail__type-item"><strong><span data-i18n="gao_b3">算例：兩班目檢</span></strong><p data-i18n="gao_b3_d">假設兩班各 1 名目檢員、每人每年 60 萬元；導入後保留部分人力做複判，相當於省下 1.5 人（90 萬元）；每年漏檢損失 40 萬元減少一半（20 萬元）；系統總投資 200 萬元、每年維護 10 萬元：200 ÷（90 ＋ 20 − 10）＝ 2 年。</p></li>
+        </ul>
+        <p class="svc-section-lead guide-note" data-reveal data-i18n="gao_s3_note">算例數字為假設，用來示範算法；請代入貴廠的人事成本、客訴紀錄與報價。誤判率與漏判率取決於缺陷對比度與樣本品質，欣晨不會在看過實際樣品前承諾數字。</p>
+      </div>
+    </section>
+
+    <section class="section prod-detail prod-detail--alt" id="timeline" aria-labelledby="timeline-title">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="section-eyebrow" data-i18n="gao_s4_eyebrow">STEP 4 · TIMELINE</p>
+          <h2 class="section-title" id="timeline-title" data-i18n="gao_s4_title">導入四步驟與時程</h2>
+        </header>
+        <p class="svc-section-lead" data-reveal data-i18n="gao_s4_lead">四個步驟合計約 8 到 15 週；最大的變數是樣本是否齊全，以及允收標準是否已經定義。</p>
+        <ul class="prod-detail__type-list" data-reveal>
+            <li class="prod-detail__type-item"><strong>STEP 1　<span data-i18n="gao_t1">檢測需求與樣品分析（約 1–2 週）</span></strong><p data-i18n="gao_t1_d">確認要抓的缺陷類型、允收標準與產線節拍。</p></li>
+            <li class="prod-detail__type-item"><strong>STEP 2　<span data-i18n="gao_t2">光學與相機選型（約 2–3 週）</span></strong><p data-i18n="gao_t2_d">依缺陷特性選光源角度（同軸、環形、背光、條形）、鏡頭與相機，並以實際樣品試拍驗證。</p></li>
+            <li class="prod-detail__type-item"><strong>STEP 3　<span data-i18n="gao_t3">演算法開發與訓練（約 3–6 週）</span></strong><p data-i18n="gao_t3_d">建立檢測演算法；外觀缺陷類專案另以樣本訓練 AI 模型。</p></li>
+            <li class="prod-detail__type-item"><strong>STEP 4　<span data-i18n="gao_t4">上線驗證與參數調校（約 2–4 週）</span></strong><p data-i18n="gao_t4_d">實機驗證誤判率與漏判率，調整到符合允收標準，並訓練操作員自行切換換線參數。</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section prod-detail" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="section-eyebrow" data-i18n="pd_eyebrow_faq">FAQ</p>
+          <h2 class="section-title" id="faq-title" data-i18n="pd_faq_title">常見問題</h2>
+        </header>
+        <div class="faq-list" itemscope itemtype="https://schema.org/FAQPage" data-reveal>
+          <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <summary class="faq-item__q" itemprop="name" data-i18n="gao_faq1_q">視覺檢測能完全取代人工嗎？</summary>
+            <div class="faq-item__a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+              <p itemprop="text" data-i18n="gao_faq1_a">在定義明確的缺陷上可以，而且更穩定。但「看起來怪怪的」這類需要經驗判斷的瑕疵，目前仍需人工複判。務實的做法是讓視覺負責全檢與明確缺陷，人工專注在少數複判件。</p>
+            </div>
+          </details>
+          <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <summary class="faq-item__q" itemprop="name" data-i18n="gao_faq2_q">AI 檢測和傳統影像演算法怎麼選？</summary>
+            <div class="faq-item__a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+              <p itemprop="text" data-i18n="gao_faq2_a">尺寸、條碼、位置這類規則明確的項目，用傳統影像演算法就穩定且好維護；刮傷、污點等樣態多變的外觀缺陷，才需要用樣本訓練 AI 模型。兩者常在同一套系統裡並用。</p>
+            </div>
+          </details>
+          <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <summary class="faq-item__q" itemprop="name" data-i18n="gao_faq3_q">誤判率可以做到多低？</summary>
+            <div class="faq-item__a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+              <p itemprop="text" data-i18n="gao_faq3_a">取決於缺陷對比度與樣本品質。對比明顯的缺陷可以做到很低，但欣晨不會在看過實際樣品前承諾數字；評估階段會先以您的樣品試拍，並提供誤判與漏判的實測數據。</p>
+            </div>
+          </details>
+          <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <summary class="faq-item__q" itemprop="name" data-i18n="gao_faq4_q">導入之後，參數可以由我們自己調嗎？</summary>
+            <div class="faq-item__a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+              <p itemprop="text" data-i18n="gao_faq4_a">可以。程式與參數都開放給貴公司調整，訓練時會說明每個閾值的意義；換線的參數切換會做成操作員可自行執行的流程。演算法結構的變更仍建議由欣晨處理，避免調出難以追查的問題。</p>
+            </div>
+          </details>
+          <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <summary class="faq-item__q" itemprop="name" data-i18n="gao_faq5_q">產品改版了，系統還能用嗎？</summary>
+            <div class="faq-item__a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+              <p itemprop="text" data-i18n="gao_faq5_a">多數情況可以沿用硬體，只需重新建立或補訓練模型；但外觀、尺寸或材質變化大到光學配置不再適用時，光源與鏡頭可能要重配。改版前先告知，通常可在設計階段就把相容性考慮進去。</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section prod-detail prod-detail--alt" id="related" aria-labelledby="related-title">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="section-eyebrow" data-i18n="svd2_eb_rel">RELATED</p>
+          <h2 class="section-title" id="related-title" data-i18n="svd2_rel_title">相關服務</h2>
+        </header>
+        <div class="prod-detail__related" data-reveal>
+          <a href="service-machine-vision.html" class="prod-detail__related-card">
+            <strong data-i18n="gao_rel_svc">視覺檢測</strong>
+            <span data-i18n="gao_rel_svc_d">外觀缺陷、尺寸量測、條碼辨識、視覺引導</span>
+          </a>
+          <a href="guide-robot.html" class="prod-detail__related-card">
+            <strong data-i18n="gao_rel_robot">機械手臂導入評估指南</strong>
+            <span data-i18n="gao_rel_robot_d">適不適合、回收期怎麼算</span>
+          </a>
+          <a href="service-smart-upgrade.html" class="prod-detail__related-card">
+            <strong data-i18n="gao_rel_smart">設備智能化</strong>
+            <span data-i18n="gao_rel_smart_d">檢測結果接上 PLC、HMI 與 IoT 監控</span>
+          </a>
+          <a href="services.html" class="prod-detail__related-card prod-detail__related-card--all">
+            <strong data-i18n="svd2_viewall">查看全部服務</strong>
+            <span data-i18n="gsv_all_desc">七大自動化服務</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner" aria-labelledby="cta-title">
+      <div class="cta-banner__bg" aria-hidden="true">
+        <div class="cta-banner__grid-overlay"></div>
+        <div class="cta-banner__glow"></div>
+      </div>
+      <div class="container">
+        <div class="cta-banner__content" data-reveal>
+          <p class="section-eyebrow u-accent-light" data-i18n="pd_eyebrow_quote">GET A QUOTE</p>
+          <h2 class="cta-banner__title" id="cta-title" data-i18n="gao_cta_title">寄樣品來，先試拍再談</h2>
+          <p class="cta-banner__desc" data-i18n="gao_cta_desc">提供良品與不良品樣本、允收標準與產線節拍，欣晨工業工程師會先以實際樣品試拍，再回覆可行性、光學配置與報價。</p>
+          <a href="contact.html" class="btn btn--accent btn--xl" data-i18n="pd_quote_btn">立即詢價</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <footer class="site-footer" id="site-footer" role="contentinfo">
+    <div class="footer__main"><div class="container"><div class="footer__grid">
+
+  <!-- Col 1 — Brand -->
+  <div class="footer__brand">
+    <p class="footer__tagline" data-i18n="footer_tagline_1">精密驅動</p>
+  </div>
+
+  <!-- Col 2-4 — 中間欄位群 -->
+  <div class="footer__cols">
+    <!-- Col 2 — Products -->
+    <nav class="footer__nav" aria-label="產品資訊">
+      <h3 class="footer__section-title" data-i18n="nav_products">產品資訊</h3>
+      <ul class="footer__nav-list" role="list">
+        <li><a href="product-heater.html" class="footer__link" data-i18n="pp_p5_title">加熱器</a></li>
+        <li><a href="product-thermocouple.html" class="footer__link" data-i18n="pp_p6_title">熱電偶</a></li>
+        <li><a href="product-graphite-tube.html" class="footer__link" data-i18n="pp_p4_title">高濃度奈米氣泡流體模組</a></li>
+        <li class="footer__nav-more"><a href="products.html" class="footer__link footer__link--more" data-i18n="footer_view_all">查看全部 →</a></li>
+      </ul>
+    </nav>
+
+    <!-- Col 3 — About -->
+    <nav class="footer__nav" aria-label="服務項目">
+      <h3 class="footer__section-title" data-i18n="nav_services">服務項目</h3>
+      <ul class="footer__nav-list" role="list">
+        <li><a href="service-robot-integration.html" class="footer__link" data-i18n="srv_d2_title">機械手臂應用</a></li>
+        <li><a href="service-custom-automation.html" class="footer__link" data-i18n="srv_d3_title">單機自動化設計製造</a></li>
+        <li><a href="service-machine-vision.html" class="footer__link" data-i18n="srv_d4_title">視覺檢測</a></li>
+        <li class="footer__nav-more"><a href="services.html" class="footer__link footer__link--more" data-i18n="footer_view_all">查看全部 →</a></li>
+      </ul>
+    </nav>
+
+    <!-- Col 4 — Contact -->
+    <address class="footer__contact" aria-label="聯絡資訊">
+      <h3 class="footer__section-title" data-i18n="footer_contact_title">聯絡資訊</h3>
+      <ul class="footer__contact-list" role="list">
+        <li class="footer__contact-item">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2a6 6 0 0 0-6 6c0 4.5 6 10 6 10s6-5.5 6-10a6 6 0 0 0-6-6z"/><circle cx="10" cy="8" r="2"/></svg>
+          <span data-i18n="footer_addr">桃園市大園區中正東路三段490號</span>
+        </li>
+        <li class="footer__contact-item">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4h16v12H2V4z"/><path d="M2 4l8 7 8-7"/></svg>
+          <a href="mailto:hc3814497@gmail.com" class="footer__email-link">hc3814497@gmail.com</a>
+        </li>
+        <li class="footer__contact-item">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M17.5 14.09v2.5a1.67 1.67 0 0 1-1.82 1.67A16.5 16.5 0 0 1 3.63 6.32 1.67 1.67 0 0 1 5.29 4.5H7.8a1.67 1.67 0 0 1 1.66 1.43c.11.8.3 1.59.58 2.34a1.67 1.67 0 0 1-.37 1.76l-.76.76a13.32 13.32 0 0 0 5.15 5.15l.76-.76a1.67 1.67 0 0 1 1.76-.37c.75.28 1.54.47 2.34.58a1.67 1.67 0 0 1 1.44 1.7z"/></svg>
+          <span data-i18n="footer_tel">Tel：03-381-4497</span>
+        </li>
+        <li class="footer__contact-item">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="4" width="16" height="12" rx="1"/><path d="M2 6h16M6 4v2M14 4v2"/></svg>
+          <span data-i18n="footer_fax">Fax：03-381-4536</span>
+        </li>
+      </ul>
+    </address>
+  </div>
+
+  <!-- Col 5 — Tagline accent -->
+  <div class="footer__brand footer__brand--end">
+    <p class="footer__tagline footer__tagline--accent" data-i18n="footer_tagline_2">智造未來</p>
+  </div>
+
+</div></div></div>
+    <div class="footer__bottom"><div class="container"><div class="footer__bottom-inner">
+      <p class="footer__copyright">&copy; <span id="footerYear"></span> 欣晨工業有限公司 Hsin-Chan Industrial Co., Ltd. All Rights Reserved.　<a href="privacy.html" class="footer__legal-link" data-i18n="footer_privacy">隱私權政策</a></p>
+      <div class="footer__bottom-right">
+        <div class="lang-switcher lang-switcher--sm" role="group" aria-label="語言切換">
+          <button class="lang-btn lang-btn--sm lang-btn--active" data-lang="zh" aria-pressed="true">中文</button>
+          <button class="lang-btn lang-btn--sm" data-lang="ja" aria-pressed="false">日本語</button>
+          <button class="lang-btn lang-btn--sm" data-lang="en" aria-pressed="false">English</button>
+        </div>
+      <a href="https://www.facebook.com/people/%E6%AC%A3%E6%99%A8%E5%B7%A5%E6%A5%AD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8/100069099361989/" class="footer__fb-link" target="_blank" rel="noopener noreferrer" aria-label="前往 Facebook 粉絲專頁（開新視窗）">
+        <svg class="icon-fb" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </a>
+      <a href="https://www.youtube.com/@%E6%AC%A3%E6%99%A8%E5%B7%A5%E6%A5%AD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8" class="footer__fb-link" target="_blank" rel="noopener noreferrer" aria-label="前往 YouTube 頻道（開新視窗）">
+        <svg class="icon-yt" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      </a>
+    
+      </div>
+    </div></div></div>
+  </footer>
+  <script src="main.js?v=2d7ce3796b"></script>
+</body>
+</html>
