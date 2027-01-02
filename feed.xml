@@ -5,8 +5,31 @@
   <link href="https://www.hsinchan.com/videos.html"/>
   <link rel="self" href="https://www.hsinchan.com/feed.xml"/>
   <id>https://www.hsinchan.com/videos.html</id>
-  <updated>2026-12-23T10:00:00+08:00</updated>
+  <updated>2027-01-02T10:00:00+08:00</updated>
   <author><name>欣晨工業有限公司 Hsin-Chan Industrial</name><uri>https://www.hsinchan.com/</uri></author>
+  <entry>
+    <title>CoWoS良率差1%賠12億：一道算式決定AI檢測放哪站</title>
+    <link href="https://www.hsinchan.com/video-oSdCQ9St8fw.html"/>
+    <id>https://www.hsinchan.com/video-oSdCQ9St8fw.html</id>
+    <published>2027-01-02T10:00:00+08:00</published>
+    <updated>2027-01-02T10:00:00+08:00</updated>
+    <summary>CoWoS 廠多買一台 AI 檢測機，有可能一年倒賠 3,000 多萬。
+
+缺陷拖到疊上 HBM、甚至終測才被發現，良率每差 1 個百分點，一座月產 1 萬片的廠一年大約損失 12 億（保守估算）。這一集我們不談趨勢，只算帳：從一台微凸塊與底部填充檢測機的判定門檻，到整條封裝線該把攔截點放在哪，再到怎麼把檢測結果回饋給鍵合機、排出終測產能的優先順序。
+
+你會帶走一道可以直接套用的算式：攔截價值＝下游累積加值×缺陷率×檢出率−過殺損失−折舊，大於零才加站。外加一個判定門檻公式，以及每一站都用得上的六項驗收清單。
+
+這是欣晨工業以 30 年精密設備製造的實作視角，拆給製程、品保工程師與設備商的一集</summary>
+    <content type="html">&lt;p&gt;CoWoS 廠多買一台 AI 檢測機，有可能一年倒賠 3,000 多萬。
+
+缺陷拖到疊上 HBM、甚至終測才被發現，良率每差 1 個百分點，一座月產 1 萬片的廠一年大約損失 12 億（保守估算）。這一集我們不談趨勢，只算帳：從一台微凸塊與底部填充檢測機的判定門檻，到整條封裝線該把攔截點放在哪，再到怎麼把檢測結果回饋給鍵合機、排出終測產能的優先順序。
+
+你會帶走一道可以直接套用的算式：攔截價值＝下游累積加值×缺陷率×檢出率−過殺損失−折舊，大於零才加站。外加一個判定門檻公式，以及每一站都用得上的六項驗收清單。
+
+這是欣晨工業以 30 年精密設備製造的實作視角，拆給製程、品保工程師與設備商的一集；文中金額都是依公開產能與保守假設推估，算式可以換成你廠內的數字重算。
+
+你的產線上，哪一站的缺陷總是拖到最後才被發現？留言告訴我們。&lt;/p&gt;&lt;ol&gt;&lt;li&gt;保守估算，月產1萬片的CoWoS廠良率每差1個百分點，一年約損失12億。&lt;/li&gt;&lt;li&gt;損失不在缺陷本身，而在被發現時下游已累積的加值：約10萬→70萬→100萬。&lt;/li&gt;&lt;li&gt;判定門檻＝過殺代價÷（過殺＋漏檢代價）：凸塊缺失2%機率就攔，髒污要80%。&lt;/li&gt;&lt;li&gt;攔截價值＝下游累積加值×缺陷率×檢出率−過殺損失−折舊，大於零才加站。&lt;/li&gt;&lt;li&gt;依本集假設，疊HBM後設站淨值約+2.5億/年，上基板後設站約−3,360萬。&lt;/li&gt;&lt;li&gt;不良品數≈產速×回饋延遲：回饋由一週縮到一個班，最壞累積由210片降到約10片。&lt;/li&gt;&lt;li&gt;月產1萬片時每片攔截值要逾約400元才加站，月產2,000片門檻升到約1,200元。&lt;/li&gt;&lt;li&gt;每站驗收六項：分級表、各類兩上限、已知缺陷盲測、節拍、終測對帳、改版重驗。&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;&lt;a href=&quot;https://www.youtube.com/watch?v=oSdCQ9St8fw&quot;&gt;YouTube&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>冷板測漏漏判一年賠千萬：用洩漏率算式決定壓降還是氦檢</title>
     <link href="https://www.hsinchan.com/video-wEZWDWFmzEU.html"/>

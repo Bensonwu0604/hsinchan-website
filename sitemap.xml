@@ -711,6 +711,30 @@
   </url>
   <!-- I18N-PAGES:END -->
   <url>
+    <loc>https://www.hsinchan.com/video-oSdCQ9St8fw.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/oSdCQ9St8fw/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>CoWoS良率差1%賠12億：一道算式決定AI檢測放哪站</video:title>
+      <video:description>CoWoS 廠多買一台 AI 檢測機，有可能一年倒賠 3,000 多萬。
+
+缺陷拖到疊上 HBM、甚至終測才被發現，良率每差 1 個百分點，一座月產 1 萬片的廠一年大約損失 12 億（保守估算）。這一集我們不談趨勢，只算帳：從一台微凸塊與底部填充檢測機的判定門檻，到整條封裝線該把攔截點放在哪，再到怎麼把檢測結果回饋給鍵合機、排出終測產能的優先順序。
+
+你會帶走一道可以直接套用的算式：攔截價值＝下游累積加值×缺陷率×檢出率−過殺損失−折舊，大於零才加站。外加一個判定門檻公式，以及每一站都用得上的六項驗收清單。
+
+這是欣晨工業以 30 年精密設備製造的實作視角，拆給製程、品保工程師與設備商的一集；文中金額都是依公開產能與保守假設推估，算式可以換成你廠內的數字重算。
+
+你的產線上，哪一站的缺陷總是拖到最後才被發現？留言告訴我們。</video:description>
+      <video:player_loc>https://www.youtube.com/embed/oSdCQ9St8fw</video:player_loc>
+      <video:duration>877</video:duration>
+      <video:publication_date>2027-01-02T10:30:00+08:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:uploader info="https://www.youtube.com/channel/UC4AcgKzO2uL9CyxEfzv3hMQ">欣晨工業有限公司</video:uploader>
+    </video:video>
+  </url>
+  <url>
     <loc>https://www.hsinchan.com/video-wEZWDWFmzEU.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
